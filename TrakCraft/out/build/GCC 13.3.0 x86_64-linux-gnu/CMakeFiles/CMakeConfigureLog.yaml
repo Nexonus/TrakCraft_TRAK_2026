@@ -61,8 +61,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH"
-      binary: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH"
+      source: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj"
+      binary: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj"
     cmakeVariables:
       CMAKE_C_FLAGS: ""
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -71,13 +71,13 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH'
+        Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_05b7e/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_05b7e.dir/build.make CMakeFiles/cmTC_05b7e.dir/build
-        gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH'
-        Building C object CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o
-        /usr/bin/gcc   -v -o CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e8abf/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e8abf.dir/build.make CMakeFiles/cmTC_e8abf.dir/build
+        gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj'
+        Building C object CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o
+        /usr/bin/gcc   -v -o CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/gcc
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -87,8 +87,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_05b7e.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_05b7e.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cceHFTFc.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_e8abf.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_e8abf.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccoWL3RR.s
         GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
         	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -105,15 +105,15 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: b220a7f1a1f69970d969d254ad9ec166
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_05b7e.dir/'
-         as -v --64 -o CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o /tmp/cceHFTFc.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_e8abf.dir/'
+         as -v --64 -o CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o /tmp/ccoWL3RR.s
         GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_05b7e
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_05b7e.dir/link.txt --verbose=1
-        /usr/bin/gcc  -v CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o -o cmTC_05b7e 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_e8abf
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e8abf.dir/link.txt --verbose=1
+        /usr/bin/gcc  -v CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o -o cmTC_e8abf 
         Using built-in specs.
         COLLECT_GCC=/usr/bin/gcc
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
@@ -126,10 +126,10 @@ events:
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_05b7e' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_05b7e.'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cciUamPi.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_05b7e /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_05b7e' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_05b7e.'
-        gmake[1]: Leaving directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_e8abf' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_e8abf.'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccElEusX.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_e8abf /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_e8abf' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_e8abf.'
+        gmake[1]: Leaving directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj'
         
       exitCode: 0
   -
@@ -163,13 +163,13 @@ events:
     message: |
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        ignore line: [Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH']
+        ignore line: [Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_05b7e/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_05b7e.dir/build.make CMakeFiles/cmTC_05b7e.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-uOJ3yH']
-        ignore line: [Building C object CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/gcc   -v -o CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e8abf/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_e8abf.dir/build.make CMakeFiles/cmTC_e8abf.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-d9GqEj']
+        ignore line: [Building C object CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/gcc   -v -o CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/gcc]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -179,8 +179,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_05b7e.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_05b7e.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/cceHFTFc.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_e8abf.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1 -quiet -v -imultiarch x86_64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_e8abf.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccoWL3RR.s]
         ignore line: [GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -197,15 +197,15 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: b220a7f1a1f69970d969d254ad9ec166]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_05b7e.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o /tmp/cceHFTFc.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_e8abf.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o /tmp/ccoWL3RR.s]
         ignore line: [GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_05b7e]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_05b7e.dir/link.txt --verbose=1]
-        ignore line: [/usr/bin/gcc  -v CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o -o cmTC_05b7e ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_e8abf]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e8abf.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/gcc  -v CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o -o cmTC_e8abf ]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/gcc]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper]
@@ -218,13 +218,13 @@ events:
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_05b7e' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_05b7e.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cciUamPi.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_05b7e /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_e8abf' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_e8abf.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccElEusX.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_e8abf /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/cciUamPi.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccElEusX.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -242,7 +242,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_05b7e] ==> ignore
+          arg [cmTC_e8abf] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
@@ -254,7 +254,7 @@ events:
           arg [-L/usr/lib/x86_64-linux-gnu] ==> dir [/usr/lib/x86_64-linux-gnu]
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/x86_64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/13/../../..]
-          arg [CMakeFiles/cmTC_05b7e.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_e8abf.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [--push-state] ==> ignore
           arg [--as-needed] ==> ignore
@@ -294,8 +294,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M"
-      binary: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M"
+      source: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S"
+      binary: "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -304,13 +304,13 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M'
+        Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2ea7b/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_2ea7b.dir/build.make CMakeFiles/cmTC_2ea7b.dir/build
-        gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M'
-        Building CXX object CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/g++   -v -o CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3ba7a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3ba7a.dir/build.make CMakeFiles/cmTC_3ba7a.dir/build
+        gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S'
+        Building CXX object CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/g++   -v -o CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/g++
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -320,8 +320,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_2ea7b.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_2ea7b.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccR93mST.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_3ba7a.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_3ba7a.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccJE8cqu.s
         GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
         	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -342,15 +342,15 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 7896445e4990772fdae9dc0659a99266
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_2ea7b.dir/'
-         as -v --64 -o CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccR93mST.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_3ba7a.dir/'
+         as -v --64 -o CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccJE8cqu.s
         GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_2ea7b
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2ea7b.dir/link.txt --verbose=1
-        /usr/bin/g++  -v CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_2ea7b 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_3ba7a
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3ba7a.dir/link.txt --verbose=1
+        /usr/bin/g++  -v CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_3ba7a 
         Using built-in specs.
         COLLECT_GCC=/usr/bin/g++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper
@@ -363,10 +363,10 @@ events:
         gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_2ea7b' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_2ea7b.'
-         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccw7OUA3.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_2ea7b /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_2ea7b' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_2ea7b.'
-        gmake[1]: Leaving directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3ba7a' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_3ba7a.'
+         /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctrrAuW.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_3ba7a /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3ba7a' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_3ba7a.'
+        gmake[1]: Leaving directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S'
         
       exitCode: 0
   -
@@ -406,13 +406,13 @@ events:
     message: |
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        ignore line: [Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M']
+        ignore line: [Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2ea7b/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_2ea7b.dir/build.make CMakeFiles/cmTC_2ea7b.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-v0Jz5M']
-        ignore line: [Building CXX object CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/g++   -v -o CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3ba7a/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_3ba7a.dir/build.make CMakeFiles/cmTC_3ba7a.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-rPbi9S']
+        ignore line: [Building CXX object CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/g++   -v -o CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/g++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -422,8 +422,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_2ea7b.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_2ea7b.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccR93mST.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_3ba7a.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_3ba7a.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -fcf-protection -o /tmp/ccJE8cqu.s]
         ignore line: [GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -444,15 +444,15 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 7896445e4990772fdae9dc0659a99266]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_2ea7b.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccR93mST.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_3ba7a.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccJE8cqu.s]
         ignore line: [GNU assembler version 2.42 (x86_64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_2ea7b]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2ea7b.dir/link.txt --verbose=1]
-        ignore line: [/usr/bin/g++  -v CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_2ea7b ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_3ba7a]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_3ba7a.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/g++  -v CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_3ba7a ]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/g++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper]
@@ -465,13 +465,13 @@ events:
         ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/13/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/13/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/13/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_2ea7b' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_2ea7b.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/ccw7OUA3.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_2ea7b /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3ba7a' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_3ba7a.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cctrrAuW.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro -o cmTC_3ba7a /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/13/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/13/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccw7OUA3.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cctrrAuW.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -489,7 +489,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_2ea7b] ==> ignore
+          arg [cmTC_3ba7a] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o]
@@ -501,7 +501,7 @@ events:
           arg [-L/usr/lib/x86_64-linux-gnu] ==> dir [/usr/lib/x86_64-linux-gnu]
           arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
           arg [-L/usr/lib/gcc/x86_64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/x86_64-linux-gnu/13/../../..]
-          arg [CMakeFiles/cmTC_2ea7b.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_3ba7a.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -547,11 +547,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2aa6f/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_2aa6f.dir/build.make CMakeFiles/cmTC_2aa6f.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_46ab2/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_46ab2.dir/build.make CMakeFiles/cmTC_46ab2.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_2aa6f.dir/ArchDetect.cpp.o
-        /usr/bin/g++   -std=gnu++17 -o CMakeFiles/cmTC_2aa6f.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_46ab2.dir/ArchDetect.cpp.o
+        /usr/bin/g++   -std=gnu++17 -o CMakeFiles/cmTC_46ab2.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
            15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
               |                ^
@@ -564,9 +564,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
            18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
               | ^~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_2aa6f.dir/build.make:78: CMakeFiles/cmTC_2aa6f.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_46ab2.dir/build.make:78: CMakeFiles/cmTC_46ab2.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_2aa6f/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_46ab2/fast] Błąd 2
         
       exitCode: 2
   -
@@ -588,11 +588,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_f8d01/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_f8d01.dir/build.make CMakeFiles/cmTC_f8d01.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d8a8e/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d8a8e.dir/build.make CMakeFiles/cmTC_d8a8e.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_f8d01.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=SSE2  -std=gnu++17 -o CMakeFiles/cmTC_f8d01.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_d8a8e.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=SSE2  -std=gnu++17 -o CMakeFiles/cmTC_d8a8e.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
            15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
               |                ^
@@ -605,9 +605,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
            18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
               | ^~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_f8d01.dir/build.make:78: CMakeFiles/cmTC_f8d01.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_d8a8e.dir/build.make:78: CMakeFiles/cmTC_d8a8e.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_f8d01/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_d8a8e/fast] Błąd 2
         
       exitCode: 2
   -
@@ -629,11 +629,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0e679/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_0e679.dir/build.make CMakeFiles/cmTC_0e679.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ea455/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ea455.dir/build.make CMakeFiles/cmTC_ea455.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_0e679.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=SSE41  -std=gnu++17 -o CMakeFiles/cmTC_0e679.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_ea455.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=SSE41  -std=gnu++17 -o CMakeFiles/cmTC_ea455.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
            15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
               |                ^
@@ -646,9 +646,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
            18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
               | ^~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_0e679.dir/build.make:78: CMakeFiles/cmTC_0e679.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_ea455.dir/build.make:78: CMakeFiles/cmTC_ea455.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_0e679/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_ea455/fast] Błąd 2
         
       exitCode: 2
   -
@@ -670,11 +670,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c4222/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_c4222.dir/build.make CMakeFiles/cmTC_c4222.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_51d67/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_51d67.dir/build.make CMakeFiles/cmTC_51d67.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_c4222.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=AVX2  -std=gnu++17 -o CMakeFiles/cmTC_c4222.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_51d67.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=AVX2  -std=gnu++17 -o CMakeFiles/cmTC_51d67.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
            15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
               |                ^
@@ -687,9 +687,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
            18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
               | ^~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_c4222.dir/build.make:78: CMakeFiles/cmTC_c4222.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_51d67.dir/build.make:78: CMakeFiles/cmTC_51d67.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_c4222/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_51d67/fast] Błąd 2
         
       exitCode: 2
   -
@@ -711,11 +711,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_29cfd/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_29cfd.dir/build.make CMakeFiles/cmTC_29cfd.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_84f4c/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_84f4c.dir/build.make CMakeFiles/cmTC_84f4c.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_29cfd.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=AVX512  -std=gnu++17 -o CMakeFiles/cmTC_29cfd.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_84f4c.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=AVX512  -std=gnu++17 -o CMakeFiles/cmTC_84f4c.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
            15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
               |                ^
@@ -728,9 +728,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
            18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
               | ^~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_29cfd.dir/build.make:78: CMakeFiles/cmTC_29cfd.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_84f4c.dir/build.make:78: CMakeFiles/cmTC_84f4c.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_29cfd/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_84f4c/fast] Błąd 2
         
       exitCode: 2
   -
@@ -752,11 +752,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_03ea5/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_03ea5.dir/build.make CMakeFiles/cmTC_03ea5.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_36cb6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_36cb6.dir/build.make CMakeFiles/cmTC_36cb6.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_03ea5.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=NEON  -std=gnu++17 -o CMakeFiles/cmTC_03ea5.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_36cb6.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=NEON  -std=gnu++17 -o CMakeFiles/cmTC_36cb6.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         In file included from /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:1:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:92:80: error: missing binary operator before token "("
            92 | #define FASTSIMD_FEATURE_VALUE_IMPL( feature ) FASTSIMD_FEATURE_VALUE_##feature()
@@ -767,9 +767,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:9:5: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE’
             9 | #if FASTSIMD_FEATURE_VALUE( TEST_FEATURE_SET_ACTIVE ) > 0
               |     ^~~~~~~~~~~~~~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_03ea5.dir/build.make:78: CMakeFiles/cmTC_03ea5.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_36cb6.dir/build.make:78: CMakeFiles/cmTC_36cb6.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_03ea5/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_36cb6/fast] Błąd 2
         
       exitCode: 2
   -
@@ -791,11 +791,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_bb8d3/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_bb8d3.dir/build.make CMakeFiles/cmTC_bb8d3.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c908e/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c908e.dir/build.make CMakeFiles/cmTC_c908e.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_bb8d3.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=AARCH64  -std=gnu++17 -o CMakeFiles/cmTC_bb8d3.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_c908e.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=AARCH64  -std=gnu++17 -o CMakeFiles/cmTC_c908e.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         In file included from /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:1:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:92:80: error: missing binary operator before token "("
            92 | #define FASTSIMD_FEATURE_VALUE_IMPL( feature ) FASTSIMD_FEATURE_VALUE_##feature()
@@ -806,9 +806,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:9:5: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE’
             9 | #if FASTSIMD_FEATURE_VALUE( TEST_FEATURE_SET_ACTIVE ) > 0
               |     ^~~~~~~~~~~~~~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_bb8d3.dir/build.make:78: CMakeFiles/cmTC_bb8d3.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_c908e.dir/build.make:78: CMakeFiles/cmTC_c908e.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_bb8d3/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_c908e/fast] Błąd 2
         
       exitCode: 2
   -
@@ -830,11 +830,11 @@ events:
       stdout: |
         Change Dir: '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7e923/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_7e923.dir/build.make CMakeFiles/cmTC_7e923.dir/build
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e73a5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e73a5.dir/build.make CMakeFiles/cmTC_e73a5.dir/build
         gmake[1]: Wejście do katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        Building CXX object CMakeFiles/cmTC_7e923.dir/ArchDetect.cpp.o
-        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=WASM  -std=gnu++17 -o CMakeFiles/cmTC_7e923.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
+        Building CXX object CMakeFiles/cmTC_e73a5.dir/ArchDetect.cpp.o
+        /usr/bin/g++ -DTEST_FEATURE_SET_ACTIVE=WASM  -std=gnu++17 -o CMakeFiles/cmTC_e73a5.dir/ArchDetect.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp"
         In file included from /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:1:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:92:80: error: missing binary operator before token "("
            92 | #define FASTSIMD_FEATURE_VALUE_IMPL( feature ) FASTSIMD_FEATURE_VALUE_##feature()
@@ -845,9 +845,9 @@ events:
         /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/cmake/ArchDetect.cpp:9:5: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE’
             9 | #if FASTSIMD_FEATURE_VALUE( TEST_FEATURE_SET_ACTIVE ) > 0
               |     ^~~~~~~~~~~~~~~~~~~~~~
-        gmake[1]: *** [CMakeFiles/cmTC_7e923.dir/build.make:78: CMakeFiles/cmTC_7e923.dir/ArchDetect.cpp.o] Błąd 1
+        gmake[1]: *** [CMakeFiles/cmTC_e73a5.dir/build.make:78: CMakeFiles/cmTC_e73a5.dir/ArchDetect.cpp.o] Błąd 1
         gmake[1]: Opuszczenie katalogu '/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles/CMakeTmp'
-        gmake: *** [Makefile:127: cmTC_7e923/fast] Błąd 2
+        gmake: *** [Makefile:127: cmTC_e73a5/fast] Błąd 2
         
       exitCode: 2
 ...

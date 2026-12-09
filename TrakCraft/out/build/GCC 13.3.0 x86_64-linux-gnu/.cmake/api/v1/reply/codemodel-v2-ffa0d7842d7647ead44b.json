@@ -146,7 +146,7 @@
 				{
 					"directoryIndex" : 2,
 					"id" : "FastNoise::@6b1bf7fc44025bd8098e",
-					"jsonFile" : "target-FastNoise-Release-adaef9fccfca500635a4.json",
+					"jsonFile" : "target-FastNoise-Release-5b0b117c310e588dd783.json",
 					"name" : "FastNoise",
 					"projectIndex" : 1
 				},
@@ -167,7 +167,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "TrakCraft::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-TrakCraft-Release-37f269f909f72e37bb39.json",
+					"jsonFile" : "target-TrakCraft-Release-cb9cb9bf47d42289372c.json",
 					"name" : "TrakCraft",
 					"projectIndex" : 0
 				}

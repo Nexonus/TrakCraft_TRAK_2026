@@ -420,4 +420,11 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpSimplex.h \
  /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpFractal.h \
  /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Modifiers.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/texture.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/include/stb/stb_image.h \
+ /usr/include/c++/13/stdlib.h /usr/include/c++/13/math.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h

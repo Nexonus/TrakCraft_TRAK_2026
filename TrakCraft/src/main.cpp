@@ -18,6 +18,9 @@
 #include "world.h"
 #include "terrain.h"
 
+#define STB_IMAGE_IMPLEMENTATION
+#include "texture.h"
+
 
 Camera camera;
 
@@ -105,7 +108,13 @@ int main() {
         glm::mat4 projection = glm::perspective(glm::radians(60.0f), 1920.0f / 1080.0f, 0.1f, 300.0f);
 
         float lastFrame = 0.0f;
-
+        // Load texture atlas here:
+        GLuint atlas = loadTexture("assets/atlas.png");
+        if (atlas == 0) {
+            std::cerr << "[Texture] FAILED to load assets/atlas.png\n";
+        } else {
+            std::cout << "[Texture] Loaded assets/atlas.png successfully (GL ID: " << atlas << ")\n";
+        }
         while (!glfwWindowShouldClose(window)) {
                 float now = (float)glfwGetTime();
                 float dt = now - lastFrame;
@@ -113,12 +122,16 @@ int main() {
 
                 processInput(window, dt);
                 
-                glClearColor(0.5f, 0.5f, 0.5f, 0.5f);
+                glClearColor(0.53f, 0.81f, 0.92f, 1.0f);
                 glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
                 shader.use();
+                shader.setInt("atlas", 0);
                 shader.setMat4("view", camera.getViewMatrix());
                 shader.setMat4("projection", projection);
+
+                glActiveTexture(GL_TEXTURE0);
+                glBindTexture(GL_TEXTURE_2D, atlas);
 
                 world.update(camera.cameraPos, RENDER_CHUNKS);
                 world.draw(shader); 
@@ -127,6 +140,7 @@ int main() {
                 glfwSwapBuffers(window);
                 glfwPollEvents();
             }
+            glDeleteTextures(1, &atlas);
         }
 
     glfwDestroyWindow(window);

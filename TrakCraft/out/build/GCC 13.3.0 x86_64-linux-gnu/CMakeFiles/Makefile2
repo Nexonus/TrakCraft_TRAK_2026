@@ -146,9 +146,9 @@ _deps/fastsimd-build/dispatch/clean:
 # Target rules for target CMakeFiles/TrakCraft.dir
 
 # All Build rule for target.
+CMakeFiles/TrakCraft.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
 CMakeFiles/TrakCraft.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all
 CMakeFiles/TrakCraft.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
-CMakeFiles/TrakCraft.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=10,11,12,13 "Built target TrakCraft"
@@ -174,8 +174,8 @@ CMakeFiles/TrakCraft.dir/clean:
 # Target rules for target _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir
 
 # All Build rule for target.
-_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=1,2,3,4 "Built target FastNoise"

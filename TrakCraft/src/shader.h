@@ -37,6 +37,9 @@ class Shader{
         void setFloat(const std::string& name, float v) const {
             glUniform1f(glGetUniformLocation(m_id, name.c_str()), v);
         }
+        void setInt(const std::string& name, int v) const {
+            glUniform1i(glGetUniformLocation(m_id, name.c_str()), v);
+        }
         void setVec3(const std::string& name, const glm::vec3& v) const {
             glUniform3fv(glGetUniformLocation(m_id, name.c_str()), 1, glm::value_ptr(v));
         }
