@@ -42,7 +42,7 @@
 			"destination" : "lib",
 			"paths" : 
 			[
-				"_deps/fastnoise2-build/src/libFastNoiseD.a"
+				"_deps/fastnoise2-build/src/libFastNoise.a"
 			],
 			"targetId" : "FastNoise::@6b1bf7fc44025bd8098e",
 			"targetIndex" : 0,

@@ -36,6 +36,17 @@ Chunk::~Chunk(){
     glDeleteBuffers(1, &m_ebo);
     glDeleteVertexArrays(1, &m_vao);
 }
+
+BlockType Chunk::sample(int x, int y, int z)const{
+    if(y < 0) return BlockType::Stone;
+    if (y >= CHUNK_Y) return BlockType::Air;
+    if (x >= CHUNK_X) return neighbor[0] ? neighbor[0]->get(x - CHUNK_X, y, z) : BlockType::Air;
+    if (x < 0)        return neighbor[1] ? neighbor[1]->get(x + CHUNK_X, y, z) : BlockType::Air;
+    if (z >= CHUNK_Z) return neighbor[2] ? neighbor[2]->get(x, y, z - CHUNK_Z) : BlockType::Air;
+    if (z < 0)        return neighbor[3] ? neighbor[3]->get(x, y, z + CHUNK_Z) : BlockType::Air;
+    return m_blocks[index(x, y, z)];
+}
+
 void Chunk::buildMesh(){
     std::vector<float> verts;
     std::vector<unsigned>indices;
@@ -48,7 +59,7 @@ void Chunk::buildMesh(){
         BlockType t = get(x,y,z);
         if (t == BlockType::Air) continue;
         for (const Face& f : FACES){
-            if (get(x + f.dir.x, y + f.dir.y, z + f.dir.z) != BlockType::Air)
+            if (sample(x + f.dir.x, y + f.dir.y, z + f.dir.z) != BlockType::Air)
                 continue;
             unsigned base = (unsigned)(verts.size() / 6);
             glm::vec3 col = blockColor(t) * f.shade;

@@ -6,5 +6,5 @@ CXX_DEFINES = -DFASTNOISE2_VERSION=\"1.1.1\" -DFASTNOISE_EXPORT -DFASTNOISE_STAT
 
 CXX_INCLUDES = -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/fastsimd/FastSIMD_FastNoise/include"
 
-CXX_FLAGS = -g -std=gnu++17
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17
 

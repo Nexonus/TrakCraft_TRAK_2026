@@ -75,7 +75,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=gnu++17"
+					"fragment" : "-O3 -DNDEBUG -std=gnu++17"
 				}
 			],
 			"defines" : 
@@ -135,7 +135,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g"
+					"fragment" : "-O3 -DNDEBUG"
 				}
 			],
 			"defines" : 
@@ -187,15 +187,15 @@
 	[
 		{
 			"backtrace" : 2,
-			"id" : "FastSIMD::@6a824029d8a23c0cb0e8"
-		},
-		{
-			"backtrace" : 2,
 			"id" : "FastNoise::@6b1bf7fc44025bd8098e"
 		},
 		{
 			"backtrace" : 2,
 			"id" : "FastSIMD_FastNoise::@6b1bf7fc44025bd8098e"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "FastSIMD::@6a824029d8a23c0cb0e8"
 		}
 	],
 	"id" : "TrakCraft::@6890427a1f51a3e7e1df",
@@ -204,7 +204,7 @@
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "-g",
+				"fragment" : "-O3 -DNDEBUG",
 				"role" : "flags"
 			},
 			{
@@ -218,7 +218,7 @@
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "_deps/fastnoise2-build/src/libFastNoiseD.a",
+				"fragment" : "_deps/fastnoise2-build/src/libFastNoise.a",
 				"role" : "libraries"
 			},
 			{

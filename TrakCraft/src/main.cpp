@@ -15,6 +15,7 @@
 
 #include "voxel.h"
 #include "chunk.h"
+#include "world.h"
 #include "terrain.h"
 
 
@@ -81,27 +82,16 @@ int main() {
         std::cerr << "Failed to initialize GLAD" << std::endl;
         return -1;
     }
+    camera.cameraPos = glm::vec3(0.0f, 60.0f, 80.0f);
 
     { // ZASOBY GL tutaj:
         Shader shader("shaders/first.vert", "shaders/first.frag");
-        TerrainGenerator gen(1337);
+        // Generate world here:
 
-        std::vector<glm::ivec2> coords = {
-            {-1, 1} ,{0, 1} ,{1, 1},
-            {-1, 0} ,{0, 0} ,{1, 0},
-            {-1,-1} ,{0,-1} ,{1,-1}
-        };
+        World world(1337);
+        constexpr int RENDER_CHUNKS = 12;
 
-        std::vector<std::unique_ptr<Chunk>> chunks;
-        chunks.reserve(coords.size());
-
-        for (const auto& c : coords) {
-            auto chunk = std::make_unique<Chunk>(c);
-            gen.fill(*chunk);
-            chunk->buildMesh();
-            chunks.push_back(std::move(chunk));
-        }
-
+        // ------------ Single voxel test
         //VoxelMesh cube;
         //Voxel voxel;
         //voxel.position = {0, 0, 0};
@@ -111,8 +101,8 @@ int main() {
         glEnable(GL_CULL_FACE);
         glCullFace(GL_BACK); // Nieco rzeczy się pozmieniało tutaj dodajemy culling.
         glFrontFace(GL_CCW); 
-
-        glm::mat4 projection = glm::perspective(glm::radians(60.0f), 1920.0f / 1080.0f, 0.1f, 100.0f);
+        
+        glm::mat4 projection = glm::perspective(glm::radians(60.0f), 1920.0f / 1080.0f, 0.1f, 300.0f);
 
         float lastFrame = 0.0f;
 
@@ -130,9 +120,8 @@ int main() {
                 shader.setMat4("view", camera.getViewMatrix());
                 shader.setMat4("projection", projection);
 
-                for (const auto& chunk : chunks) {
-                    chunk->draw(shader);
-                }
+                world.update(camera.cameraPos, RENDER_CHUNKS);
+                world.draw(shader); 
                 //voxel.draw(cube, shader);
 
                 glfwSwapBuffers(window);

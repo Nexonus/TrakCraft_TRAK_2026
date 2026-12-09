@@ -12,9 +12,13 @@ enum class BlockType: uint8_t{
     Stone,
     Mantle
 };
-constexpr int CHUNK_X = 16, CHUNK_Y = 64, CHUNK_Z = 16;
+constexpr int CHUNK_X = 16, CHUNK_Y = 128, CHUNK_Z = 16;
 class Chunk{
     public:
+        Chunk* neighbor[4] = {};
+        bool meshed = false; // Should we mesh the chunk?
+        BlockType sample(int x, int y, int z) const;
+
         glm::ivec2 coord; 
         explicit Chunk(glm::ivec2 c);
         ~Chunk();

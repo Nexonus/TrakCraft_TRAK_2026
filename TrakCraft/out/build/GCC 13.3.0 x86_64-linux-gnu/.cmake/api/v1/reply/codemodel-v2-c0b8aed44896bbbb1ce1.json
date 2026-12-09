@@ -11,7 +11,7 @@
 						1
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"jsonFile" : "directory-.-Release-f5ebdc15457944623624.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.14"
@@ -30,7 +30,7 @@
 						2
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-_deps.fastnoise2-build-Debug-86f6d07c212c768c7545.json",
+					"jsonFile" : "directory-_deps.fastnoise2-build-Release-20dfe86a2ab54d5fbb7b.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.14"
@@ -46,7 +46,7 @@
 						3
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-_deps.fastnoise2-build.src-Debug-377d7385a98ffd659c72.json",
+					"jsonFile" : "directory-_deps.fastnoise2-build.src-Release-377d7385a98ffd659c72.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.14"
@@ -66,7 +66,7 @@
 					[
 						4
 					],
-					"jsonFile" : "directory-_deps.fastsimd-build-Debug-9bfcace3af5d1d2a8a46.json",
+					"jsonFile" : "directory-_deps.fastsimd-build-Release-9bfcace3af5d1d2a8a46.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.10"
@@ -81,7 +81,7 @@
 				},
 				{
 					"build" : "_deps/fastsimd-build/dispatch",
-					"jsonFile" : "directory-_deps.fastsimd-build.dispatch-Debug-0e2e62c440ff2fbc54d7.json",
+					"jsonFile" : "directory-_deps.fastsimd-build.dispatch-Release-0e2e62c440ff2fbc54d7.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.10"
@@ -91,7 +91,7 @@
 					"source" : "out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/dispatch"
 				}
 			],
-			"name" : "Debug",
+			"name" : "Release",
 			"projects" : 
 			[
 				{
@@ -146,28 +146,28 @@
 				{
 					"directoryIndex" : 2,
 					"id" : "FastNoise::@6b1bf7fc44025bd8098e",
-					"jsonFile" : "target-FastNoise-Debug-8c6122de0ea7a802c789.json",
+					"jsonFile" : "target-FastNoise-Release-adaef9fccfca500635a4.json",
 					"name" : "FastNoise",
 					"projectIndex" : 1
 				},
 				{
 					"directoryIndex" : 3,
 					"id" : "FastSIMD::@6a824029d8a23c0cb0e8",
-					"jsonFile" : "target-FastSIMD-Debug-065d2c821b974ffc175c.json",
+					"jsonFile" : "target-FastSIMD-Release-d593a1cc876d435b0141.json",
 					"name" : "FastSIMD",
 					"projectIndex" : 2
 				},
 				{
 					"directoryIndex" : 2,
 					"id" : "FastSIMD_FastNoise::@6b1bf7fc44025bd8098e",
-					"jsonFile" : "target-FastSIMD_FastNoise-Debug-60ee5d4d2e5ac15685fd.json",
+					"jsonFile" : "target-FastSIMD_FastNoise-Release-2cbcf6d2baca217aab2e.json",
 					"name" : "FastSIMD_FastNoise",
 					"projectIndex" : 1
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "TrakCraft::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-TrakCraft-Debug-0050ac3d40e0068d70f1.json",
+					"jsonFile" : "target-TrakCraft-Release-37f269f909f72e37bb39.json",
 					"name" : "TrakCraft",
 					"projectIndex" : 0
 				}

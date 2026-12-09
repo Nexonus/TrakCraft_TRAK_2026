@@ -5,8 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o.d"
   "CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o"
   "CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o.d"
-  "libFastNoiseD.a"
-  "libFastNoiseD.pdb"
+  "libFastNoise.a"
+  "libFastNoise.pdb"
 )
 
 # Per-language clean rules from dependency scanning.

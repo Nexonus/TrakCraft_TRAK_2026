@@ -125,7 +125,7 @@ TrakCraft: CMakeFiles/TrakCraft.dir/src/glad.c.o
 TrakCraft: CMakeFiles/TrakCraft.dir/src/chunk.cpp.o
 TrakCraft: CMakeFiles/TrakCraft.dir/build.make
 TrakCraft: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
-TrakCraft: _deps/fastnoise2-build/src/libFastNoiseD.a
+TrakCraft: _deps/fastnoise2-build/src/libFastNoise.a
 TrakCraft: /usr/lib/x86_64-linux-gnu/libGLX.so
 TrakCraft: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 TrakCraft: CMakeFiles/TrakCraft.dir/link.txt
