@@ -1,0 +1,14 @@
+# Target labels
+ glm-populate
+# Source files and their labels
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/CMakeFiles/glm-populate
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/CMakeFiles/glm-populate.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/CMakeFiles/glm-populate-complete.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-build.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-configure.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-download.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-install.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-mkdir.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-patch.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-test.rule
+/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-subbuild/glm-populate-prefix/src/glm-populate-stamp/glm-populate-update.rule

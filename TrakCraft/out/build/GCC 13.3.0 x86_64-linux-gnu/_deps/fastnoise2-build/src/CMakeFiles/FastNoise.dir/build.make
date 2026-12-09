@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft
+CMAKE_SOURCE_DIR = /home/nexreon/Pulpit/C++/TrakCraft
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
+CMAKE_BINARY_DIR = "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
 
 # Include any dependencies generated for this target.
 include _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/depend.make
@@ -72,44 +72,44 @@ include _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/flags.make
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/flags.make
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o: _deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o -MF CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o.d -o CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o -MF CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o.d -o CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o -c "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp"
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.i"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp" > CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp" > CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.i
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.s"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp" -o CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/FastNoise_C.cpp" -o CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.s
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/flags.make
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o: _deps/fastnoise2-src/src/FastNoise/Metadata.cpp
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o -MF CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o.d -o CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/Metadata.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o -MF CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o.d -o CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o -c "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/Metadata.cpp"
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.i"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/Metadata.cpp" > CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/Metadata.cpp" > CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.i
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.s"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/Metadata.cpp" -o CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/Metadata.cpp" -o CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.s
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/flags.make
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o: _deps/fastnoise2-src/src/FastNoise/SmartNode.cpp
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o -MF CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o.d -o CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/SmartNode.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o -MF CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o.d -o CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o -c "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/SmartNode.cpp"
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.i"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/SmartNode.cpp" > CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/SmartNode.cpp" > CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.i
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.s"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/SmartNode.cpp" -o CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src/FastNoise/SmartNode.cpp" -o CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.s
 
 # Object files for target FastNoise
 FastNoise_OBJECTS = \
@@ -119,11 +119,11 @@ FastNoise_OBJECTS = \
 
 # External object files for target FastNoise
 FastNoise_EXTERNAL_OBJECTS = \
-"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o" \
-"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o" \
-"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o" \
-"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o" \
-"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o"
+"/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o" \
+"/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o" \
+"/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o" \
+"/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o" \
+"/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o"
 
 _deps/fastnoise2-build/src/libFastNoise.a: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o
 _deps/fastnoise2-build/src/libFastNoise.a: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o
@@ -135,19 +135,19 @@ _deps/fastnoise2-build/src/libFastNoise.a: _deps/fastnoise2-build/src/CMakeFiles
 _deps/fastnoise2-build/src/libFastNoise.a: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o
 _deps/fastnoise2-build/src/libFastNoise.a: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make
 _deps/fastnoise2-build/src/libFastNoise.a: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libFastNoise.a"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && $(CMAKE_COMMAND) -P CMakeFiles/FastNoise.dir/cmake_clean_target.cmake
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/FastNoise.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libFastNoise.a"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && $(CMAKE_COMMAND) -P CMakeFiles/FastNoise.dir/cmake_clean_target.cmake
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/FastNoise.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build: _deps/fastnoise2-build/src/libFastNoise.a
 .PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/clean:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && $(CMAKE_COMMAND) -P CMakeFiles/FastNoise.dir/cmake_clean.cmake
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" && $(CMAKE_COMMAND) -P CMakeFiles/FastNoise.dir/cmake_clean.cmake
 .PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/clean
 
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/depend:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nexreon/Pulpit/C++/TrakCraft "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/src" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/depend
 

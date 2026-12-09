@@ -8,9 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/glad.c" "CMakeFiles/TrakCraft.dir/src/glad.c.o" "gcc" "CMakeFiles/TrakCraft.dir/src/glad.c.o.d"
-  "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/chunk.cpp" "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o" "gcc" "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o.d"
-  "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/main.cpp" "CMakeFiles/TrakCraft.dir/src/main.cpp.o" "gcc" "CMakeFiles/TrakCraft.dir/src/main.cpp.o.d"
+  "/home/nexreon/Pulpit/C++/TrakCraft/src/glad.c" "CMakeFiles/TrakCraft.dir/src/glad.c.o" "gcc" "CMakeFiles/TrakCraft.dir/src/glad.c.o.d"
+  "/home/nexreon/Pulpit/C++/TrakCraft/src/block.cpp" "CMakeFiles/TrakCraft.dir/src/block.cpp.o" "gcc" "CMakeFiles/TrakCraft.dir/src/block.cpp.o.d"
+  "/home/nexreon/Pulpit/C++/TrakCraft/src/chunk.cpp" "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o" "gcc" "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o.d"
+  "/home/nexreon/Pulpit/C++/TrakCraft/src/main.cpp" "CMakeFiles/TrakCraft.dir/src/main.cpp.o" "gcc" "CMakeFiles/TrakCraft.dir/src/main.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

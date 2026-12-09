@@ -3,9 +3,9 @@
 # No other meaning or use of this file is supported.
 
 method=git
-command=/usr/bin/cmake;-P;/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-subbuild/fastnoise2-populate-prefix/tmp/fastnoise2-populate-gitclone.cmake
-source_dir=/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src
-work_dir=/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps
+command=/usr/bin/cmake;-P;/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-subbuild/fastnoise2-populate-prefix/tmp/fastnoise2-populate-gitclone.cmake
+source_dir=/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src
+work_dir=/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps
 repository=https://github.com/Auburn/FastNoise2.git
 remote=origin
 init_submodules=TRUE

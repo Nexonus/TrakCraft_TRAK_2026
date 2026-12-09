@@ -1,0 +1,1 @@
+ "/home/nexreon/libs/glfw-win64/lib-mingw-w64/libglfw3dll.a" -lopengl32 -lgdi32 "_deps/fastnoise2-build/src/libFastNoise.a" "_deps/glm-build/glm/libglm.a" -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 

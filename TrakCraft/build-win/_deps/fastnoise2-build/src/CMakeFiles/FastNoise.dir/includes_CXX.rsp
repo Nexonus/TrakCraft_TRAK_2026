@@ -1,0 +1,1 @@
+-I"/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include" -I"/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/include" -I"/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-build/src/fastsimd/FastSIMD_FastNoise/include"

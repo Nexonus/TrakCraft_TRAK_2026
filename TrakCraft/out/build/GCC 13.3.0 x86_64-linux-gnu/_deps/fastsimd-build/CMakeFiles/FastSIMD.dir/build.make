@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft
+CMAKE_SOURCE_DIR = /home/nexreon/Pulpit/C++/TrakCraft
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
+CMAKE_BINARY_DIR = "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
 
 # Include any dependencies generated for this target.
 include _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/depend.make
@@ -72,16 +72,16 @@ include _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/flags.make
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/flags.make
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o: _deps/fastsimd-src/src/FastSIMD.cpp
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o -MF CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o.d -o CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o -c "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/src/FastSIMD.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o -MF CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o.d -o CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o -c "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/src/FastSIMD.cpp"
 
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.i"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/src/FastSIMD.cpp" > CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/src/FastSIMD.cpp" > CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.i
 
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.s"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/src/FastSIMD.cpp" -o CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/src/FastSIMD.cpp" -o CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.s
 
 FastSIMD: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/src/FastSIMD.cpp.o
 FastSIMD: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build.make
@@ -92,10 +92,10 @@ _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build: FastSIMD
 .PHONY : _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build
 
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && $(CMAKE_COMMAND) -P CMakeFiles/FastSIMD.dir/cmake_clean.cmake
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" && $(CMAKE_COMMAND) -P CMakeFiles/FastSIMD.dir/cmake_clean.cmake
 .PHONY : _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean
 
 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/depend:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/nexreon/Pulpit/C++/TrakCraft "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/depend
 

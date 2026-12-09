@@ -1,5 +1,5 @@
 CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/main.cpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/main.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/iostream \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -158,8 +158,8 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/include/glad/glad.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/include/KHR/khrplatform.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/glad/glad.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/KHR/khrplatform.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
@@ -187,106 +187,127 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
  /usr/include/c++/13/bits/vector.tcc \
- /usr/include/glm/gtc/matrix_transform.hpp /usr/include/glm/mat4x4.hpp \
- /usr/include/glm/ext/matrix_double4x4.hpp \
- /usr/include/glm/detail/type_mat4x4.hpp \
- /usr/include/glm/detail/type_vec4.hpp \
- /usr/include/glm/detail/qualifier.hpp /usr/include/glm/detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/matrix_transform.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../mat4x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/matrix_double4x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/type_mat4x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/type_vec4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/qualifier.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/setup.hpp \
  /usr/include/c++/13/cassert /usr/include/assert.h \
- /usr/include/glm/simd/platform.h /usr/include/c++/13/cstdint \
- /usr/include/glm/detail/type_vec4.inl \
- /usr/include/glm/detail/compute_vector_relational.hpp \
- /usr/include/c++/13/limits /usr/include/glm/detail/type_mat4x4.inl \
- /usr/include/glm/matrix.hpp /usr/include/glm/detail/setup.hpp \
- /usr/include/glm/vec2.hpp /usr/include/glm/ext/vector_bool2.hpp \
- /usr/include/glm/detail/type_vec2.hpp \
- /usr/include/glm/detail/type_vec2.inl \
- /usr/include/glm/ext/vector_bool2_precision.hpp \
- /usr/include/glm/ext/vector_float2.hpp \
- /usr/include/glm/ext/vector_float2_precision.hpp \
- /usr/include/glm/ext/vector_double2.hpp \
- /usr/include/glm/ext/vector_double2_precision.hpp \
- /usr/include/glm/ext/vector_int2.hpp \
- /usr/include/glm/ext/vector_int2_sized.hpp \
- /usr/include/glm/ext/scalar_int_sized.hpp \
- /usr/include/glm/detail/setup.hpp /usr/include/glm/ext/vector_uint2.hpp \
- /usr/include/glm/ext/vector_uint2_sized.hpp \
- /usr/include/glm/ext/scalar_uint_sized.hpp /usr/include/glm/vec3.hpp \
- /usr/include/glm/ext/vector_bool3.hpp \
- /usr/include/glm/detail/type_vec3.hpp \
- /usr/include/glm/detail/type_vec3.inl \
- /usr/include/glm/ext/vector_bool3_precision.hpp \
- /usr/include/glm/ext/vector_float3.hpp \
- /usr/include/glm/ext/vector_float3_precision.hpp \
- /usr/include/glm/ext/vector_double3.hpp \
- /usr/include/glm/ext/vector_double3_precision.hpp \
- /usr/include/glm/ext/vector_int3.hpp \
- /usr/include/glm/ext/vector_int3_sized.hpp \
- /usr/include/glm/ext/vector_uint3.hpp \
- /usr/include/glm/ext/vector_uint3_sized.hpp /usr/include/glm/vec4.hpp \
- /usr/include/glm/ext/vector_bool4.hpp \
- /usr/include/glm/ext/vector_bool4_precision.hpp \
- /usr/include/glm/ext/vector_float4.hpp \
- /usr/include/glm/ext/vector_float4_precision.hpp \
- /usr/include/glm/ext/vector_double4.hpp \
- /usr/include/glm/ext/vector_double4_precision.hpp \
- /usr/include/glm/ext/vector_int4.hpp \
- /usr/include/glm/ext/vector_int4_sized.hpp \
- /usr/include/glm/ext/vector_uint4.hpp \
- /usr/include/glm/ext/vector_uint4_sized.hpp /usr/include/glm/mat2x2.hpp \
- /usr/include/glm/ext/matrix_double2x2.hpp \
- /usr/include/glm/detail/type_mat2x2.hpp \
- /usr/include/glm/detail/type_mat2x2.inl \
- /usr/include/glm/ext/matrix_double2x2_precision.hpp \
- /usr/include/glm/ext/matrix_float2x2.hpp \
- /usr/include/glm/ext/matrix_float2x2_precision.hpp \
- /usr/include/glm/mat2x3.hpp /usr/include/glm/ext/matrix_double2x3.hpp \
- /usr/include/glm/detail/type_mat2x3.hpp \
- /usr/include/glm/detail/type_mat2x3.inl \
- /usr/include/glm/ext/matrix_double2x3_precision.hpp \
- /usr/include/glm/ext/matrix_float2x3.hpp \
- /usr/include/glm/ext/matrix_float2x3_precision.hpp \
- /usr/include/glm/mat2x4.hpp /usr/include/glm/ext/matrix_double2x4.hpp \
- /usr/include/glm/detail/type_mat2x4.hpp \
- /usr/include/glm/detail/type_mat2x4.inl \
- /usr/include/glm/ext/matrix_double2x4_precision.hpp \
- /usr/include/glm/ext/matrix_float2x4.hpp \
- /usr/include/glm/ext/matrix_float2x4_precision.hpp \
- /usr/include/glm/mat3x2.hpp /usr/include/glm/ext/matrix_double3x2.hpp \
- /usr/include/glm/detail/type_mat3x2.hpp \
- /usr/include/glm/detail/type_mat3x2.inl \
- /usr/include/glm/ext/matrix_double3x2_precision.hpp \
- /usr/include/glm/ext/matrix_float3x2.hpp \
- /usr/include/glm/ext/matrix_float3x2_precision.hpp \
- /usr/include/glm/mat3x3.hpp /usr/include/glm/ext/matrix_double3x3.hpp \
- /usr/include/glm/detail/type_mat3x3.hpp \
- /usr/include/glm/detail/type_mat3x3.inl \
- /usr/include/glm/ext/matrix_double3x3_precision.hpp \
- /usr/include/glm/ext/matrix_float3x3.hpp \
- /usr/include/glm/ext/matrix_float3x3_precision.hpp \
- /usr/include/glm/mat3x4.hpp /usr/include/glm/ext/matrix_double3x4.hpp \
- /usr/include/glm/detail/type_mat3x4.hpp \
- /usr/include/glm/detail/type_mat3x4.inl \
- /usr/include/glm/ext/matrix_double3x4_precision.hpp \
- /usr/include/glm/ext/matrix_float3x4.hpp \
- /usr/include/glm/ext/matrix_float3x4_precision.hpp \
- /usr/include/glm/mat4x2.hpp /usr/include/glm/ext/matrix_double4x2.hpp \
- /usr/include/glm/detail/type_mat4x2.hpp \
- /usr/include/glm/detail/type_mat4x2.inl \
- /usr/include/glm/ext/matrix_double4x2_precision.hpp \
- /usr/include/glm/ext/matrix_float4x2.hpp \
- /usr/include/glm/ext/matrix_float4x2_precision.hpp \
- /usr/include/glm/mat4x3.hpp /usr/include/glm/ext/matrix_double4x3.hpp \
- /usr/include/glm/detail/type_mat4x3.hpp \
- /usr/include/glm/detail/type_mat4x3.inl \
- /usr/include/glm/ext/matrix_double4x3_precision.hpp \
- /usr/include/glm/ext/matrix_float4x3.hpp \
- /usr/include/glm/ext/matrix_float4x3_precision.hpp \
- /usr/include/glm/detail/func_matrix.inl /usr/include/glm/geometric.hpp \
- /usr/include/glm/detail/func_geometric.inl \
- /usr/include/glm/exponential.hpp /usr/include/glm/detail/type_vec1.hpp \
- /usr/include/glm/detail/type_vec1.inl /usr/include/c++/13/cmath \
- /usr/include/math.h /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../simd/platform.h \
+ /usr/include/c++/13/cstdint \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/type_vec4.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/compute_vector_relational.hpp \
+ /usr/include/c++/13/limits \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/type_mat4x4.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../matrix.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../vec2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_bool2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_vec2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_vec2.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_bool2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_float2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_float2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_double2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_double2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_int2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_int2_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../ext/scalar_int_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../ext/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_uint2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_uint2_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../ext/scalar_uint_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../vec3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_bool3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_vec3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_vec3.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_bool3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_float3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_float3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_double3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_double3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_int3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_int3_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_uint3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_uint3_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../vec4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_bool4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_bool4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_float4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_float4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_double4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_double4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_int4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_int4_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_uint4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/vector_uint4_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat2x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double2x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat2x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat2x2.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double2x2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float2x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float2x2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat2x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double2x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat2x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat2x3.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double2x3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float2x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float2x3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat2x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double2x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat2x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat2x4.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double2x4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float2x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float2x4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat3x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double3x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat3x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat3x2.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double3x2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float3x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float3x2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat3x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double3x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat3x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat3x3.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double3x3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float3x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float3x3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat3x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double3x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat3x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat3x4.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double3x4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float3x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float3x4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat4x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double4x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat4x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat4x2.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double4x2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float4x2.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float4x2_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../mat4x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double4x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat4x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/../detail/type_mat4x3.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_double4x3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float4x3.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/.././ext/matrix_float4x3_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/func_matrix.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../geometric.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/func_geometric.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../exponential.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/type_vec1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/type_vec1.inl \
+ /usr/include/c++/13/cmath /usr/include/math.h \
+ /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
@@ -307,64 +328,78 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/tr1/poly_hermite.tcc \
  /usr/include/c++/13/tr1/poly_laguerre.tcc \
  /usr/include/c++/13/tr1/riemann_zeta.tcc \
- /usr/include/glm/detail/func_exponential.inl \
- /usr/include/glm/vector_relational.hpp \
- /usr/include/glm/detail/func_vector_relational.inl \
- /usr/include/glm/detail/_vectorize.hpp /usr/include/glm/common.hpp \
- /usr/include/glm/detail/_fixes.hpp \
- /usr/include/glm/detail/func_common.inl \
- /usr/include/glm/detail/compute_common.hpp \
- /usr/include/glm/ext/matrix_double4x4_precision.hpp \
- /usr/include/glm/ext/matrix_float4x4.hpp \
- /usr/include/glm/ext/matrix_float4x4_precision.hpp \
- /usr/include/glm/ext/matrix_projection.hpp \
- /usr/include/glm/gtc/constants.hpp \
- /usr/include/glm/ext/scalar_constants.hpp \
- /usr/include/glm/ext/scalar_constants.inl \
- /usr/include/glm/gtc/constants.inl /usr/include/glm/trigonometric.hpp \
- /usr/include/glm/detail/func_trigonometric.inl \
- /usr/include/glm/ext/matrix_projection.inl \
- /usr/include/glm/ext/matrix_clip_space.hpp \
- /usr/include/glm/ext/matrix_clip_space.inl \
- /usr/include/glm/ext/matrix_transform.hpp \
- /usr/include/glm/ext/matrix_transform.inl \
- /usr/include/glm/gtc/matrix_transform.inl \
- /usr/include/glm/gtc/type_ptr.hpp /usr/include/glm/gtc/quaternion.hpp \
- /usr/include/glm/ext/vector_relational.hpp \
- /usr/include/glm/ext/vector_relational.inl \
- /usr/include/glm/detail/type_float.hpp \
- /usr/include/glm/ext/quaternion_common.hpp \
- /usr/include/glm/ext/quaternion_geometric.hpp \
- /usr/include/glm/ext/quaternion_geometric.inl \
- /usr/include/glm/ext/quaternion_common.inl \
- /usr/include/glm/ext/quaternion_float.hpp \
- /usr/include/glm/detail/type_quat.hpp \
- /usr/include/glm/ext/quaternion_relational.hpp \
- /usr/include/glm/ext/quaternion_relational.inl \
- /usr/include/glm/detail/type_quat.inl \
- /usr/include/glm/ext/quaternion_float_precision.hpp \
- /usr/include/glm/ext/quaternion_double.hpp \
- /usr/include/glm/ext/quaternion_double_precision.hpp \
- /usr/include/glm/ext/quaternion_trigonometric.hpp \
- /usr/include/glm/ext/quaternion_trigonometric.inl \
- /usr/include/glm/ext/quaternion_transform.hpp \
- /usr/include/glm/ext/quaternion_transform.inl \
- /usr/include/glm/gtc/quaternion.inl /usr/include/glm/gtc/epsilon.hpp \
- /usr/include/glm/detail/setup.hpp /usr/include/glm/gtc/epsilon.inl \
- /usr/include/glm/gtc/vec1.hpp /usr/include/glm/ext/vector_bool1.hpp \
- /usr/include/glm/ext/vector_bool1_precision.hpp \
- /usr/include/glm/ext/vector_float1.hpp \
- /usr/include/glm/ext/vector_float1_precision.hpp \
- /usr/include/glm/ext/vector_double1.hpp \
- /usr/include/glm/ext/vector_double1_precision.hpp \
- /usr/include/glm/ext/vector_int1.hpp \
- /usr/include/glm/ext/vector_int1_sized.hpp \
- /usr/include/glm/ext/vector_uint1.hpp \
- /usr/include/glm/ext/vector_uint1_sized.hpp /usr/include/c++/13/cstring \
- /usr/include/string.h /usr/include/strings.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/func_exponential.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../vector_relational.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../detail/func_vector_relational.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/_vectorize.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../common.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/_fixes.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/func_common.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/compute_common.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/matrix_double4x4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/matrix_float4x4.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/matrix_float4x4_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/matrix_projection.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../gtc/constants.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../gtc/../ext/scalar_constants.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../gtc/../ext/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../gtc/../ext/scalar_constants.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../gtc/constants.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../trigonometric.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/../detail/func_trigonometric.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/matrix_projection.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/matrix_clip_space.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/matrix_clip_space.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/matrix_transform.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../ext/matrix_transform.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/matrix_transform.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/type_ptr.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/quaternion.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_relational.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_relational.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../detail/type_float.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_common.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../ext/quaternion_geometric.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../ext/quaternion_geometric.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_common.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_float.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../detail/type_quat.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../detail/../ext/quaternion_relational.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../detail/../ext/quaternion_relational.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/../detail/type_quat.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_float_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_double.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_double_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_trigonometric.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_trigonometric.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_transform.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/quaternion_transform.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/quaternion.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/epsilon.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/epsilon.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/vec1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_bool1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_bool1_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_float1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_float1_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_double1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_double1_precision.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_int1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_int1_sized.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_uint1.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../gtc/../ext/vector_uint1_sized.hpp \
+ /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
- /usr/include/glm/gtc/type_ptr.inl /usr/include/glm/glm.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/type_ptr.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/glm.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/_fixes.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/setup.hpp \
  /usr/include/c++/13/climits \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
@@ -375,16 +410,20 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h /usr/include/c++/13/cfloat \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
- /usr/include/glm/fwd.hpp /usr/include/glm/packing.hpp \
- /usr/include/glm/detail/func_packing.inl \
- /usr/include/glm/detail/type_half.hpp \
- /usr/include/glm/detail/type_half.inl /usr/include/glm/integer.hpp \
- /usr/include/glm/detail/func_integer.inl \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/shader.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/camera.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/voxel.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/chunk.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/world.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/fwd.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/packing.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/func_packing.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/type_half.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/setup.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/type_half.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/integer.hpp \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/func_integer.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
  /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
  /usr/include/c++/13/bits/hashtable.h \
@@ -397,32 +436,32 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/stl_heap.h \
  /usr/include/c++/13/bits/uniform_int_dist.h \
  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/terrain.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/FastNoise.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Config.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Export.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/DispatchClass.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/FeatureEnums.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/Export.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/SmartNode.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/FastNoise.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Config.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Export.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/DispatchClass.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/FeatureEnums.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/Export.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/SmartNode.h \
  /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
  /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
  /usr/include/c++/13/array /usr/include/c++/13/compare \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/BasicGenerators.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Generator.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/BasicGenerators.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Generator.h \
  /usr/include/c++/13/atomic \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Value.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Perlin.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Simplex.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Cellular.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Fractal.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarp.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpSimplex.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpFractal.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Modifiers.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/texture.h \
- /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/include/stb/stb_image.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Value.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Perlin.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Simplex.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Cellular.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Fractal.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarp.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpSimplex.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpFractal.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Modifiers.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/texture.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/stb/stb_image.h \
  /usr/include/c++/13/stdlib.h /usr/include/c++/13/math.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h \

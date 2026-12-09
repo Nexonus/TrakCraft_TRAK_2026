@@ -3,7 +3,9 @@
 #include <glm/glm.hpp>
 #include <algorithm>
 #include <iostream>
+
 #include "chunk.h"
+#include "block.h"
 
 class TerrainGenerator {
 public:

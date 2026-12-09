@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft
+CMAKE_SOURCE_DIR = /home/nexreon/Pulpit/C++/TrakCraft
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
+CMAKE_BINARY_DIR = "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,14 +132,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src//CMakeFiles/progress.marks"
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src//CMakeFiles/progress.marks"
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/clean
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/preinstall
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/preinstall
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule
 .PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule
 
 # Convenience name for target.
@@ -172,12 +172,12 @@ FastNoise: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule
 
 # fast build rule for target.
 FastNoise/fast:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build
 .PHONY : FastNoise/fast
 
 # Convenience name for target.
 _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule
 .PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule
 
 # Convenience name for target.
@@ -186,7 +186,7 @@ FastSIMD_FastNoise: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir
 
 # fast build rule for target.
 FastSIMD_FastNoise/fast:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build
 .PHONY : FastSIMD_FastNoise/fast
 
 FastNoise/FastNoise_C.o: FastNoise/FastNoise_C.cpp.o
@@ -194,7 +194,7 @@ FastNoise/FastNoise_C.o: FastNoise/FastNoise_C.cpp.o
 
 # target to build an object file
 FastNoise/FastNoise_C.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.o
 .PHONY : FastNoise/FastNoise_C.cpp.o
 
 FastNoise/FastNoise_C.i: FastNoise/FastNoise_C.cpp.i
@@ -202,7 +202,7 @@ FastNoise/FastNoise_C.i: FastNoise/FastNoise_C.cpp.i
 
 # target to preprocess a source file
 FastNoise/FastNoise_C.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.i
 .PHONY : FastNoise/FastNoise_C.cpp.i
 
 FastNoise/FastNoise_C.s: FastNoise/FastNoise_C.cpp.s
@@ -210,7 +210,7 @@ FastNoise/FastNoise_C.s: FastNoise/FastNoise_C.cpp.s
 
 # target to generate assembly for a file
 FastNoise/FastNoise_C.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/FastNoise_C.cpp.s
 .PHONY : FastNoise/FastNoise_C.cpp.s
 
 FastNoise/Metadata.o: FastNoise/Metadata.cpp.o
@@ -218,7 +218,7 @@ FastNoise/Metadata.o: FastNoise/Metadata.cpp.o
 
 # target to build an object file
 FastNoise/Metadata.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.o
 .PHONY : FastNoise/Metadata.cpp.o
 
 FastNoise/Metadata.i: FastNoise/Metadata.cpp.i
@@ -226,7 +226,7 @@ FastNoise/Metadata.i: FastNoise/Metadata.cpp.i
 
 # target to preprocess a source file
 FastNoise/Metadata.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.i
 .PHONY : FastNoise/Metadata.cpp.i
 
 FastNoise/Metadata.s: FastNoise/Metadata.cpp.s
@@ -234,7 +234,7 @@ FastNoise/Metadata.s: FastNoise/Metadata.cpp.s
 
 # target to generate assembly for a file
 FastNoise/Metadata.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/Metadata.cpp.s
 .PHONY : FastNoise/Metadata.cpp.s
 
 FastNoise/SmartNode.o: FastNoise/SmartNode.cpp.o
@@ -242,7 +242,7 @@ FastNoise/SmartNode.o: FastNoise/SmartNode.cpp.o
 
 # target to build an object file
 FastNoise/SmartNode.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.o
 .PHONY : FastNoise/SmartNode.cpp.o
 
 FastNoise/SmartNode.i: FastNoise/SmartNode.cpp.i
@@ -250,7 +250,7 @@ FastNoise/SmartNode.i: FastNoise/SmartNode.cpp.i
 
 # target to preprocess a source file
 FastNoise/SmartNode.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.i
 .PHONY : FastNoise/SmartNode.cpp.i
 
 FastNoise/SmartNode.s: FastNoise/SmartNode.cpp.s
@@ -258,7 +258,7 @@ FastNoise/SmartNode.s: FastNoise/SmartNode.cpp.s
 
 # target to generate assembly for a file
 FastNoise/SmartNode.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/FastNoise/SmartNode.cpp.s
 .PHONY : FastNoise/SmartNode.cpp.s
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.o: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o
@@ -266,7 +266,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.o: fastsimd/FastSIMD_FastNoi
 
 # target to build an object file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.o
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.i: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.i
@@ -274,7 +274,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.i: fastsimd/FastSIMD_FastNoi
 
 # target to preprocess a source file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.i
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.i
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.s: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.s
@@ -282,7 +282,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.s: fastsimd/FastSIMD_FastNoi
 
 # target to generate assembly for a file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.s
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX2.cpp.s
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.o: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o
@@ -290,7 +290,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.o: fastsimd/FastSIMD_FastN
 
 # target to build an object file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.o
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.i: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.i
@@ -298,7 +298,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.i: fastsimd/FastSIMD_FastN
 
 # target to preprocess a source file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.i
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.i
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.s: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.s
@@ -306,7 +306,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.s: fastsimd/FastSIMD_FastN
 
 # target to generate assembly for a file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.s
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_AVX512.cpp.s
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.o: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o
@@ -314,7 +314,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.o: fastsimd/FastSIMD_FastNoi
 
 # target to build an object file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.o
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.i: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.i
@@ -322,7 +322,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.i: fastsimd/FastSIMD_FastNoi
 
 # target to preprocess a source file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.i
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.i
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.s: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.s
@@ -330,7 +330,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.s: fastsimd/FastSIMD_FastNoi
 
 # target to generate assembly for a file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.s
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE2.cpp.s
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.o: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o
@@ -338,7 +338,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.o: fastsimd/FastSIMD_FastNo
 
 # target to build an object file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.o
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.i: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.i
@@ -346,7 +346,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.i: fastsimd/FastSIMD_FastNo
 
 # target to preprocess a source file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.i:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.i
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.i
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.i
 
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.s: fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.s
@@ -354,7 +354,7 @@ fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.s: fastsimd/FastSIMD_FastNo
 
 # target to generate assembly for a file
 fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.s:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.s
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.s
 .PHONY : fastsimd/FastSIMD_FastNoise/FastSIMD_FastNoise_SSE41.cpp.s
 
 # Help Target
@@ -403,6 +403,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

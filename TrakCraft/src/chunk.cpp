@@ -1,41 +1,14 @@
 #include "chunk.h"
+#include "block.h"
+#include "block_faces.h"
 #include <glm/gtc/matrix_transform.hpp>
 
 namespace{
     constexpr int ATLAS_TILES = 16;  
-
-    struct Face{
-        glm::ivec3 dir; //Direction
-        glm::vec3 corners[4];
-        float shade; // Replace with real lightning later on.
-        int slot; // Texture slot (0 top, 1 side, 2 bottom)
-    };
-    const Face FACES[6] = {
-        {{ 1, 0, 0}, {{1,0,1},{1,0,0},{1,1,0},{1,1,1}}, 0.8f, 1}, // +X
-        {{-1, 0, 0}, {{0,0,0},{0,0,1},{0,1,1},{0,1,0}}, 0.8f, 1}, // -X
-        {{ 0, 1, 0}, {{0,1,1},{1,1,1},{1,1,0},{0,1,0}}, 1.0f, 0}, // +Y
-        {{ 0,-1, 0}, {{0,0,0},{1,0,0},{1,0,1},{0,0,1}}, 0.5f, 2}, // -Y
-        {{ 0, 0, 1}, {{0,0,1},{1,0,1},{1,1,1},{0,1,1}}, 0.9f, 1}, // +Z
-        {{ 0, 0,-1}, {{1,0,0},{0,0,0},{0,1,0},{1,1,0}}, 0.9f, 1}, // -Z
-    };
-    const float LOCAL_UV[4][2] = {{0,0},{1,0},{1,1},{0,1}};
-    // Create UV faces for directions ^
-
-    struct BlockTiles{int top, side, bottom;};
-    BlockTiles tilesFor(BlockType t){
-        switch(t){
-            case BlockType::Grass: return{0,1,2};
-            case BlockType::Silt: return{2,2,2};
-            case BlockType::Stone: return {3,3,3};
-            case BlockType::Mantle: return {4,4,4};
-            default: return {15,15,15};
-        }
-    }
     // Ambient occlussion brightness for blocks:
     const float AO_BRIGHTNESS[4] = {0.45f, 0.65f, 0.82f, 1.0f};
-    
     // We're getting rid of the initial blockColour for preview for a textureAtlas instead.
-
+    // Moved namespace parts relevant to block to block_faces.h and block.cpp appropriately.
 }
 Chunk::Chunk(glm::ivec2 c): coord(c), m_blocks(CHUNK_X * CHUNK_Y * CHUNK_Z, BlockType::Air){
     glGenVertexArrays(1, &m_vao);
@@ -64,8 +37,8 @@ void Chunk::buildMesh(){
     verts.reserve(1<<16);
 
     // [&] = capture parameters: x,y,z for lambda: return[...]
-    auto solid = [&](int x, int y, int z){
-        return sample(x,y,z) != BlockType::Air;
+    auto solid = [this](int x, int y, int z) {
+        return blockInfo(sample(x, y, z)).solid;
     };
 
     for(int y = 0; y< CHUNK_Y; ++y)
@@ -74,22 +47,24 @@ void Chunk::buildMesh(){
     {
         BlockType t = get(x,y,z);
         if (t == BlockType::Air) continue;
-        BlockTiles bt = tilesFor(t);
+        const BlockInfo& info = blockInfo(t);
 
-        for (const Face& f : FACES){
+        for (int fi = 0; fi < 6; ++fi) {
+            const Face& f = FACES[fi];
             if (solid(x + f.dir.x, y + f.dir.y, z + f.dir.z)) continue;
-            
-            // Assign UV's here:
-            int tile = f.slot==0 ? bt.top : (f.slot == 1 ? bt.side : bt.bottom);
-            const float s = 1.0f / ATLAS_TILES, eps=0.0005f;
+
+            // Assign UV's from BlockInfo::tiles for this face direction:
+            int tile = info.tiles[fi];
+            const float s = 1.0f / ATLAS_TILES, eps = 0.0005f;
             float u0 = (tile % ATLAS_TILES) * s + eps;
             float v0 = (tile / ATLAS_TILES) * s + eps;
             float size = s - 2 * eps;
+
             // AO for corners:
             glm::ivec3 n = f.dir;
-            int axis = n.x ? 0 : (n.y ? 1 :2);
+            int axis = n.x ? 0 : (n.y ? 1 : 2);
             int a = (axis + 1) % 3, b = (axis + 2) % 3;
-            glm::ivec3 base = glm::ivec3(x,y,z) + n;
+            glm::ivec3 base = glm::ivec3(x, y, z) + n;
 
             int ao[4];
             for (int k = 0; k < 4; ++k) {

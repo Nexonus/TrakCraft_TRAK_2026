@@ -3,15 +3,10 @@
 #include <cstdint>
 #include <glad/glad.h>
 #include <glm/glm.hpp>
-#include "shader.h"
 
-enum class BlockType: uint8_t{
-    Air = 0,
-    Grass,
-    Silt,
-    Stone,
-    Mantle
-};
+#include "shader.h"
+#include "block.h"
+
 constexpr int CHUNK_X = 16, CHUNK_Y = 128, CHUNK_Z = 16;
 class Chunk{
     public:
