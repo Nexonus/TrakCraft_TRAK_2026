@@ -1,5 +1,5 @@
 CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
- /home/nexreon/Pulpit/C++/TrakCraft/src/main.cpp \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/main.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/iostream \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -150,13 +150,37 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /home/nexreon/Pulpit/C++/TrakCraft/include/glad/glad.h \
- /home/nexreon/Pulpit/C++/TrakCraft/include/KHR/khrplatform.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/include/glad/glad.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/include/KHR/khrplatform.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /usr/include/GLFW/glfw3.h /usr/include/glm/gtc/matrix_transform.hpp \
- /usr/include/glm/mat4x4.hpp /usr/include/glm/ext/matrix_double4x4.hpp \
+ /usr/include/GLFW/glfw3.h /usr/include/c++/13/fstream \
+ /usr/include/c++/13/bits/codecvt.h \
+ /usr/include/x86_64-linux-gnu/c++/13/bits/basic_file.h \
+ /usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h \
+ /usr/include/c++/13/bits/fstream.tcc /usr/include/c++/13/sstream \
+ /usr/include/c++/13/bits/sstream.tcc /usr/include/c++/13/memory \
+ /usr/include/c++/13/bits/stl_tempbuf.h \
+ /usr/include/c++/13/bits/stl_uninitialized.h \
+ /usr/include/c++/13/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/13/bits/align.h /usr/include/c++/13/bits/unique_ptr.h \
+ /usr/include/c++/13/bits/shared_ptr.h \
+ /usr/include/c++/13/bits/shared_ptr_base.h \
+ /usr/include/c++/13/bits/allocated_ptr.h \
+ /usr/include/c++/13/ext/aligned_buffer.h \
+ /usr/include/c++/13/ext/concurrence.h \
+ /usr/include/c++/13/bits/shared_ptr_atomic.h \
+ /usr/include/c++/13/bits/atomic_base.h \
+ /usr/include/c++/13/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/13/backward/auto_ptr.h \
+ /usr/include/c++/13/pstl/glue_memory_defs.h \
+ /usr/include/c++/13/pstl/execution_defs.h /usr/include/c++/13/vector \
+ /usr/include/c++/13/bits/stl_vector.h \
+ /usr/include/c++/13/bits/stl_bvector.h \
+ /usr/include/c++/13/bits/vector.tcc \
+ /usr/include/glm/gtc/matrix_transform.hpp /usr/include/glm/mat4x4.hpp \
+ /usr/include/glm/ext/matrix_double4x4.hpp \
  /usr/include/glm/detail/type_mat4x4.hpp \
  /usr/include/glm/detail/type_vec4.hpp \
  /usr/include/glm/detail/qualifier.hpp /usr/include/glm/detail/setup.hpp \
@@ -330,14 +354,7 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/glm/ext/vector_uint1.hpp \
  /usr/include/glm/ext/vector_uint1_sized.hpp /usr/include/c++/13/cstring \
  /usr/include/string.h /usr/include/strings.h \
- /usr/include/glm/gtc/type_ptr.inl \
- /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
- /usr/include/c++/13/fstream /usr/include/c++/13/bits/codecvt.h \
- /usr/include/x86_64-linux-gnu/c++/13/bits/basic_file.h \
- /usr/include/x86_64-linux-gnu/c++/13/bits/c++io.h \
- /usr/include/c++/13/bits/fstream.tcc /usr/include/c++/13/sstream \
- /usr/include/c++/13/bits/sstream.tcc \
- /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h /usr/include/glm/glm.hpp \
+ /usr/include/glm/gtc/type_ptr.inl /usr/include/glm/glm.hpp \
  /usr/include/c++/13/climits \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
@@ -353,4 +370,43 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/glm/detail/type_half.hpp \
  /usr/include/glm/detail/type_half.inl /usr/include/glm/integer.hpp \
  /usr/include/glm/detail/func_integer.inl \
- /home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/shader.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/camera.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/voxel.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/chunk.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/src/terrain.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/FastNoise.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Config.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Export.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/DispatchClass.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/FeatureEnums.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/Export.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/SmartNode.h \
+ /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
+ /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
+ /usr/include/c++/13/unordered_map \
+ /usr/include/c++/13/bits/unordered_map.h \
+ /usr/include/c++/13/bits/hashtable.h \
+ /usr/include/c++/13/bits/hashtable_policy.h \
+ /usr/include/c++/13/bits/enable_special_members.h \
+ /usr/include/c++/13/bits/node_handle.h \
+ /usr/include/c++/13/bits/erase_if.h /usr/include/c++/13/array \
+ /usr/include/c++/13/compare /usr/include/c++/13/bits/stl_algo.h \
+ /usr/include/c++/13/bits/algorithmfwd.h \
+ /usr/include/c++/13/bits/stl_heap.h \
+ /usr/include/c++/13/bits/uniform_int_dist.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/BasicGenerators.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Generator.h \
+ /usr/include/c++/13/algorithm \
+ /usr/include/c++/13/pstl/glue_algorithm_defs.h \
+ /usr/include/c++/13/atomic \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Value.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Perlin.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Simplex.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Cellular.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Fractal.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarp.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpSimplex.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/DomainWarpFractal.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Modifiers.h \
+ /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h

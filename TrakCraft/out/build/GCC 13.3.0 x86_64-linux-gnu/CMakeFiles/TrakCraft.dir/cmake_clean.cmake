@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o"
+  "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o.d"
   "CMakeFiles/TrakCraft.dir/src/glad.c.o"
   "CMakeFiles/TrakCraft.dir/src/glad.c.o.d"
   "CMakeFiles/TrakCraft.dir/src/main.cpp.o"

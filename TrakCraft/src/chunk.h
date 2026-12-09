@@ -1,0 +1,40 @@
+#pragma once
+#include <vector>
+#include <cstdint>
+#include <glad/glad.h>
+#include <glm/glm.hpp>
+#include "shader.h"
+
+enum class BlockType: uint8_t{
+    Air = 0,
+    Grass,
+    Silt,
+    Stone,
+    Mantle
+};
+constexpr int CHUNK_X = 16, CHUNK_Y = 64, CHUNK_Z = 16;
+class Chunk{
+    public:
+        glm::ivec2 coord; 
+        explicit Chunk(glm::ivec2 c);
+        ~Chunk();
+        Chunk(const Chunk&) = delete;
+        Chunk& operator=(const Chunk&) = delete;
+
+        static constexpr int index(int x, int y, int z){
+            return x + CHUNK_X * (z + CHUNK_Z * y);
+        }
+        static bool inBounds(int x, int y, int z){
+            return x >= 0 && x < CHUNK_X && y >= 0 && y < CHUNK_Y && z >= 0 && z < CHUNK_Z;
+        }
+        BlockType get(int x, int y, int z) const{
+            return inBounds(x,y,z) ? m_blocks[index(x,y,z)] : BlockType::Air;
+        }
+        void set(int x, int y, int z, BlockType t) {m_blocks[index(x,y,z)] = t;}
+        void buildMesh();
+        void draw(const Shader& shader) const;
+    private:
+        std::vector<BlockType>m_blocks;
+        GLuint m_vao = 0, m_vbo = 0, m_ebo = 0;
+        GLsizei m_indexCount = 0;
+};

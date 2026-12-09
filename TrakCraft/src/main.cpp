@@ -1,14 +1,22 @@
 #include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
-#include "shader.h"
-#include "camera.h"
 #include <string>
 #include <fstream>
 #include <sstream>
+#include <memory>
+#include <vector>
+
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <glm/glm.hpp>
+#include "shader.h"
+#include "camera.h"
+
 #include "voxel.h"
+#include "chunk.h"
+#include "terrain.h"
+
 
 Camera camera;
 
@@ -76,10 +84,28 @@ int main() {
 
     { // ZASOBY GL tutaj:
         Shader shader("shaders/first.vert", "shaders/first.frag");
-        VoxelMesh cube;
-        Voxel voxel;
-        voxel.position = {0, 0, 0};
-        voxel.type = VoxelType::Grass;
+        TerrainGenerator gen(1337);
+
+        std::vector<glm::ivec2> coords = {
+            {-1, 1} ,{0, 1} ,{1, 1},
+            {-1, 0} ,{0, 0} ,{1, 0},
+            {-1,-1} ,{0,-1} ,{1,-1}
+        };
+
+        std::vector<std::unique_ptr<Chunk>> chunks;
+        chunks.reserve(coords.size());
+
+        for (const auto& c : coords) {
+            auto chunk = std::make_unique<Chunk>(c);
+            gen.fill(*chunk);
+            chunk->buildMesh();
+            chunks.push_back(std::move(chunk));
+        }
+
+        //VoxelMesh cube;
+        //Voxel voxel;
+        //voxel.position = {0, 0, 0};
+        //voxel.type = VoxelType::Grass;
 
         glEnable(GL_DEPTH_TEST);
         glEnable(GL_CULL_FACE);
@@ -104,7 +130,10 @@ int main() {
                 shader.setMat4("view", camera.getViewMatrix());
                 shader.setMat4("projection", projection);
 
-                voxel.draw(cube, shader);
+                for (const auto& chunk : chunks) {
+                    chunk->draw(shader);
+                }
+                //voxel.draw(cube, shader);
 
                 glfwSwapBuffers(window);
                 glfwPollEvents();

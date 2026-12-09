@@ -54,41 +54,111 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/nexreon/Pulpit/C++/TrakCraft
+CMAKE_SOURCE_DIR = /home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
+CMAKE_BINARY_DIR = "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu"
 
 #=============================================================================
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
 all: CMakeFiles/TrakCraft.dir/all
+all: _deps/fastnoise2-build/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
-preinstall:
+preinstall: _deps/fastnoise2-build/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: CMakeFiles/TrakCraft.dir/clean
+clean: _deps/fastnoise2-build/clean
 .PHONY : clean
+
+#=============================================================================
+# Directory level rules for directory _deps/fastnoise2-build
+
+# Recursive "all" directory target.
+_deps/fastnoise2-build/all: _deps/fastnoise2-build/src/all
+.PHONY : _deps/fastnoise2-build/all
+
+# Recursive "preinstall" directory target.
+_deps/fastnoise2-build/preinstall: _deps/fastnoise2-build/src/preinstall
+.PHONY : _deps/fastnoise2-build/preinstall
+
+# Recursive "clean" directory target.
+_deps/fastnoise2-build/clean: _deps/fastnoise2-build/src/clean
+.PHONY : _deps/fastnoise2-build/clean
+
+#=============================================================================
+# Directory level rules for directory _deps/fastnoise2-build/src
+
+# Recursive "all" directory target.
+_deps/fastnoise2-build/src/all: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all
+_deps/fastnoise2-build/src/all: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
+_deps/fastnoise2-build/src/all: _deps/fastsimd-build/all
+.PHONY : _deps/fastnoise2-build/src/all
+
+# Recursive "preinstall" directory target.
+_deps/fastnoise2-build/src/preinstall: _deps/fastsimd-build/preinstall
+.PHONY : _deps/fastnoise2-build/src/preinstall
+
+# Recursive "clean" directory target.
+_deps/fastnoise2-build/src/clean: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/clean
+_deps/fastnoise2-build/src/clean: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/clean
+_deps/fastnoise2-build/src/clean: _deps/fastsimd-build/clean
+.PHONY : _deps/fastnoise2-build/src/clean
+
+#=============================================================================
+# Directory level rules for directory _deps/fastsimd-build
+
+# Recursive "all" directory target.
+_deps/fastsimd-build/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+_deps/fastsimd-build/all: _deps/fastsimd-build/dispatch/all
+.PHONY : _deps/fastsimd-build/all
+
+# Recursive "preinstall" directory target.
+_deps/fastsimd-build/preinstall: _deps/fastsimd-build/dispatch/preinstall
+.PHONY : _deps/fastsimd-build/preinstall
+
+# Recursive "clean" directory target.
+_deps/fastsimd-build/clean: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean
+_deps/fastsimd-build/clean: _deps/fastsimd-build/dispatch/clean
+.PHONY : _deps/fastsimd-build/clean
+
+#=============================================================================
+# Directory level rules for directory _deps/fastsimd-build/dispatch
+
+# Recursive "all" directory target.
+_deps/fastsimd-build/dispatch/all:
+.PHONY : _deps/fastsimd-build/dispatch/all
+
+# Recursive "preinstall" directory target.
+_deps/fastsimd-build/dispatch/preinstall:
+.PHONY : _deps/fastsimd-build/dispatch/preinstall
+
+# Recursive "clean" directory target.
+_deps/fastsimd-build/dispatch/clean:
+.PHONY : _deps/fastsimd-build/dispatch/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/TrakCraft.dir
 
 # All Build rule for target.
-CMakeFiles/TrakCraft.dir/all:
+CMakeFiles/TrakCraft.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+CMakeFiles/TrakCraft.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all
+CMakeFiles/TrakCraft.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=1,2,3 "Built target TrakCraft"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=10,11,12,13 "Built target TrakCraft"
 .PHONY : CMakeFiles/TrakCraft.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/TrakCraft.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 3
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 13
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/TrakCraft.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
 .PHONY : CMakeFiles/TrakCraft.dir/rule
 
 # Convenience name for target.
@@ -99,6 +169,85 @@ TrakCraft: CMakeFiles/TrakCraft.dir/rule
 CMakeFiles/TrakCraft.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/clean
 .PHONY : CMakeFiles/TrakCraft.dir/clean
+
+#=============================================================================
+# Target rules for target _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir
+
+# All Build rule for target.
+_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
+	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/depend
+	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=1,2,3,4 "Built target FastNoise"
+.PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all
+
+# Build rule for subdir invocation for target.
+_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 9
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
+.PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule
+
+# Convenience name for target.
+FastNoise: _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/rule
+.PHONY : FastNoise
+
+# clean rule for target.
+_deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/clean:
+	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/clean
+.PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastNoise.dir/clean
+
+#=============================================================================
+# Target rules for target _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir
+
+# All Build rule for target.
+_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/depend
+	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=6,7,8,9 "Built target FastSIMD_FastNoise"
+.PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
+
+# Build rule for subdir invocation for target.
+_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
+.PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule
+
+# Convenience name for target.
+FastSIMD_FastNoise: _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/rule
+.PHONY : FastSIMD_FastNoise
+
+# clean rule for target.
+_deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/clean:
+	$(MAKE) $(MAKESILENT) -f _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/build.make _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/clean
+.PHONY : _deps/fastnoise2-build/src/CMakeFiles/FastSIMD_FastNoise.dir/clean
+
+#=============================================================================
+# Target rules for target _deps/fastsimd-build/CMakeFiles/FastSIMD.dir
+
+# All Build rule for target.
+_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all:
+	$(MAKE) $(MAKESILENT) -f _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build.make _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/depend
+	$(MAKE) $(MAKESILENT) -f _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build.make _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=5 "Built target FastSIMD"
+.PHONY : _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+
+# Build rule for subdir invocation for target.
+_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
+.PHONY : _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/rule
+
+# Convenience name for target.
+FastSIMD: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/rule
+.PHONY : FastSIMD
+
+# clean rule for target.
+_deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean:
+	$(MAKE) $(MAKESILENT) -f _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/build.make _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean
+.PHONY : _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
