@@ -164,6 +164,28 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_vector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_bvector.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/vector.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/cmath \
+ /usr/share/mingw-w64/include/math.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/specfun.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/limits \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/gamma.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/special_function_util.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/bessel_function.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/beta_function.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/ell_integral.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/exp_integral.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/hypergeometric.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/legendre_function.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/modified_bessel_func.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/poly_hermite.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/poly_laguerre.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/riemann_zeta.tcc \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/algorithm \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_algo.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/algorithmfwd.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_heap.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/uniform_int_dist.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/pstl/glue_algorithm_defs.h \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/matrix_transform.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/../mat4x4.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/matrix_double4x4.hpp \
@@ -177,7 +199,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/cstdint \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/type_vec4.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/compute_vector_relational.hpp \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/limits \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/type_mat4x4.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../matrix.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/setup.hpp \
@@ -284,21 +305,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../exponential.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/type_vec1.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/type_vec1.inl \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/cmath \
- /usr/share/mingw-w64/include/math.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/specfun.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/gamma.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/special_function_util.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/bessel_function.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/beta_function.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/ell_integral.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/exp_integral.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/hypergeometric.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/legendre_function.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/modified_bessel_func.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/poly_hermite.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/poly_laguerre.tcc \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/tr1/riemann_zeta.tcc \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/func_exponential.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../vector_relational.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../detail/setup.hpp \
@@ -383,11 +389,17 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/detail/type_half.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/integer.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/detail/func_integer.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imconfig.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/stdarg.h \
+ /usr/share/mingw-w64/include/stdarg.h \
+ /usr/share/mingw-w64/include/_mingw_stdarg.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_glfw.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_opengl3.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/player.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/functional \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/std_function.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/unordered_map \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/unordered_map.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/hashtable.h \
@@ -395,12 +407,12 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/enable_special_members.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/node_handle.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/erase_if.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/algorithm \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_algo.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/algorithmfwd.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_heap.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/uniform_int_dist.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/pstl/glue_algorithm_defs.h \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/array \
+ /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/compare \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include/FastNoise/FastNoise.h \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include/FastNoise/Utility/Config.h \
@@ -411,10 +423,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include/FastNoise/Utility/SmartNode.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/utility \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/stl_relops.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/functional \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/bits/std_function.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/array \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/compare \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include/FastNoise/Generators/BasicGenerators.h \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include/FastNoise/Generators/Generator.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/atomic \
@@ -430,9 +438,9 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/texture.h \
  /home/nexreon/Pulpit/C++/TrakCraft/include/stb/stb_image.h \
- /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/stdarg.h \
- /usr/share/mingw-w64/include/stdarg.h \
- /usr/share/mingw-w64/include/_mingw_stdarg.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/framerate.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/debug.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/stb/stb_image.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/math.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/emmintrin.h \
  /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/xmmintrin.h \

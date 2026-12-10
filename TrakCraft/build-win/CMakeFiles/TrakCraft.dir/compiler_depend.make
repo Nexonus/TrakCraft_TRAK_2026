@@ -907,7 +907,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: /home/nexreon/Pulpit/C++/TrakCraft/sr
   /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/texture.h \
-  /home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
   /home/nexreon/libs/glfw-win64/include/GLFW/glfw3.h \
   /usr/lib/gcc/x86_64-w64-mingw32/13-win32/include/c++/algorithm \
@@ -1173,8 +1172,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: /home/nexreon/Pulpit/C++/TrakCraft/sr
 /home/nexreon/libs/glfw-win64/include/GLFW/glfw3.h:
 
 /home/nexreon/Pulpit/C++/TrakCraft/src/world.h:
-
-/home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h:
 
 /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h:
 

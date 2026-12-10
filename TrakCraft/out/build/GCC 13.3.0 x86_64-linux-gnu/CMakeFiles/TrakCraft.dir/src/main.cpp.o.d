@@ -186,7 +186,34 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/pstl/execution_defs.h /usr/include/c++/13/vector \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
- /usr/include/c++/13/bits/vector.tcc \
+ /usr/include/c++/13/bits/vector.tcc /usr/include/c++/13/cmath \
+ /usr/include/math.h /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+ /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+ /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+ /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+ /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+ /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h \
+ /usr/include/x86_64-linux-gnu/bits/iscanonical.h \
+ /usr/include/c++/13/bits/specfun.h /usr/include/c++/13/limits \
+ /usr/include/c++/13/tr1/gamma.tcc \
+ /usr/include/c++/13/tr1/special_function_util.h \
+ /usr/include/c++/13/tr1/bessel_function.tcc \
+ /usr/include/c++/13/tr1/beta_function.tcc \
+ /usr/include/c++/13/tr1/ell_integral.tcc \
+ /usr/include/c++/13/tr1/exp_integral.tcc \
+ /usr/include/c++/13/tr1/hypergeometric.tcc \
+ /usr/include/c++/13/tr1/legendre_function.tcc \
+ /usr/include/c++/13/tr1/modified_bessel_func.tcc \
+ /usr/include/c++/13/tr1/poly_hermite.tcc \
+ /usr/include/c++/13/tr1/poly_laguerre.tcc \
+ /usr/include/c++/13/tr1/riemann_zeta.tcc /usr/include/c++/13/algorithm \
+ /usr/include/c++/13/bits/stl_algo.h \
+ /usr/include/c++/13/bits/algorithmfwd.h \
+ /usr/include/c++/13/bits/stl_heap.h \
+ /usr/include/c++/13/bits/uniform_int_dist.h \
+ /usr/include/c++/13/pstl/glue_algorithm_defs.h \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/matrix_transform.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/../mat4x4.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/matrix_double4x4.hpp \
@@ -199,7 +226,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /usr/include/c++/13/cstdint \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/type_vec4.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/compute_vector_relational.hpp \
- /usr/include/c++/13/limits \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/type_mat4x4.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../matrix.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/setup.hpp \
@@ -306,28 +332,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../exponential.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/type_vec1.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/type_vec1.inl \
- /usr/include/c++/13/cmath /usr/include/math.h \
- /usr/include/x86_64-linux-gnu/bits/math-vector.h \
- /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
- /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
- /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
- /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
- /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h \
- /usr/include/x86_64-linux-gnu/bits/iscanonical.h \
- /usr/include/c++/13/bits/specfun.h /usr/include/c++/13/tr1/gamma.tcc \
- /usr/include/c++/13/tr1/special_function_util.h \
- /usr/include/c++/13/tr1/bessel_function.tcc \
- /usr/include/c++/13/tr1/beta_function.tcc \
- /usr/include/c++/13/tr1/ell_integral.tcc \
- /usr/include/c++/13/tr1/exp_integral.tcc \
- /usr/include/c++/13/tr1/hypergeometric.tcc \
- /usr/include/c++/13/tr1/legendre_function.tcc \
- /usr/include/c++/13/tr1/modified_bessel_func.tcc \
- /usr/include/c++/13/tr1/poly_hermite.tcc \
- /usr/include/c++/13/tr1/poly_laguerre.tcc \
- /usr/include/c++/13/tr1/riemann_zeta.tcc \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/func_exponential.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../vector_relational.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/gtc/.././ext/../detail/../detail/../detail/../detail/../detail/setup.hpp \
@@ -418,23 +422,25 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/type_half.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/integer.hpp \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/func_integer.inl \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imconfig.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_glfw.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_opengl3.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/player.h \
+ /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
  /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
  /usr/include/c++/13/bits/hashtable.h \
  /usr/include/c++/13/bits/hashtable_policy.h \
  /usr/include/c++/13/bits/enable_special_members.h \
  /usr/include/c++/13/bits/node_handle.h \
- /usr/include/c++/13/bits/erase_if.h /usr/include/c++/13/algorithm \
- /usr/include/c++/13/bits/stl_algo.h \
- /usr/include/c++/13/bits/algorithmfwd.h \
- /usr/include/c++/13/bits/stl_heap.h \
- /usr/include/c++/13/bits/uniform_int_dist.h \
- /usr/include/c++/13/pstl/glue_algorithm_defs.h \
+ /usr/include/c++/13/bits/erase_if.h /usr/include/c++/13/array \
+ /usr/include/c++/13/compare \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/FastNoise.h \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/Config.h \
@@ -444,8 +450,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastsimd-src/include/FastSIMD/Utility/Export.h \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Utility/SmartNode.h \
  /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
- /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
- /usr/include/c++/13/array /usr/include/c++/13/compare \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/BasicGenerators.h \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Generator.h \
  /usr/include/c++/13/atomic \
@@ -461,7 +465,11 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/fastnoise2-src/include/FastNoise/Generators/Blends.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/texture.h \
  /home/nexreon/Pulpit/C++/TrakCraft/include/stb/stb_image.h \
- /usr/include/c++/13/stdlib.h /usr/include/c++/13/math.h \
+ /usr/include/c++/13/stdlib.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/framerate.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/src/debug.h \
+ /home/nexreon/Pulpit/C++/TrakCraft/include/stb/stb_image.h \
+ /usr/include/c++/13/math.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h \

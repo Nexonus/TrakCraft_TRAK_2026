@@ -7,12 +7,17 @@
 #include "shader.h"
 #include "block.h"
 // This is the setup for the chunk - We define a finite Y-height and we [do not] split the world into Y-chunks.
-constexpr int CHUNK_X = 16, CHUNK_Y = 192, CHUNK_Z = 16;
+constexpr int CHUNK_X = 16, CHUNK_Y = 256, CHUNK_Z = 16;
 class Chunk{
     public:
         Chunk* neighbor[4] = {};
         bool meshed = false; // Should we mesh the chunk?
         BlockType sample(int x, int y, int z) const;
+
+        uint64_t getVertexCount() const { return m_vertexCount; }
+        uint64_t getIndexCount() const { return static_cast<uint64_t>(m_indexCount); }
+        uint64_t getTriangleCount() const { return static_cast<uint64_t>(m_indexCount / 3); }
+        uint64_t getFaceCount() const { return static_cast<uint64_t>(m_indexCount / 6); }
 
         glm::ivec2 coord; 
         explicit Chunk(glm::ivec2 c);
@@ -33,6 +38,7 @@ class Chunk{
         void buildMesh();
         void draw(const Shader& shader) const;
     private:
+        uint64_t m_vertexCount = 0;
         std::vector<BlockType>m_blocks;
         GLuint m_vao = 0, m_vbo = 0, m_ebo = 0;
         GLsizei m_indexCount = 0;

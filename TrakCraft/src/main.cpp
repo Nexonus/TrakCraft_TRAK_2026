@@ -6,22 +6,42 @@
 #include <sstream>
 #include <memory>
 #include <vector>
+#include <cmath>
+#include <algorithm>
 
+// graphics and math stuff here:
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/glm.hpp>
-#include "shader.h"
-#include "camera.h"
 
+// ImGui for rendering pixels on screen - F3 debug hud atm:
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
+
+// headers and our cpp files here:
+#include "shader.h"
+#include "player.h"
 #include "chunk.h"
 #include "world.h"
 #include "terrain.h"
+#include "texture.h"
+#include "framerate.h"
+#include "debug.h"
 
 #define STB_IMAGE_IMPLEMENTATION
-#include "texture.h"
+#include "stb_image.h"
 
+Player player;
+World* g_world = nullptr;
 
-Camera camera;
+// Debug stats for nerds:
+Framerate fpsCounter;
+Framerate tpsCounter;
+DebugStats debug;
+bool f3Prev = false;
+constexpr double FIXED_DT = 1.0 / 60.0; // Target 60 TPS simulation rate
+// -----
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
@@ -29,32 +49,55 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 
 void mouse_callback(GLFWwindow* window, double xpos, double ypos) {
     static bool firstMouse = true;
-    static double lastX = 0, lastY = 0;
+    static double lastX = 0.0, lastY = 0.0;
 
     if (firstMouse) {
         lastX = xpos;
         lastY = ypos;
         firstMouse = false;
     }
-    float dx = float(xpos - lastX);
-    float dy = float(lastY - ypos);
+    float dx = static_cast<float>(xpos - lastX);
+    float dy = static_cast<float>(lastY - ypos);
     lastX = xpos;
     lastY = ypos;
 
-    camera.processMouse(dx, dy);
+    player.look(dx, dy);
 }
 
-void processInput(GLFWwindow* window, float dt) {
-    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
-        glfwSetWindowShouldClose(window, true);
+BlockType sampleWorldBlock(int wx, int wy, int wz) {
+    if (!g_world || wy < 0 || wy >= CHUNK_Y) {
+        return BlockType::Air;
+    }
 
-    using M = Camera::Move;
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) camera.processKeyboard(M::Forward, dt);
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) camera.processKeyboard(M::Backward, dt);
-    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) camera.processKeyboard(M::Left, dt);
-    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) camera.processKeyboard(M::Right, dt);
-    if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS) camera.processKeyboard(M::Up, dt);
-    if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) camera.processKeyboard(M::Down, dt);
+    int cx = static_cast<int>(std::floor(static_cast<float>(wx) / CHUNK_X));
+    int cz = static_cast<int>(std::floor(static_cast<float>(wz) / CHUNK_Z));
+
+    int lx = wx - cx * CHUNK_X;
+    int lz = wz - cz * CHUNK_Z;
+    if (lx < 0) lx += CHUNK_X;
+    if (lz < 0) lz += CHUNK_Z;
+
+    const Chunk* chunk = g_world->at(cx, cz);
+    if (!chunk) {
+        return BlockType::Air;
+    }
+    return chunk->get(lx, wy, lz);
+}
+
+void stepPlayerFromInput(GLFWwindow* window, float dt) {
+    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+        glfwSetWindowShouldClose(window, true);
+    }
+
+    bool fwd   = glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS;
+    bool back  = glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS;
+    bool left  = glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS;
+    bool right = glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS;
+    bool jump  = glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
+    bool run   = (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) ||
+                 (glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS);
+
+    player.update(dt, fwd, back, left, right, jump, run, sampleWorldBlock);
 }
 
 int main() {
@@ -74,9 +117,17 @@ int main() {
         return -1;
     }
 
-    glfwMakeContextCurrent(window); // Po kontekście ładujemy GLAD jako loader do API OpenGL.
-    
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback); 
+    glfwMakeContextCurrent(window);
+    // Initialize ImGUI here:
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init("#version 330");
+    ///
+
+    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwSetCursorPosCallback(window, mouse_callback);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -84,63 +135,136 @@ int main() {
         std::cerr << "Failed to initialize GLAD" << std::endl;
         return -1;
     }
-    camera.cameraPos = glm::vec3(0.0f, 60.0f, 80.0f);
 
-    { // ZASOBY GL tutaj:
+    {
         Shader shader("shaders/first.vert", "shaders/first.frag");
-        // Generate world here:
 
         World world(1337);
+        g_world = &world;
         constexpr int RENDER_CHUNKS = 12;
 
-        // ------------ Single voxel test
-        //VoxelMesh cube;
-        //Voxel voxel;
-        //voxel.position = {0, 0, 0};
-        //voxel.type = VoxelType::Grass;
+        const float spawnX = 0.0f;
+        const float spawnZ = 80.0f;
+
+        world.update(glm::vec3(spawnX, 100.0f, spawnZ), RENDER_CHUNKS);
+
+        int bx = static_cast<int>(std::floor(spawnX));
+        int bz = static_cast<int>(std::floor(spawnZ));
+        float spawnY = static_cast<float>(CHUNK_Y - 2);
+
+        for (int y = CHUNK_Y - 1; y >= 1; --y) {
+            if (sampleWorldBlock(bx, y, bz) != BlockType::Air) {
+                spawnY = static_cast<float>(y + 1) + 0.1f;
+                break;
+            }
+        }
+
+        player.pos = glm::vec3(spawnX, spawnY, spawnZ);
+        player.vel = glm::vec3(0.0f);
+        player.syncCamera();
 
         glEnable(GL_DEPTH_TEST);
         glEnable(GL_CULL_FACE);
-        glCullFace(GL_BACK); // Nieco rzeczy się pozmieniało tutaj dodajemy culling.
-        glFrontFace(GL_CCW); 
-        
+        glCullFace(GL_BACK);
+        glFrontFace(GL_CCW);
+
         glm::mat4 projection = glm::perspective(glm::radians(60.0f), 1920.0f / 1080.0f, 0.1f, 300.0f);
 
-        float lastFrame = 0.0f;
-        // Load texture atlas here:
         GLuint atlas = loadTexture("assets/atlas.png");
         if (atlas == 0) {
             std::cerr << "[Texture] FAILED to load assets/atlas.png\n";
         } else {
             std::cout << "[Texture] Loaded assets/atlas.png successfully (GL ID: " << atlas << ")\n";
         }
+
+        double lastTime = glfwGetTime();
+        double accumulator = 0.0;
+
         while (!glfwWindowShouldClose(window)) {
-                float now = (float)glfwGetTime();
-                float dt = now - lastFrame;
-                lastFrame = now;
+            double now = glfwGetTime();
+            double frameDt = std::min(now - lastTime, 0.05);
+            lastTime = now;
 
-                processInput(window, dt);
-                
-                glClearColor(0.53f, 0.81f, 0.92f, 1.0f);
-                glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            RenderMeshStats meshStats{};
+            world.draw(shader, meshStats);
 
-                shader.use();
-                shader.setInt("atlas", 0);
-                shader.setMat4("view", camera.getViewMatrix());
-                shader.setMat4("projection", projection);
+            fpsCounter.tick(frameDt);
 
-                glActiveTexture(GL_TEXTURE0);
-                glBindTexture(GL_TEXTURE_2D, atlas);
+            debug.fps = fpsCounter.rate;
+            debug.tps = tpsCounter.rate;
+            debug.pos = player.pos;
+            debug.faces = meshStats.faces;
+            debug.triangles = meshStats.triangles;
+            debug.vertices = meshStats.vertices;
 
-                world.update(camera.cameraPos, RENDER_CHUNKS);
-                world.draw(shader); 
-                //voxel.draw(cube, shader);
-
-                glfwSwapBuffers(window);
-                glfwPollEvents();
+            bool f3Down = glfwGetKey(window, GLFW_KEY_F3) == GLFW_PRESS;
+            if (f3Down && !f3Prev) {
+                debug.toggle();
             }
-            glDeleteTextures(1, &atlas);
+            f3Prev = f3Down;
+
+            world.update(player.camera.cameraPos, RENDER_CHUNKS);
+
+            accumulator += frameDt;
+            while (accumulator >= FIXED_DT) {
+                stepPlayerFromInput(window, static_cast<float>(FIXED_DT));
+                tpsCounter.tick(FIXED_DT);
+                accumulator -= FIXED_DT;
+            }
+
+            glClearColor(0.53f, 0.81f, 0.92f, 1.0f);
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+            shader.use();
+            shader.setInt("atlas", 0);
+            shader.setMat4("view", player.camera.getViewMatrix());
+            shader.setMat4("projection", projection);
+
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, atlas);
+
+            world.draw(shader);
+
+            fpsCounter.tick(frameDt);
+
+            debug.fps = fpsCounter.rate;
+            debug.tps = tpsCounter.rate;
+            debug.pos = player.pos;
+            
+            ImGui_ImplOpenGL3_NewFrame();
+            ImGui_ImplGlfw_NewFrame();
+            ImGui::NewFrame();
+
+            if (debug.enabled) {
+                ImGui::SetNextWindowPos(ImVec2(12.0f, 12.0f), ImGuiCond_Always);
+                ImGui::SetNextWindowBgAlpha(0.55f);
+
+                ImGuiWindowFlags flags =
+                    ImGuiWindowFlags_NoDecoration |
+                    ImGuiWindowFlags_AlwaysAutoResize |
+                    ImGuiWindowFlags_NoSavedSettings |
+                    ImGuiWindowFlags_NoFocusOnAppearing |
+                    ImGuiWindowFlags_NoNav |
+                    ImGuiWindowFlags_NoMouseInputs;
+
+                ImGui::Begin("##F3DebugHUD", nullptr, flags);
+                ImGui::TextUnformatted(debug.formatOverlay().c_str());
+                ImGui::End();
+            }
+
+            ImGui::Render();
+            ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+            glfwSwapBuffers(window);
+            glfwPollEvents();
         }
+
+        g_world = nullptr;
+        glDeleteTextures(1, &atlas);
+    }
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
 
     glfwDestroyWindow(window);
     glfwTerminate();

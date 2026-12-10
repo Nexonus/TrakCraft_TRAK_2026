@@ -22,15 +22,30 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glm)
 
+set(IMGUI_DIR "${CMAKE_SOURCE_DIR}/include/imgui")
+
+set(IMGUI_SOURCES
+    "${IMGUI_DIR}/imgui.cpp"
+    "${IMGUI_DIR}/imgui_draw.cpp"
+    "${IMGUI_DIR}/imgui_tables.cpp"
+    "${IMGUI_DIR}/imgui_widgets.cpp"
+    "${IMGUI_DIR}/backends/imgui_impl_glfw.cpp"
+    "${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp"
+)
+
 add_executable(TrakCraft
     src/main.cpp
     src/glad.c
     src/chunk.cpp
     src/block.cpp
+    ${IMGUI_SOURCES}
 )
 
 target_include_directories(TrakCraft PRIVATE
     ${CMAKE_SOURCE_DIR}/include
+    ${IMGUI_DIR}
+    ${IMGUI_DIR}/backends
+    ${CMAKE_SOURCE_DIR}/include/stb
     ${CMAKE_SOURCE_DIR}/src
     "$ENV{HOME}/libs/glm"
 )

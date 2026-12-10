@@ -35,6 +35,8 @@ void Chunk::buildMesh(){
     std::vector<float> verts;
     std::vector<unsigned>indices;
     verts.reserve(1<<16);
+    m_vertexCount = 0;
+    m_indexCount = 0;
 
     // [&] = capture parameters: x,y,z for lambda: return[...]
     auto solid = [this](int x, int y, int z) {
@@ -98,6 +100,8 @@ void Chunk::buildMesh(){
     }
 
     m_indexCount = (GLsizei)indices.size();
+    m_vertexCount = static_cast<uint64_t>(verts.size() / 6);
+    m_indexCount  = static_cast<GLsizei>(indices.size());
     glBindVertexArray(m_vao);
     glBindBuffer(GL_ARRAY_BUFFER, m_vbo);
     glBufferData(GL_ARRAY_BUFFER, verts.size() * sizeof(float), verts.data(), GL_STATIC_DRAW);

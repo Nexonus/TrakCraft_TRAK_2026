@@ -185,12 +185,12 @@ CMakeFiles/TrakCraft.dir/all: _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/all
 CMakeFiles/TrakCraft.dir/all: _deps/glm-build/glm/CMakeFiles/glm.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrakCraft.dir/build.make CMakeFiles/TrakCraft.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=10,11,12,13,14 "Built target TrakCraft"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=10,11,12,13,14,15,16,17,18,19,20 "Built target TrakCraft"
 .PHONY : CMakeFiles/TrakCraft.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/TrakCraft.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 16
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 22
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/TrakCraft.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" 0
 .PHONY : CMakeFiles/TrakCraft.dir/rule
@@ -290,7 +290,7 @@ _deps/fastsimd-build/CMakeFiles/FastSIMD.dir/clean:
 _deps/glm-build/glm/CMakeFiles/glm.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/glm-build/glm/CMakeFiles/glm.dir/build.make _deps/glm-build/glm/CMakeFiles/glm.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/glm-build/glm/CMakeFiles/glm.dir/build.make _deps/glm-build/glm/CMakeFiles/glm.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=15,16 "Built target glm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=21,22 "Built target glm"
 .PHONY : _deps/glm-build/glm/CMakeFiles/glm.dir/all
 
 # Build rule for subdir invocation for target.

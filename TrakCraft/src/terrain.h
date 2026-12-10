@@ -24,14 +24,15 @@ public:
 
     explicit TerrainGenerator(int seed) : m_seed(seed) {
         // Base:
-        m_cont  = makeField(1850.5f, 4);
-        m_eros  = makeField(585.0f, 4);
-        m_weird = makeField(274.0f, 3);
+        m_cont  = makeField(1274.5f, 4);
+        m_eros  = makeField(984.0f, 4);
+        m_weird = makeField(684.0f, 3);
+        m_canyon = makeField(183.0f, 2);
 
         // Details:
-        m_detailLo = makeField(95.0f, 4);
-        m_detailHi = makeField(22.0f, 3);
-
+        m_detailLo = makeField(275.0f, 4);
+        m_detailHi = makeField(97.0f, 3); 
+        // Constructor:
         {
             auto s = FastNoise::New<FastNoise::Simplex>();
             s->SetScale(160.0f);
@@ -39,13 +40,19 @@ public:
             r->SetSource(s);
             r->SetOctaveCount(4);
             m_ridge = r;
+
+            auto canyonWarp = FastNoise::New<FastNoise::DomainWarpGradient>();
+            canyonWarp->SetSource(makeField(500.0f, 2));
+            canyonWarp->SetWarpAmplitude(60.0f);
+            canyonWarp->SetScale(150.0f);
+            m_canyon = canyonWarp;
         }
         m_shape = buildShape();
 
         // This is basically our spline for surface height: So for an x value of -1.0 we're setting world height to 25, then -0.45 it's h=35 etc.
         m_hSpline.pts  = { {-1.0f, 25}, {-0.45f, 35}, {-0.2f, 58}, {-0.1f, 66}, {0.3f, 80}, {0.6f, 105}, {1.0f, 130} };
         // Erosion spline - high factor -> flatter terrain, smaller = peaks.
-        m_kSpline.pts = { {-1.0f, 0.016f}, {-0.3f, 0.025f}, {0.4f, 0.05f}, {1.0f, 0.09f} };
+        m_kSpline.pts = { {-1.0f, 0.010f}, {-0.3f, 0.018f}, {0.4f, 0.045f}, {1.0f, 0.090f} };
         // Peaks and valleys for extra height and depth:
         m_pvSpline.pts = { {-1.0f, -10}, {-0.3f, -3}, {0.2f, 5}, {0.7f, 35}, {1.0f, 65} };
     }
@@ -67,6 +74,10 @@ public:
         m_detailHi->GenUniformGrid2D(DH, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 5);
         m_ridge->GenUniformGrid2D(RG, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 6);
 
+        // Canyon:  
+        float CN[N];
+        m_canyon->GenUniformGrid2D(CN, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 7);
+
         m_shape->GenUniformGrid3D(n.data(), wx, 0.0f, wz, CHUNK_X, kGenHeight, CHUNK_Z, 1.0f, 1.0f, 1.0f, m_seed);
 
         for (int z = 0; z < CHUNK_Z; ++z)
@@ -80,24 +91,39 @@ public:
             float offset = m_hSpline.eval(C[i]) + m_pvSpline.eval(pv) * rugged * inland;
             float ridge = RG[i] * 0.5f + 0.5f; 
 
-            float amp = 3.0f + 14.0f * rugged;
-            offset += DL[i] * amp + DH[i] * amp * 0.08f; 
-            offset += ridge * 48.0f * rugged * inland;
+            // This steers the terrain's noisyness:
+            float amp = 3.0f + 11.5f * rugged;
+            offset += DL[i] * amp + DH[i] * amp * 0.25f;
+            offset += ridge * 27.58f * rugged * inland;
 
             float k = m_kSpline.eval(E[i]);
+            float canyon = (1.0f - glm::smoothstep(0.02f, 0.09f, std::fabs(CN[i]))) * inland;
+            float floorY = 55.0f + DL[i] * 8.0f + DH[i] * 4.0f;
 
-            for (int y = CHUNK_Y - 1; y >= kGenHeight; --y)
-                chunk.set(x, y, z, BlockType::Air);
-
+            float plains = glm::smoothstep(-0.05f, 0.25f, E[i]) * (1.0f - glm::smoothstep(90.0f, 105.0f, offset));
+            float cut = (1.0f - glm::smoothstep(0.02f, 0.08f, std::fabs(CN[i]))) * plains * inland;
+            float s = cut * 3.0f;
+            float stepped = (std::floor(s) + glm::smoothstep(0.6f, 1.0f, glm::fract(s))) / 3.0f;
+            float carveFloor = cut > 0.0f ? offset + 8.0f - 25.0f * stepped : (float)kGenHeight;
+            
             int depth = 0;
+            bool carved = false;
             for (int y = kGenHeight - 1; y >= 0; --y) {
                 if (y == 0) { chunk.set(x, y, z, BlockType::Mantle); continue; }
 
-                float noise   = n[x + y * CHUNK_X + z * CHUNK_X * kGenHeight];
-                float density = (offset - y) * k + noise;
+                float noise = n[x + y * CHUNK_X + z * CHUNK_X * kGenHeight];
+                float shapeStrength = glm::clamp(0.6f - E[i], 0.2f, 0.7f);
+                float density = (offset - y) * k + noise * shapeStrength;
 
-                if (density <= 0.0f) { chunk.set(x, y, z, BlockType::Air); depth = 0; continue; }
-                chunk.set(x, y, z, blockFor(depth++));
+                if (density <= 0.0f || y > carveFloor) {
+                    if (density > 0.0f) carved = true;
+                    chunk.set(x, y, z, BlockType::Air);
+                    depth = 0;
+                    continue;
+                }
+                BlockType b = blockFor(depth++);
+                if (carved && canyon < 0.95f) b = BlockType::Dirt;
+                chunk.set(x, y, z, b);
             }
         }
     }
@@ -128,6 +154,7 @@ private:
     Node m_shape;
     Node m_detailLo, m_detailHi;
     Node m_ridge;
+    Node m_canyon;
 
     Spline m_hSpline, m_kSpline, m_pvSpline; // pv - peaks and valleys
     static constexpr int kGenHeight = CHUNK_Y;

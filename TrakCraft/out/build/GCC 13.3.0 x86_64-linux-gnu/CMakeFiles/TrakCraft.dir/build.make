@@ -125,12 +125,102 @@ CMakeFiles/TrakCraft.dir/src/block.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/src/block.cpp.s"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/src/block.cpp -o CMakeFiles/TrakCraft.dir/src/block.cpp.s
 
+CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o: CMakeFiles/TrakCraft.dir/flags.make
+CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui.cpp
+CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o: CMakeFiles/TrakCraft.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o -MF CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o.d -o CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o -c /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui.cpp
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui.cpp > CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.i
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui.cpp -o CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.s
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o: CMakeFiles/TrakCraft.dir/flags.make
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_draw.cpp
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o: CMakeFiles/TrakCraft.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o -MF CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o.d -o CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o -c /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_draw.cpp
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_draw.cpp > CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.i
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_draw.cpp -o CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.s
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o: CMakeFiles/TrakCraft.dir/flags.make
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_tables.cpp
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o: CMakeFiles/TrakCraft.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o -MF CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o.d -o CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o -c /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_tables.cpp
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_tables.cpp > CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.i
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_tables.cpp -o CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.s
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o: CMakeFiles/TrakCraft.dir/flags.make
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_widgets.cpp
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o: CMakeFiles/TrakCraft.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o -MF CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o.d -o CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o -c /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_widgets.cpp
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_widgets.cpp > CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.i
+
+CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/imgui_widgets.cpp -o CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.s
+
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o: CMakeFiles/TrakCraft.dir/flags.make
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_glfw.cpp
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o: CMakeFiles/TrakCraft.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o -MF CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o.d -o CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o -c /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_glfw.cpp
+
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_glfw.cpp > CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.i
+
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_glfw.cpp -o CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.s
+
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o: CMakeFiles/TrakCraft.dir/flags.make
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_opengl3.cpp
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o: CMakeFiles/TrakCraft.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o -MF CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o.d -o CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o -c /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_opengl3.cpp
+
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_opengl3.cpp > CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.i
+
+CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nexreon/Pulpit/C++/TrakCraft/include/imgui/backends/imgui_impl_opengl3.cpp -o CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.s
+
 # Object files for target TrakCraft
 TrakCraft_OBJECTS = \
 "CMakeFiles/TrakCraft.dir/src/main.cpp.o" \
 "CMakeFiles/TrakCraft.dir/src/glad.c.o" \
 "CMakeFiles/TrakCraft.dir/src/chunk.cpp.o" \
-"CMakeFiles/TrakCraft.dir/src/block.cpp.o"
+"CMakeFiles/TrakCraft.dir/src/block.cpp.o" \
+"CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o" \
+"CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o" \
+"CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o" \
+"CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o" \
+"CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o" \
+"CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o"
 
 # External object files for target TrakCraft
 TrakCraft_EXTERNAL_OBJECTS =
@@ -139,6 +229,12 @@ TrakCraft: CMakeFiles/TrakCraft.dir/src/main.cpp.o
 TrakCraft: CMakeFiles/TrakCraft.dir/src/glad.c.o
 TrakCraft: CMakeFiles/TrakCraft.dir/src/chunk.cpp.o
 TrakCraft: CMakeFiles/TrakCraft.dir/src/block.cpp.o
+TrakCraft: CMakeFiles/TrakCraft.dir/include/imgui/imgui.cpp.o
+TrakCraft: CMakeFiles/TrakCraft.dir/include/imgui/imgui_draw.cpp.o
+TrakCraft: CMakeFiles/TrakCraft.dir/include/imgui/imgui_tables.cpp.o
+TrakCraft: CMakeFiles/TrakCraft.dir/include/imgui/imgui_widgets.cpp.o
+TrakCraft: CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_glfw.cpp.o
+TrakCraft: CMakeFiles/TrakCraft.dir/include/imgui/backends/imgui_impl_opengl3.cpp.o
 TrakCraft: CMakeFiles/TrakCraft.dir/build.make
 TrakCraft: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
 TrakCraft: _deps/fastnoise2-build/src/libFastNoise.a
@@ -146,7 +242,7 @@ TrakCraft: _deps/glm-build/glm/libglm.a
 TrakCraft: /usr/lib/x86_64-linux-gnu/libGLX.so
 TrakCraft: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 TrakCraft: CMakeFiles/TrakCraft.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable TrakCraft"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable TrakCraft"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/TrakCraft.dir/link.txt --verbose=$(VERBOSE)
 	/usr/bin/cmake -E copy_directory /home/nexreon/Pulpit/C++/TrakCraft/shaders /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/shaders
 	/usr/bin/cmake -E copy_directory /home/nexreon/Pulpit/C++/TrakCraft/assets /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/assets
