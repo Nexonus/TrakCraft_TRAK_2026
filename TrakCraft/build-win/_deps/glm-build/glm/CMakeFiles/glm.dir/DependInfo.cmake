@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/detail/glm.cpp" "_deps/glm-build/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj" "gcc" "_deps/glm-build/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj.d"
+  "D:/Jan/Pulpit/TRAKCraft/TrakCraft_TRAK_2026/TrakCraft/build-win/_deps/glm-src/glm/detail/glm.cpp" "_deps/glm-build/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj" "gcc" "_deps/glm-build/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

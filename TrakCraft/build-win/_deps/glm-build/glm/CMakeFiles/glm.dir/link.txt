@@ -1,2 +1,2 @@
-/usr/bin/x86_64-w64-mingw32-ar qc libglm.a CMakeFiles/glm.dir/detail/glm.cpp.obj
-/usr/bin/x86_64-w64-mingw32-ranlib libglm.a
+D:\Software\msys64\ucrt64\bin\ar.exe qc libglm.a CMakeFiles/glm.dir/detail/glm.cpp.obj
+D:\Software\msys64\ucrt64\bin\ranlib.exe libglm.a

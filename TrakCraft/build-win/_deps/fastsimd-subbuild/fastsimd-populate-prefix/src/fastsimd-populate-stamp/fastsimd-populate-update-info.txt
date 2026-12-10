@@ -2,6 +2,6 @@
 # The patch step will be re-executed if anything in this file changes.
 # No other meaning or use of this file is supported.
 
-command (connected)=/usr/bin/cmake;-Dcan_fetch=YES;-P;/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-subbuild/fastsimd-populate-prefix/tmp/fastsimd-populate-gitupdate.cmake
-command (disconnected)=/usr/bin/cmake;-Dcan_fetch=NO;-P;/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-subbuild/fastsimd-populate-prefix/tmp/fastsimd-populate-gitupdate.cmake
-work_dir=/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src
+command (connected)=D:/Software/CMake/bin/cmake.exe;-Dcan_fetch=YES;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;D:/Jan/Pulpit/TRAKCraft/TrakCraft_TRAK_2026/TrakCraft/build-win/_deps/fastsimd-subbuild/fastsimd-populate-prefix/tmp/fastsimd-populate-gitupdate.cmake
+command (disconnected)=D:/Software/CMake/bin/cmake.exe;-Dcan_fetch=NO;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;D:/Jan/Pulpit/TRAKCraft/TrakCraft_TRAK_2026/TrakCraft/build-win/_deps/fastsimd-subbuild/fastsimd-populate-prefix/tmp/fastsimd-populate-gitupdate.cmake
+work_dir=D:/Jan/Pulpit/TRAKCraft/TrakCraft_TRAK_2026/TrakCraft/build-win/_deps/fastsimd-src

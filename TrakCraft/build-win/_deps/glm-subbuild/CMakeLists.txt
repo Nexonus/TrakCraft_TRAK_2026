@@ -1,7 +1,7 @@
 # Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
-# file Copyright.txt or https://cmake.org/licensing for details.
+# file LICENSE.rst or https://cmake.org/licensing for details.
 
-cmake_minimum_required(VERSION 3.28.3)
+cmake_minimum_required(VERSION 4.5.0-rc1)
 
 # Reject any attempt to use a toolchain file. We must not use one because
 # we could be downloading it here. If the CMAKE_TOOLCHAIN_FILE environment
@@ -18,18 +18,18 @@ project(glm-populate NONE)
 
 # Pass through things we've already detected in the main project to avoid
 # paying the cost of redetecting them again in ExternalProject_Add()
-set(GIT_EXECUTABLE [==[/usr/bin/git]==])
-set(GIT_VERSION_STRING [==[2.43.0]==])
+set(GIT_EXECUTABLE [==[D:/Software/Git/cmd/git.exe]==])
+set(Git_VERSION [==[2.56.0.windows.3]==])
 set_property(GLOBAL PROPERTY _CMAKE_FindGit_GIT_EXECUTABLE_VERSION
-  [==[/usr/bin/git;2.43.0]==]
+  [==[D:/Software/Git/cmd/git.exe;2.56.0.windows.3]==]
 )
 
 
 include(ExternalProject)
 ExternalProject_Add(glm-populate
                      "UPDATE_DISCONNECTED" "False" "GIT_REPOSITORY" "https://github.com/g-truc/glm.git" "EXTERNALPROJECT_INTERNAL_ARGUMENT_SEPARATOR" "GIT_TAG" "1.0.1"
-                    SOURCE_DIR          "/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src"
-                    BINARY_DIR          "/home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-build"
+                    SOURCE_DIR          "D:/Jan/Pulpit/TRAKCraft/TrakCraft_TRAK_2026/TrakCraft/build-win/_deps/glm-src"
+                    BINARY_DIR          "D:/Jan/Pulpit/TRAKCraft/TrakCraft_TRAK_2026/TrakCraft/build-win/_deps/glm-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""

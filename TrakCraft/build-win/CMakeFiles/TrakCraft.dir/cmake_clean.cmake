@@ -20,6 +20,7 @@ file(REMOVE_RECURSE
   "CMakeFiles/TrakCraft.dir/src/main.cpp.obj"
   "CMakeFiles/TrakCraft.dir/src/main.cpp.obj.d"
   "TrakCraft.exe"
+  "TrakCraft.exe.manifest"
   "TrakCraft.pdb"
   "libTrakCraft.dll.a"
 )
