@@ -30,45 +30,108 @@ public:
     }
 
     void update(const glm::vec3& cam, int R) {
-        int ccx = static_cast<int>(std::floor(cam.x / CHUNK_X));
-        int ccz = static_cast<int>(std::floor(cam.z / CHUNK_Z));
+    int ccx = static_cast<int>(std::floor(cam.x / CHUNK_X));
+    int ccz = static_cast<int>(std::floor(cam.z / CHUNK_Z));
 
-        for (auto it = m_chunks.begin(); it != m_chunks.end();) {
-            Chunk& c = *it->second;
-            if (std::max(std::abs(c.coord.x - ccx), std::abs(c.coord.y - ccz)) > R + 2) {
-                for (int i = 0; i < 4; ++i) {
-                    if (c.neighbor[i]) {
-                        c.neighbor[i]->neighbor[i ^ 1] = nullptr;
-                    }
-                }
-                it = m_chunks.erase(it);
-            } else {
-                ++it;
-            }
-        }
-
-        int maxGen = 8, maxMesh = 4;
-        for (int d = 0; d <= R + 1; ++d) {
-            for (int dz = -d; dz <= d; ++dz) {
-                for (int dx = -d; dx <= d; ++dx) {
-                    if (std::max(std::abs(dx), std::abs(dz)) != d) continue;
-                    int cx = ccx + dx, cz = ccz + dz;
-                    Chunk* c = at(cx, cz);
-                    if (!c) {
-                        if (maxGen <= 0) continue;
-                        c = create(cx, cz);
-                        --maxGen;
-                    }
-                    if (d <= R && !c->meshed && maxMesh > 0 &&
-                        c->neighbor[0] && c->neighbor[1] &&
-                        c->neighbor[2] && c->neighbor[3]) {
-                        c->buildMesh();
-                        c->meshed = true;
-                        --maxMesh;
-                    }
+    for (auto it = m_chunks.begin(); it != m_chunks.end();) {
+        Chunk& c = *it->second;
+        if (std::max(std::abs(c.coord.x - ccx), std::abs(c.coord.y - ccz)) > R + 2) {
+            for (int i = 0; i < 4; ++i) {
+                if (c.neighbor[i]) {
+                    c.neighbor[i]->neighbor[i ^ 1] = nullptr;
                 }
             }
+            it = m_chunks.erase(it);
+        } else {
+            ++it;
         }
+    }
+
+    int maxGen = 8, maxMesh = 4;
+    
+    for (auto& [k, cPtr] : m_chunks) {
+        Chunk* dirtyChunk = cPtr.get();
+        if (dirtyChunk && dirtyChunk->dirty && maxMesh > 0) {
+            dirtyChunk->buildMesh();
+            dirtyChunk->meshed = true;
+            dirtyChunk->dirty = false;
+            --maxMesh;
+        }
+    }
+
+    for (int d = 0; d <= R + 1; ++d) {
+        for (int dz = -d; dz <= d; ++dz) {
+            for (int dx = -d; dx <= d; ++dx) {
+                if (std::max(std::abs(dx), std::abs(dz)) != d) continue;
+                int cx = ccx + dx, cz = ccz + dz;
+                Chunk* c = at(cx, cz);
+                if (!c) {
+                    if (maxGen <= 0) continue;
+                    c = create(cx, cz);
+                    --maxGen;
+                }
+                if (d <= R && !c->meshed && maxMesh > 0 &&
+                    c->neighbor[0] && c->neighbor[1] &&
+                    c->neighbor[2] && c->neighbor[3]) {
+                    c->buildMesh();
+                    c->meshed = true;
+                    c->dirty = false;
+                    --maxMesh;
+                }
+            }
+        }
+    }
+}
+
+    void markDirty(Chunk* c){
+        if(c) c-> dirty = true;
+    } // If the chunk was modified we're setting the flag to true.
+
+    bool setBlock(int wx, int wy, int wz, BlockType type){
+        if (wy < 0 || wy >= CHUNK_Y) return false;
+        int cx = static_cast<int>(std::floor(static_cast<float>(wx) / CHUNK_X));
+        int cz = static_cast<int>(std::floor(static_cast<float>(wz) / CHUNK_Z));
+
+        Chunk* chunk = at(cx, cz);
+        if (!chunk) return false;
+
+        int lx = wx - cx * CHUNK_X;
+        int lz = wz - cz * CHUNK_Z;
+        if (lx < 0) lx += CHUNK_X;
+        if (lz < 0) lz += CHUNK_Z;
+
+        if (chunk -> get(lx, wy, lz) == type) return false;
+        chunk -> set (lx, wy, lz, type);
+        markDirty(chunk);
+        
+        // Check if we've modified a block...
+        // On the left (-X)
+        if (lx == 0 && chunk -> neighbor[1]) markDirty(chunk->neighbor[1]);
+        // On the right (+X)
+        if (lx == CHUNK_X - 1 && chunk -> neighbor[0]) markDirty(chunk -> neighbor[0]);
+        // Behind us (-Z)
+        if (lz == 0 && chunk -> neighbor[3]) markDirty(chunk->neighbor[3]);
+        // In front of us (+Z)
+        if (lz == CHUNK_Z - 1 && chunk -> neighbor[2]) markDirty(chunk->neighbor[2]);
+
+        return true;
+    }
+
+    BlockType getBlock(int wx, int wy, int wz) const{
+        if (wy < 0) return BlockType::Stone;
+        if (wy >= CHUNK_Y) return BlockType::Air;
+        int cx = static_cast<int>(std::floor(static_cast<float>(wx)/CHUNK_X));
+        int cz = static_cast<int>(std::floor(static_cast<float>(wz)/CHUNK_Z));
+
+        const Chunk* chunk = at(cx, cz);
+        if (!chunk) return BlockType::Air;
+
+        int lx = wx - cx * CHUNK_X;
+        int lz = wz - cz * CHUNK_Z;
+        if (lx < 0) lx += CHUNK_X;
+        if (lz < 0) lz += CHUNK_Z;
+
+        return chunk->get(lx,wy,lz);
     }
 
     void draw(const Shader& shader) const {

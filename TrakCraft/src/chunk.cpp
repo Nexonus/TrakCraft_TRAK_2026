@@ -37,9 +37,11 @@ void Chunk::buildMesh(){
     verts.reserve(1<<16);
     m_vertexCount = 0;
     m_indexCount = 0;
+    dirty = false;
 
     // [&] = capture parameters: x,y,z for lambda: return[...]
     auto solid = [this](int x, int y, int z) {
+        if (y < 0) return false;
         return blockInfo(sample(x, y, z)).solid;
     };
 

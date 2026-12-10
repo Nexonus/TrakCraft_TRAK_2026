@@ -11,7 +11,9 @@ constexpr int CHUNK_X = 16, CHUNK_Y = 256, CHUNK_Z = 16;
 class Chunk{
     public:
         Chunk* neighbor[4] = {};
-        bool meshed = false; // Should we mesh the chunk?
+        bool meshed = false;
+        bool dirty = false; // Was the chunk modified
+        
         BlockType sample(int x, int y, int z) const;
 
         uint64_t getVertexCount() const { return m_vertexCount; }

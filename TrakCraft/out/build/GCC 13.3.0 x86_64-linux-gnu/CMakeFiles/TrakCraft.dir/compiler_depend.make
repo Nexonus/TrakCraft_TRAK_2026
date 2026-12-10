@@ -1985,6 +1985,7 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/src/
   /home/nexreon/Pulpit/C++/TrakCraft/src/debug.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/framerate.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/player.h \
+  /home/nexreon/Pulpit/C++/TrakCraft/src/raycast.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/texture.h \
@@ -2334,6 +2335,8 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/src/
 /usr/include/c++/13/atomic:
 
 /home/nexreon/Pulpit/C++/TrakCraft/src/world.h:
+
+/home/nexreon/Pulpit/C++/TrakCraft/src/raycast.h:
 
 /home/nexreon/Pulpit/C++/TrakCraft/src/player.h:
 

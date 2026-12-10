@@ -28,6 +28,7 @@
 #include "texture.h"
 #include "framerate.h"
 #include "debug.h"
+#include "raycast.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -82,6 +83,20 @@ BlockType sampleWorldBlock(int wx, int wy, int wz) {
         return BlockType::Air;
     }
     return chunk->get(lx, wy, lz);
+}
+
+// Check if the candidate block doesn't overlap player's bounding box - if so, don't place the block.
+static bool blockOverlapsPlayer(const glm::ivec3& pos) {
+    float pMinX = player.pos.x - player.radius;
+    float pMaxX = player.pos.x + player.radius;
+    float pMinY = player.pos.y;
+    float pMaxY = player.pos.y + player.height;
+    float pMinZ = player.pos.z - player.radius;
+    float pMaxZ = player.pos.z + player.radius;
+
+    return (pMinX < pos.x + 1.0f) && (pMaxX > static_cast<float>(pos.x)) &&
+           (pMinY < pos.y + 1.0f) && (pMaxY > static_cast<float>(pos.y)) &&
+           (pMinZ < pos.z + 1.0f) && (pMaxZ > static_cast<float>(pos.z));
 }
 
 void stepPlayerFromInput(GLFWwindow* window, float dt) {
@@ -139,7 +154,7 @@ int main() {
     {
         Shader shader("shaders/first.vert", "shaders/first.frag");
 
-        World world(1337);
+        World world(2137);
         g_world = &world;
         constexpr int RENDER_CHUNKS = 12;
 
@@ -180,22 +195,13 @@ int main() {
         double lastTime = glfwGetTime();
         double accumulator = 0.0;
 
+        bool prevLeftDown = false;
+        bool prevRightDown = false;
+
         while (!glfwWindowShouldClose(window)) {
             double now = glfwGetTime();
             double frameDt = std::min(now - lastTime, 0.05);
             lastTime = now;
-
-            RenderMeshStats meshStats{};
-            world.draw(shader, meshStats);
-
-            fpsCounter.tick(frameDt);
-
-            debug.fps = fpsCounter.rate;
-            debug.tps = tpsCounter.rate;
-            debug.pos = player.pos;
-            debug.faces = meshStats.faces;
-            debug.triangles = meshStats.triangles;
-            debug.vertices = meshStats.vertices;
 
             bool f3Down = glfwGetKey(window, GLFW_KEY_F3) == GLFW_PRESS;
             if (f3Down && !f3Prev) {
@@ -204,13 +210,37 @@ int main() {
             f3Prev = f3Down;
 
             world.update(player.camera.cameraPos, RENDER_CHUNKS);
-
             accumulator += frameDt;
             while (accumulator >= FIXED_DT) {
                 stepPlayerFromInput(window, static_cast<float>(FIXED_DT));
                 tpsCounter.tick(FIXED_DT);
                 accumulator -= FIXED_DT;
             }
+            
+            bool leftDown  = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
+            bool rightDown = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
+            if ((leftDown && !prevLeftDown) || (rightDown && !prevRightDown)){
+                constexpr float reach = 6.0f;
+                VoxelHit hit = raycastBlocks(
+                    player.camera.cameraPos,
+                    player.camera.front,
+                    reach,
+                    sampleWorldBlock
+                );
+                if (hit.hit){
+                    if (leftDown && !prevLeftDown){
+                        world.setBlock(hit.blockPos.x, hit.blockPos.y, hit.blockPos.z, BlockType::Air);
+                    }
+                    if (rightDown && !prevRightDown){
+                        glm::ivec3 placePos = hit.blockPos + hit.normal;
+                        if (!blockOverlapsPlayer(placePos)){
+                            world.setBlock(placePos.x, placePos.y, placePos.z, BlockType::Stone); // Place stone for test atm.
+                        }
+                    }
+                }
+            }
+            prevLeftDown = leftDown;
+            prevRightDown = rightDown;
 
             glClearColor(0.53f, 0.81f, 0.92f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -223,7 +253,17 @@ int main() {
             glActiveTexture(GL_TEXTURE0);
             glBindTexture(GL_TEXTURE_2D, atlas);
 
-            world.draw(shader);
+            RenderMeshStats meshStats{};
+            world.draw(shader, meshStats);
+
+            fpsCounter.tick(frameDt);
+
+            debug.fps = fpsCounter.rate;
+            debug.tps = tpsCounter.rate;
+            debug.pos = player.pos;
+            debug.faces = meshStats.faces;
+            debug.triangles = meshStats.triangles;
+            debug.vertices = meshStats.vertices;
 
             fpsCounter.tick(frameDt);
 

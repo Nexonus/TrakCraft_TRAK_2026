@@ -2145,3 +2145,329 @@ events:
         
       exitCode: 2
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/cmake/ArchDetect.cmake:15 (try_compile)"
+      - "build-win/_deps/fastsimd-src/CMakeLists.txt:22 (target_architecture)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b6d76/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b6d76.dir/build.make CMakeFiles/cmTC_b6d76.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_b6d76.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++   -std=gnu++17 -o CMakeFiles/cmTC_b6d76.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
+           15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
+              |                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:49: error: expected unqualified-id before string constant
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              |                                                 ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:3:32: note: in definition of macro ‘TO_LITERAL_’
+            3 | #define TO_LITERAL_( string ) #string
+              |                                ^~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              | ^~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_b6d76.dir/build.make:78: CMakeFiles/cmTC_b6d76.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_b6d76/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_be2ac/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_be2ac.dir/build.make CMakeFiles/cmTC_be2ac.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_be2ac.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=SSE2  -std=gnu++17 -o CMakeFiles/cmTC_be2ac.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
+           15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
+              |                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:49: error: expected unqualified-id before string constant
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              |                                                 ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:3:32: note: in definition of macro ‘TO_LITERAL_’
+            3 | #define TO_LITERAL_( string ) #string
+              |                                ^~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              | ^~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_be2ac.dir/build.make:78: CMakeFiles/cmTC_be2ac.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_be2ac/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_fcc90/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_fcc90.dir/build.make CMakeFiles/cmTC_fcc90.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_fcc90.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=SSE41  -std=gnu++17 -o CMakeFiles/cmTC_fcc90.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
+           15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
+              |                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:49: error: expected unqualified-id before string constant
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              |                                                 ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:3:32: note: in definition of macro ‘TO_LITERAL_’
+            3 | #define TO_LITERAL_( string ) #string
+              |                                ^~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              | ^~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_fcc90.dir/build.make:78: CMakeFiles/cmTC_fcc90.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_fcc90/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_dcb84/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_dcb84.dir/build.make CMakeFiles/cmTC_dcb84.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_dcb84.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=AVX2  -std=gnu++17 -o CMakeFiles/cmTC_dcb84.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
+           15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
+              |                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:49: error: expected unqualified-id before string constant
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              |                                                 ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:3:32: note: in definition of macro ‘TO_LITERAL_’
+            3 | #define TO_LITERAL_( string ) #string
+              |                                ^~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              | ^~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_dcb84.dir/build.make:78: CMakeFiles/cmTC_dcb84.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_dcb84/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_37570/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_37570.dir/build.make CMakeFiles/cmTC_37570.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_37570.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=AVX512  -std=gnu++17 -o CMakeFiles/cmTC_37570.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:15:16: error: static assertion failed: FASTSIMD_ARCH<X86=SSE2>
+           15 | static_assert( 0, "FASTSIMD_ARCH<" TO_LITERAL( FASTSIMD_ARCH_NAME() ) ">" );
+              |                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:49: error: expected unqualified-id before string constant
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              |                                                 ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:3:32: note: in definition of macro ‘TO_LITERAL_’
+            3 | #define TO_LITERAL_( string ) #string
+              |                                ^~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:18:1: note: in expansion of macro ‘TO_LITERAL’
+           18 | TO_LITERAL( FASTSIMD_ARCH<FASTSIMD_ARCH_NAME()> );
+              | ^~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_37570.dir/build.make:78: CMakeFiles/cmTC_37570.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_37570/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6a43a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_6a43a.dir/build.make CMakeFiles/cmTC_6a43a.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_6a43a.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=NEON  -std=gnu++17 -o CMakeFiles/cmTC_6a43a.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        In file included from /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:1:
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:92:80: error: missing binary operator before token "("
+           92 | #define FASTSIMD_FEATURE_VALUE_IMPL( feature ) FASTSIMD_FEATURE_VALUE_##feature()
+              |                                                                                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:91:43: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE_IMPL’
+           91 | #define FASTSIMD_FEATURE_VALUE( feature ) FASTSIMD_FEATURE_VALUE_IMPL( feature )
+              |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:9:5: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE’
+            9 | #if FASTSIMD_FEATURE_VALUE( TEST_FEATURE_SET_ACTIVE ) > 0
+              |     ^~~~~~~~~~~~~~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_6a43a.dir/build.make:78: CMakeFiles/cmTC_6a43a.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_6a43a/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_08bef/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_08bef.dir/build.make CMakeFiles/cmTC_08bef.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_08bef.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=AARCH64  -std=gnu++17 -o CMakeFiles/cmTC_08bef.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        In file included from /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:1:
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:92:80: error: missing binary operator before token "("
+           92 | #define FASTSIMD_FEATURE_VALUE_IMPL( feature ) FASTSIMD_FEATURE_VALUE_##feature()
+              |                                                                                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:91:43: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE_IMPL’
+           91 | #define FASTSIMD_FEATURE_VALUE( feature ) FASTSIMD_FEATURE_VALUE_IMPL( feature )
+              |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:9:5: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE’
+            9 | #if FASTSIMD_FEATURE_VALUE( TEST_FEATURE_SET_ACTIVE ) > 0
+              |     ^~~~~~~~~~~~~~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_08bef.dir/build.make:78: CMakeFiles/cmTC_08bef.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_08bef/fast] Błąd 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "build-win/_deps/fastsimd-src/dispatch/cmake/ClassSIMD.cmake:145 (try_compile)"
+      - "build-win/_deps/fastnoise2-src/src/CMakeLists.txt:69 (fastsimd_create_dispatch_library)"
+    directories:
+      source: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+      binary: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nexreon/Pulpit/C++/TrakCraft/build-win/CPM_modules;"
+    buildResult:
+      variable: "compile_result_unused"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_f8cd8/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_f8cd8.dir/build.make CMakeFiles/cmTC_f8cd8.dir/build
+        gmake[1]: Wejście do katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        Building CXX object CMakeFiles/cmTC_f8cd8.dir/ArchDetect.cpp.obj
+        /usr/bin/x86_64-w64-mingw32-g++ -DTEST_FEATURE_SET_ACTIVE=WASM  -std=gnu++17 -o CMakeFiles/cmTC_f8cd8.dir/ArchDetect.cpp.obj -c /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp
+        In file included from /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:1:
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:92:80: error: missing binary operator before token "("
+           92 | #define FASTSIMD_FEATURE_VALUE_IMPL( feature ) FASTSIMD_FEATURE_VALUE_##feature()
+              |                                                                                ^
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/../include/FastSIMD/Utility/ArchDetect.h:91:43: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE_IMPL’
+           91 | #define FASTSIMD_FEATURE_VALUE( feature ) FASTSIMD_FEATURE_VALUE_IMPL( feature )
+              |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+        /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/fastsimd-src/cmake/ArchDetect.cpp:9:5: note: in expansion of macro ‘FASTSIMD_FEATURE_VALUE’
+            9 | #if FASTSIMD_FEATURE_VALUE( TEST_FEATURE_SET_ACTIVE ) > 0
+              |     ^~~~~~~~~~~~~~~~~~~~~~
+        gmake[1]: *** [CMakeFiles/cmTC_f8cd8.dir/build.make:78: CMakeFiles/cmTC_f8cd8.dir/ArchDetect.cpp.obj] Błąd 1
+        gmake[1]: Opuszczenie katalogu '/home/nexreon/Pulpit/C++/TrakCraft/build-win/CMakeFiles/CMakeTmp'
+        gmake: *** [Makefile:127: cmTC_f8cd8/fast] Błąd 2
+        
+      exitCode: 2
+...
