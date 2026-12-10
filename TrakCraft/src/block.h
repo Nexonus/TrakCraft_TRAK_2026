@@ -3,10 +3,11 @@
 
 enum class BlockType: uint8_t{
     Air = 0,
-    Grass = 1,
-    Silt = 2,
-    Stone = 3,
-    Mantle = 4,
+    Dirt = 1,
+    Grass = 2,
+    Silt = 3,
+    Stone = 4,
+    Mantle = 5,
     Count
 }; // Specify more blocks here instead of the chunk.h.
 

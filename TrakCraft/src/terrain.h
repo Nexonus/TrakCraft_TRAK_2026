@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <iostream>
 #include <vector>
+#include <cmath>
 
 #include "chunk.h"
 #include "block.h"
@@ -12,45 +13,132 @@ using Node = FastNoise::SmartNode<>;
 
 class TerrainGenerator {
 public:
-    explicit TerrainGenerator(int seed) : m_seed(seed) {
-        m_density = buildDensity();
+    static Node makeField(float scale, int octaves) {
+        auto s = FastNoise::New<FastNoise::SuperSimplex>();
+        s->SetScale(scale);
+        auto f = FastNoise::New<FastNoise::FractalFBm>();
+        f->SetSource(s);
+        f->SetOctaveCount(octaves);
+        return f;
     }
-    void fill(Chunk& chunk) const{
-        static thread_local std::vector<float> d(CHUNK_X * CHUNK_Y * CHUNK_Z);
-        int wx = chunk.coord.x * CHUNK_X;
-        int wz = chunk.coord.y * CHUNK_Z;
-        m_density->GenUniformGrid3D(d.data(),(float)wx, 0.0f, (float)wz,CHUNK_X, CHUNK_Y, CHUNK_Z,1.0f, 1.0f, 1.0f,m_seed);
 
-        auto at = [&](int x, int y, int z){
-            return d[x+y * CHUNK_X + z * CHUNK_X * CHUNK_Y];
-        };
+    explicit TerrainGenerator(int seed) : m_seed(seed) {
+        // Base:
+        m_cont  = makeField(1850.5f, 4);
+        m_eros  = makeField(585.0f, 4);
+        m_weird = makeField(274.0f, 3);
+
+        // Details:
+        m_detailLo = makeField(95.0f, 4);
+        m_detailHi = makeField(22.0f, 3);
+
+        {
+            auto s = FastNoise::New<FastNoise::Simplex>();
+            s->SetScale(160.0f);
+            auto r = FastNoise::New<FastNoise::FractalRidged>();
+            r->SetSource(s);
+            r->SetOctaveCount(4);
+            m_ridge = r;
+        }
+        m_shape = buildShape();
+
+        // This is basically our spline for surface height: So for an x value of -1.0 we're setting world height to 25, then -0.45 it's h=35 etc.
+        m_hSpline.pts  = { {-1.0f, 25}, {-0.45f, 35}, {-0.2f, 58}, {-0.1f, 66}, {0.3f, 80}, {0.6f, 105}, {1.0f, 130} };
+        // Erosion spline - high factor -> flatter terrain, smaller = peaks.
+        m_kSpline.pts = { {-1.0f, 0.016f}, {-0.3f, 0.025f}, {0.4f, 0.05f}, {1.0f, 0.09f} };
+        // Peaks and valleys for extra height and depth:
+        m_pvSpline.pts = { {-1.0f, -10}, {-0.3f, -3}, {0.2f, 5}, {0.7f, 35}, {1.0f, 65} };
+    }
+    void fill(Chunk& chunk) const {
+        constexpr int N = CHUNK_X * CHUNK_Z;
+        static thread_local std::vector<float> n(CHUNK_X * kGenHeight * CHUNK_Z);
+
+        float C[N], E[N], W[N], DL[N], DH[N], RG[N];
+
+        float wx = (float)(chunk.coord.x * CHUNK_X);
+        float wz = (float)(chunk.coord.y * CHUNK_Z);
+
+        // Base for world:
+        m_cont ->GenUniformGrid2D(C, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 1);
+        m_eros ->GenUniformGrid2D(E, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 2);
+        m_weird->GenUniformGrid2D(W, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 3);
+        // Detail grids:
+        m_detailLo->GenUniformGrid2D(DL, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 4);
+        m_detailHi->GenUniformGrid2D(DH, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 5);
+        m_ridge->GenUniformGrid2D(RG, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 6);
+
+        m_shape->GenUniformGrid3D(n.data(), wx, 0.0f, wz, CHUNK_X, kGenHeight, CHUNK_Z, 1.0f, 1.0f, 1.0f, m_seed);
+
         for (int z = 0; z < CHUNK_Z; ++z)
         for (int x = 0; x < CHUNK_X; ++x) {
+            int i = x + z * CHUNK_X;
+
+            float pv = 1.0f - std::fabs(3.0f * std::fabs(W[i]) - 2.0f);
+            float inland = glm::clamp((C[i] + 0.1f) / 0.4f, 0.0f, 1.0f);
+            float rugged = glm::clamp((1.0f - E[i]) * 0.5f, 0.0f, 1.0f);
+
+            float offset = m_hSpline.eval(C[i]) + m_pvSpline.eval(pv) * rugged * inland;
+            float ridge = RG[i] * 0.5f + 0.5f; 
+
+            float amp = 3.0f + 14.0f * rugged;
+            offset += DL[i] * amp + DH[i] * amp * 0.08f; 
+            offset += ridge * 48.0f * rugged * inland;
+
+            float k = m_kSpline.eval(E[i]);
+
+            for (int y = CHUNK_Y - 1; y >= kGenHeight; --y)
+                chunk.set(x, y, z, BlockType::Air);
+
             int depth = 0;
-            for (int y = CHUNK_Y - 1; y >= 0; --y) {
-                bool solid = at(x, y, z) > 0.0f;
-                if (y == 0)  { chunk.set(x, y, z, BlockType::Mantle); continue; }
-                if (!solid)  { chunk.set(x, y, z, BlockType::Air); depth = 0; continue; }
-                chunk.set(x, y, z, blockFor(depth));
-                ++depth;
+            for (int y = kGenHeight - 1; y >= 0; --y) {
+                if (y == 0) { chunk.set(x, y, z, BlockType::Mantle); continue; }
+
+                float noise   = n[x + y * CHUNK_X + z * CHUNK_X * kGenHeight];
+                float density = (offset - y) * k + noise;
+
+                if (density <= 0.0f) { chunk.set(x, y, z, BlockType::Air); depth = 0; continue; }
+                chunk.set(x, y, z, blockFor(depth++));
             }
         }
     }
 private:
-    static constexpr float kFrequency = 1.0f;
+// Spline definition for terrain control:
+    struct Spline {
+            std::vector<std::pair<float, float>> pts;
+            float eval(float x) const {
+                if (x <= pts.front().first) return pts.front().second;
+                if (x >= pts.back().first)  return pts.back().second;
+                for (size_t i = 1; i < pts.size(); ++i) {
+                    if (x < pts[i].first) {
+                        float t = (x - pts[i-1].first) / (pts[i].first - pts[i-1].first);
+                        t = t * t * (3.0f - 2.0f * t);
+                        return pts[i-1].second + t * (pts[i].second - pts[i-1].second);
+                    }
+                }
+                return pts.back().second;
+            }
+        };
     
     static BlockType blockFor(int depth){
         if (depth == 0) return BlockType::Grass;
-        if (depth <= 3) return BlockType::Silt;
+        if (depth <= 3) return BlockType::Dirt;
         return BlockType::Stone;
     }
+    Node m_cont, m_eros, m_weird; // Continentallness, Erosion, Weirdness
+    Node m_shape;
+    Node m_detailLo, m_detailHi;
+    Node m_ridge;
 
-    static Node buildDensity(){
+    Spline m_hSpline, m_kSpline, m_pvSpline; // pv - peaks and valleys
+    static constexpr int kGenHeight = CHUNK_Y;
+    static_assert(kGenHeight <= CHUNK_Y, "kGenHeight must fit in the chunk height.");
+
+    static Node buildShape(){
         // Super simplex - generally we're recreating the web editor setup since the export didnt work out
         // https://auburn.github.io/fastnoise2nodeeditor/
         // Super Simplex - Chain A
         auto ss = FastNoise::New<FastNoise::SuperSimplex>();
-        ss -> SetScale(825.0f);
+        ss -> SetScale(220.0f);
         ss -> SetSeedOffset(0);
         ss -> SetOutputMin(-0.95f);
         ss -> SetOutputMax(0.985f);
@@ -59,7 +147,7 @@ private:
         fbmSS -> SetSource(ss);
         fbmSS -> SetGain(0.55f);
         fbmSS -> SetWeightedStrength(1.0f);
-        fbmSS -> SetOctaveCount(8);
+        fbmSS -> SetOctaveCount(3);
         fbmSS -> SetLacunarity(2.5f);
 
         auto rotDomainSS = FastNoise::New<FastNoise::DomainRotatePlane>();
@@ -70,13 +158,6 @@ private:
         axisScale -> SetSource(rotDomainSS);
         axisScale -> SetScaling<FastNoise::Dim::X>(0.88f);
 
-        auto gradient = FastNoise::New<FastNoise::Gradient>();
-        gradient->SetMultiplier<FastNoise::Dim::Y>(-0.008f);
-        gradient->SetOffset<FastNoise::Dim::Y>(0.512f);
-
-        auto density = FastNoise::New<FastNoise::Subtract>();
-        density -> SetLHS(gradient);
-        density -> SetRHS(axisScale);
         // very simple, basically it's gradient - noise -> gives us mountains (we're cutting off the lower 3D part).
         
         // Perlin + Simplex for mass addition:
@@ -130,11 +211,12 @@ private:
         smoothDetail -> SetLHS(addDetail);
         smoothDetail -> SetRHS(0.792f);
 
-        auto finalNoise = FastNoise::New<FastNoise::Add>();
-        finalNoise -> SetLHS(density);
-        finalNoise -> SetRHS(smoothDetail);
-        return finalNoise;
+        // We're getting rid of gradient for spline control.
+
+        auto shape = FastNoise::New<FastNoise::Subtract>();
+        shape -> SetLHS(smoothDetail);
+        shape -> SetRHS(axisScale);
+        return shape;
     }
-    Node m_density;
     int m_seed;
 };

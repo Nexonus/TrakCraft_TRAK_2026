@@ -31,6 +31,7 @@ namespace{
         at(BlockType::Silt).all(2);
         at(BlockType::Stone).all(5);
         at(BlockType::Mantle).all(6);
+        at(BlockType::Dirt).all(1);
         
         return t;
     }
