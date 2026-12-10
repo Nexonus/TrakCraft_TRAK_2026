@@ -6,8 +6,8 @@
 
 #include "shader.h"
 #include "block.h"
-
-constexpr int CHUNK_X = 16, CHUNK_Y = 128, CHUNK_Z = 16;
+// This is the setup for the chunk - We define a finite Y-height and we [do not] split the world into Y-chunks.
+constexpr int CHUNK_X = 16, CHUNK_Y = 192, CHUNK_Z = 16;
 class Chunk{
     public:
         Chunk* neighbor[4] = {};

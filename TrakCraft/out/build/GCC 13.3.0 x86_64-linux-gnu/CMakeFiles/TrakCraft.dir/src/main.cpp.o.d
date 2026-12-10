@@ -420,7 +420,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: \
  /home/nexreon/Pulpit/C++/TrakCraft/out/build/GCC\ 13.3.0\ x86_64-linux-gnu/_deps/glm-src/glm/detail/func_integer.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \

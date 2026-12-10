@@ -26,16 +26,11 @@ namespace{
         auto at = [&](BlockType b) -> BlockInfo& {return t[(size_t)b];};
         at(BlockType::Air).notSolid();
 
-        // 0 - Missing
-        // 1 - Dirt
-        // 2 - Cobble
-        // 3 - Stone
-        // 4 - Mantle
         // Add new textures...
-        at(BlockType::Grass).all(2).set("T", 4).set("NSEW", 4); // At the moment 0 is missing_tex, apply it for test.
+        at(BlockType::Grass).all(2).set("T", 3).set("NSEW", 2).set("B",1); // At the moment 0 is missing_tex, apply it for test.
         at(BlockType::Silt).all(2);
-        at(BlockType::Stone).all(3);
-        at(BlockType::Mantle).all(4); // Set texture 4 to all sides (Mantle)
+        at(BlockType::Stone).all(5);
+        at(BlockType::Mantle).all(6);
         
         return t;
     }

@@ -385,7 +385,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.obj: \
  /home/nexreon/Pulpit/C++/TrakCraft/build-win/_deps/glm-src/glm/detail/func_integer.inl \
  /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/camera.h \
- /home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/chunk.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/block.h \
  /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \

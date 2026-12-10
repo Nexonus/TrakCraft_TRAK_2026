@@ -13,7 +13,6 @@
 #include "shader.h"
 #include "camera.h"
 
-#include "voxel.h"
 #include "chunk.h"
 #include "world.h"
 #include "terrain.h"

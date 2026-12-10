@@ -806,7 +806,6 @@ CMakeFiles/TrakCraft.dir/src/main.cpp.o: /home/nexreon/Pulpit/C++/TrakCraft/src/
   /home/nexreon/Pulpit/C++/TrakCraft/src/shader.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/terrain.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/texture.h \
-  /home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h \
   /home/nexreon/Pulpit/C++/TrakCraft/src/world.h \
   /usr/include/GLFW/glfw3.h \
   /usr/include/alloca.h \
@@ -1551,8 +1550,6 @@ _deps/glm-src/glm/ext/matrix_double4x3_precision.hpp:
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
 _deps/glm-src/glm/mat2x2.hpp:
-
-/home/nexreon/Pulpit/C++/TrakCraft/src/voxel.h:
 
 _deps/glm-src/glm/ext/matrix_double4x2.hpp:
 
