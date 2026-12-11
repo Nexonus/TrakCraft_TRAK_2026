@@ -66,6 +66,7 @@ add_executable(TrakCraft
     src/glad.c
     src/chunk.cpp
     src/block.cpp
+    src/write_npy.cpp
     ${IMGUI_SOURCES}
 )
 

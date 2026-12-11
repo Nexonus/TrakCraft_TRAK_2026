@@ -17,8 +17,9 @@ struct RenderMeshStats {
 
 class World {
 public:
-    explicit World(int seed) : m_gen(seed) {}
-
+    const TerrainConfig& config() const { return m_gen.config(); } // Forward getter for debugging
+    explicit World(int seed, const TerrainConfig& cfg = TerrainConfig{}) : m_gen(seed, cfg) {}
+    
     Chunk* at(int cx, int cz) {
         auto it = m_chunks.find(key(cx, cz));
         return it == m_chunks.end() ? nullptr : it->second.get();

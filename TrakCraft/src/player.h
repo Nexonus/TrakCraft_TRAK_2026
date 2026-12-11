@@ -24,6 +24,13 @@ public:
     float radius = 0.35f;
     float height = 1.82f;
 
+    bool noclip = false;
+
+    bool flyMode = false;
+    float flySpeed = 50.0f;
+    float flyAccel = 300.0f;
+    float flyFriction = 10.0f;
+
     float groundFriction = 12.0f;
     float airFriction = 1.5f;
     float runFrictionScale = 0.5f;
@@ -47,6 +54,7 @@ public:
         bool left,
         bool right,
         bool jump,
+        bool descend,
         bool run,
         const GetBlockFn& getBlock
     ) {
@@ -64,27 +72,41 @@ public:
 
         applyHorizontalFrictionAndAccel(wishDir, run, dt);
 
-        if (jump && onGround) {
-            vel.y = jumpSpeed;
+        if (flyMode) {
+            float vy = 0.0f;
+            if (jump)    vy += flySpeed;
+            if (descend) vy -= flySpeed;
+            vel.y = vy;
+
+            pos.x += vel.x * dt;
+            if (!noclip && hitsBlock(pos, getBlock)) { pos.x -= vel.x * dt; vel.x = 0.0f; }
+
+            pos.z += vel.z * dt;
+            if (!noclip && hitsBlock(pos, getBlock)) { pos.z -= vel.z * dt; vel.z = 0.0f; }
+
+            pos.y += vel.y * dt;
+            if (!noclip && hitsBlock(pos, getBlock)) { pos.y -= vel.y * dt; vel.y = 0.0f; }
             onGround = false;
-        }
-        vel.y -= gravity * dt;
+        } else {
+            if (jump && onGround) {
+                vel.y = jumpSpeed;
+                onGround = false;
+            }
+            vel.y -= gravity * dt;
 
-        // X
-        pos.x += vel.x * dt;
-        if (hitsBlock(pos, getBlock)) { pos.x -= vel.x * dt; vel.x = 0.0f; }
+            pos.x += vel.x * dt;
+            if (!noclip && hitsBlock(pos, getBlock)) { pos.x -= vel.x * dt; vel.x = 0.0f; }
 
-        // Z
-        pos.z += vel.z * dt;
-        if (hitsBlock(pos, getBlock)) { pos.z -= vel.z * dt; vel.z = 0.0f; }
+            pos.z += vel.z * dt;
+            if (!noclip && hitsBlock(pos, getBlock)) { pos.z -= vel.z * dt; vel.z = 0.0f; }
 
-        // Y
-        onGround = false;
-        pos.y += vel.y * dt;
-        if (hitsBlock(pos, getBlock)) {
-            if (vel.y < 0.0f) onGround = true;
-            pos.y -= vel.y * dt;
-            vel.y = 0.0f;
+            onGround = false;
+            pos.y += vel.y * dt;
+            if (!noclip && hitsBlock(pos, getBlock)) {
+                if (vel.y < 0.0f) onGround = true;
+                pos.y -= vel.y * dt;
+                vel.y = 0.0f;
+            }
         }
 
         syncCamera();
@@ -97,9 +119,9 @@ public:
 private:
     void applyHorizontalFrictionAndAccel(const glm::vec3& wishDir, bool run, float dt) {
         float baseFriction = onGround ? groundFriction : airFriction;
-        float friction = run ? (baseFriction * runFrictionScale) : baseFriction;
-        float accel = onGround ? groundAccel : airAccel;
-        float targetMaxSpeed = run ? (speed * runSpeedMultiplier) : speed;
+        float friction = flyMode ? flyFriction : (run ? (baseFriction * runFrictionScale) : baseFriction);
+        float accel = flyMode ? flyAccel : (onGround ? groundAccel : airAccel);
+        float targetMaxSpeed = flyMode ? flySpeed : (run ? (speed * runSpeedMultiplier) : speed);
 
         float horizSpeed = std::sqrt(vel.x * vel.x + vel.z * vel.z);
         if (horizSpeed > 1e-5f) {

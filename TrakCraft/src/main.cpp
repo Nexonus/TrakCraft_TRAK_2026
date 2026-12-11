@@ -9,7 +9,6 @@
 #include <cmath>
 #include <algorithm>
 #include <iomanip>
-#include <sstream>
 #include <filesystem>
 
 // graphics and math stuff here:
@@ -32,6 +31,7 @@
 #include "framerate.h"
 #include "debug.h"
 #include "raycast.h"
+#include "chat.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -40,6 +40,10 @@ namespace fs = std::filesystem;
 
 Player player;
 World* g_world = nullptr;
+ChatConsole g_chat;
+bool g_resetMouseNextFrame = false;
+bool tPrev = false;
+bool escPrev = false;
 
 // Debug stats for nerds:
 Framerate fpsCounter;
@@ -57,11 +61,18 @@ void mouse_callback(GLFWwindow* window, double xpos, double ypos) {
     static bool firstMouse = true;
     static double lastX = 0.0, lastY = 0.0;
 
-    if (firstMouse) {
+    if (g_chat.open) {
+        return;
+    }
+
+    if (firstMouse || g_resetMouseNextFrame) {
         lastX = xpos;
         lastY = ypos;
         firstMouse = false;
+        g_resetMouseNextFrame = false;
+        return;
     }
+
     float dx = static_cast<float>(xpos - lastX);
     float dy = static_cast<float>(lastY - ypos);
     lastX = xpos;
@@ -136,23 +147,31 @@ static void printHelp() {
         << "  --export            Run headless .npy patch export instead of starting the game\n"
         << "  --dir <path>        Output directory for exported .npy files (default: exports)\n"
         << "  --seeds <spec>      Comma-separated seeds and/or A-B ranges (e.g. 1,4,33-97)\n"
-        << "  --area <chunks>     Square patch size in chunks per side (default: 8)\n";
+        << "  --area <chunks>     Square patch size in chunks per side (default: 8)\n"
+        << "  --preset <name>     (mountains, plains, lakes, seaside, badlands, or default)\n";
 }
 
 void stepPlayerFromInput(GLFWwindow* window, float dt) {
-    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+    bool escDown = glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS;
+    if (!g_chat.open && escDown && !escPrev) {
         glfwSetWindowShouldClose(window, true);
     }
+    escPrev = escDown;
 
-    bool fwd   = glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS;
-    bool back  = glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS;
-    bool left  = glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS;
-    bool right = glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS;
-    bool jump  = glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
-    bool run   = (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) ||
-                 (glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS);
+    if (g_chat.open) {
+        return;
+    }
 
-    player.update(dt, fwd, back, left, right, jump, run, sampleWorldBlock);
+    bool fwd     = glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS;
+    bool back    = glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS;
+    bool left    = glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS;
+    bool right   = glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS;
+    bool jump    = glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS;
+    bool descend = glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS;
+    bool run     = (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) ||
+                   (glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS);
+
+    player.update(dt, fwd, back, left, right, jump, descend, run, sampleWorldBlock);
 }
 
 int main(int argc, char** argv) {
@@ -160,25 +179,25 @@ int main(int argc, char** argv) {
     bool exportMode = false;
     std::string exportDir = "exports";
 
-    int defaultSeed = 1337; // default 1337 seed, kinda leet :)
-    bool ranged = false; // Do we want to export one seed for visualization or a range of those.
+    int defaultSeed = 1337;
+    bool ranged = false;
     std::vector<int> seeds;
+    std::string preset = "default";
 
     int startCx = 0;
     int startCz = 0;
     int chunksX = 8;
-    int chunksZ = 8; // Export size, how many chunks do we put for our preview map.
+    int chunksZ = 8;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--help" || arg == "-h") {
             printHelp();
             return 0;
-        }
-        else if (arg == "--export") {
-            exportMode = true; // export mode, if none run the game.
+        } else if (arg == "--export") {
+            exportMode = true;
         } else if (arg == "--dir" && i + 1 < argc) {
-            exportDir = argv[++i]; // export directory
+            exportDir = argv[++i];
         } else if (arg == "--seeds" && i + 1 < argc) {
             seeds = parseSeeds(argv[++i]);
             ranged = true;
@@ -186,8 +205,14 @@ int main(int argc, char** argv) {
             int areaChunks = std::stoi(argv[++i]);
             chunksX = areaChunks;
             chunksZ = areaChunks;
+        } else if (arg == "--preset" && i + 1 < argc) {
+            preset = argv[++i];
         }
     }
+
+    TerrainConfig cfg = makeTerrainConfig(preset);
+    int gameSeed = ranged && !seeds.empty() ? seeds.front() : defaultSeed;
+
     if (exportMode) {
         if (chunksX <= 0 || chunksZ <= 0) {
             std::cerr << "Error: --area must be a positive number of chunks\n";
@@ -205,13 +230,12 @@ int main(int argc, char** argv) {
             oss << "patch_" << std::setw(4) << std::setfill('0') << seed << ".npy";
             const fs::path outPath = fs::path(exportDir) / oss.str();
 
-            World world(seed);
+            World world(seed, cfg);
             world.exportPatchFeaturesNpy(outPath.string(), startCx, startCz, chunksX, chunksZ);
             std::cout << "Exported " << outPath.string() << " (" << chunksX << "x" << chunksZ << " chunks)\n";
         }
         return 0;
     }
-    // End of our visualization, use Py script for preview in matplotlib.
 
     // GLFW and Init:
     if (!glfwInit()) {
@@ -231,14 +255,14 @@ int main(int argc, char** argv) {
     }
 
     glfwMakeContextCurrent(window);
-    // Initialize ImGUI here:
+
+    // Initialize ImGui:
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 330");
-    ///
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwSetCursorPosCallback(window, mouse_callback);
@@ -252,19 +276,18 @@ int main(int argc, char** argv) {
     {
         Shader shader("shaders/first.vert", "shaders/first.frag");
 
-        World world(1337);
+        World world(gameSeed, cfg);
         g_world = &world;
         constexpr int RENDER_CHUNKS = 20;
 
         const float spawnX = 0.0f;
         const float spawnZ = 80.0f;
-
-        world.update(glm::vec3(spawnX, 100.0f, spawnZ), RENDER_CHUNKS);
-
         int bx = static_cast<int>(std::floor(spawnX));
         int bz = static_cast<int>(std::floor(spawnZ));
         float spawnY = static_cast<float>(CHUNK_Y - 2);
 
+        // Load initial chunks around spawn so terrain height can be sampled
+        world.update(glm::vec3(spawnX, spawnY, spawnZ), RENDER_CHUNKS);
         for (int y = CHUNK_Y - 1; y >= 1; --y) {
             if (sampleWorldBlock(bx, y, bz) != BlockType::Air) {
                 spawnY = static_cast<float>(y + 1) + 0.1f;
@@ -275,6 +298,7 @@ int main(int argc, char** argv) {
         player.pos = glm::vec3(spawnX, spawnY, spawnZ);
         player.vel = glm::vec3(0.0f);
         player.syncCamera();
+        world.update(player.camera.cameraPos, RENDER_CHUNKS);
 
         glEnable(GL_DEPTH_TEST);
         glEnable(GL_CULL_FACE);
@@ -296,6 +320,44 @@ int main(int argc, char** argv) {
         bool prevLeftDown = false;
         bool prevRightDown = false;
 
+        auto closeChatAndRelock = [&]() {
+            g_chat.closeChat(window);
+            g_resetMouseNextFrame = true;
+        };
+
+        g_chat.onSubmit = [&](const std::string& raw, ChatConsole& c) {
+            if (raw.empty()) return;
+
+            if (raw[0] == '/') {
+                std::istringstream iss(raw.substr(1));
+                std::string cmd;
+                iss >> cmd;
+
+                    if (cmd == "fly") {
+                        player.flyMode = !player.flyMode;
+                        if (player.flyMode) {
+                            player.vel.y = 0.0f;
+                            player.onGround = false;
+                        }
+                        c.log(std::string("Fly mode: ") + (player.flyMode ? "ON" : "OFF"));
+                    } else if (cmd == "noclip") {
+                        player.noclip = !player.noclip;
+                        if (player.noclip) {
+                            player.flyMode = true;
+                            player.vel.y = 0.0f;
+                            player.onGround = false;
+                        }
+                        c.log(std::string("Noclip: ") + (player.noclip ? "ON" : "OFF"));
+                    } else if (cmd == "help") {
+                        c.log("Commands: /fly, /noclip, /help");
+                    } else {
+                        c.log("Unknown command: /" + cmd);
+                }
+            } else {
+                c.log(raw);
+            }
+        };
+
         while (!glfwWindowShouldClose(window)) {
             double now = glfwGetTime();
             double frameDt = std::min(now - lastTime, 0.05);
@@ -314,10 +376,10 @@ int main(int argc, char** argv) {
                 tpsCounter.tick(FIXED_DT);
                 accumulator -= FIXED_DT;
             }
-            
+
             bool leftDown  = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
             bool rightDown = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
-            if ((leftDown && !prevLeftDown) || (rightDown && !prevRightDown)){
+            if (!g_chat.open && !io.WantCaptureMouse && ((leftDown && !prevLeftDown) || (rightDown && !prevRightDown))) {
                 constexpr float reach = 6.0f;
                 VoxelHit hit = raycastBlocks(
                     player.camera.cameraPos,
@@ -325,14 +387,14 @@ int main(int argc, char** argv) {
                     reach,
                     sampleWorldBlock
                 );
-                if (hit.hit){
-                    if (leftDown && !prevLeftDown){
+                if (hit.hit) {
+                    if (leftDown && !prevLeftDown) {
                         world.setBlock(hit.blockPos.x, hit.blockPos.y, hit.blockPos.z, BlockType::Air);
                     }
-                    if (rightDown && !prevRightDown){
+                    if (rightDown && !prevRightDown) {
                         glm::ivec3 placePos = hit.blockPos + hit.normal;
-                        if (!blockOverlapsPlayer(placePos)){
-                            world.setBlock(placePos.x, placePos.y, placePos.z, BlockType::Stone); // Place stone for test atm.
+                        if (!blockOverlapsPlayer(placePos)) {
+                            world.setBlock(placePos.x, placePos.y, placePos.z, BlockType::Stone);
                         }
                     }
                 }
@@ -363,15 +425,70 @@ int main(int argc, char** argv) {
             debug.triangles = meshStats.triangles;
             debug.vertices = meshStats.vertices;
 
-            fpsCounter.tick(frameDt);
-
-            debug.fps = fpsCounter.rate;
-            debug.tps = tpsCounter.rate;
-            debug.pos = player.pos;
-            
             ImGui_ImplOpenGL3_NewFrame();
             ImGui_ImplGlfw_NewFrame();
             ImGui::NewFrame();
+
+            bool tDown = glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS;
+            if (tDown && !tPrev && !g_chat.open && !io.WantTextInput) {
+                g_chat.openChat(window);
+            }
+            tPrev = tDown;
+
+            if (g_chat.open || !g_chat.history.empty()) {
+                ImGui::SetNextWindowPos(ImVec2(12.0f, io.DisplaySize.y - 240.0f), ImGuiCond_Always);
+                ImGui::SetNextWindowSize(ImVec2(520.0f, 220.0f), ImGuiCond_Always);
+                ImGui::SetNextWindowBgAlpha(0.55f);
+
+                ImGuiWindowFlags chatFlags =
+                    ImGuiWindowFlags_NoDecoration |
+                    ImGuiWindowFlags_AlwaysAutoResize |
+                    ImGuiWindowFlags_NoSavedSettings;
+                if (!g_chat.open) {
+                    chatFlags |= ImGuiWindowFlags_NoInputs;
+                }
+
+                ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+                ImGui::Begin("##ChatWindow", nullptr, chatFlags);
+                ImGui::PopStyleVar();
+
+                ImGui::BeginChild("##ChatLog", ImVec2(0.0f, g_chat.open ? -32.0f : 0.0f), false);
+                for (const auto& msg : g_chat.history) {
+                    ImGui::TextWrapped("%s", msg.c_str());
+                }
+                ImGui::SetScrollHereY(1.0f);
+                ImGui::EndChild();
+
+                if (g_chat.open) {
+                    if (g_chat.focusInputNextFrame) {
+                        ImGui::SetKeyboardFocusHere();
+                        g_chat.focusInputNextFrame = false;
+                    }
+
+                    ImGui::SetNextItemWidth(-1.0f);
+                    bool submitted = ImGui::InputText(
+                        "##ChatInput",
+                        g_chat.inputBuf,
+                        sizeof(g_chat.inputBuf),
+                        ImGuiInputTextFlags_EnterReturnsTrue
+                    );
+
+                    if (!ImGui::IsItemActive() && ImGui::IsWindowHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+                        ImGui::SetKeyboardFocusHere(-1);
+                    }
+
+                    if (submitted) {
+                        g_chat.onSubmit(std::string(g_chat.inputBuf), g_chat);
+                        closeChatAndRelock();
+                    }
+
+                    if (ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+                        escPrev = true;
+                        closeChatAndRelock();
+                    }
+                }
+                ImGui::End();
+            }
 
             if (debug.enabled) {
                 ImGui::SetNextWindowPos(ImVec2(12.0f, 12.0f), ImGuiCond_Always);
@@ -400,6 +517,7 @@ int main(int argc, char** argv) {
         g_world = nullptr;
         glDeleteTextures(1, &atlas);
     }
+
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();

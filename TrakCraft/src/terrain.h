@@ -2,18 +2,19 @@
 #include <FastNoise/FastNoise.h>
 #include <glm/glm.hpp>
 #include <algorithm>
-#include <iostream>
 #include <vector>
 #include <cmath>
 
 #include "chunk.h"
 #include "block.h"
+#include "terrain_config.h"
 #include "write_npy.cpp"
 
 using Node = FastNoise::SmartNode<>;
 
 class TerrainGenerator {
 public:
+    const TerrainConfig& config() const { return m_cfg; }
     // Experimental:
     struct ColumnMetrics {
         float offset;
@@ -21,6 +22,7 @@ public:
         float rugged;
         float k;
         float shapeStrength;
+        float pillarBoost = 0.0f;
     };
 
     static Node makeField(float scale, int octaves) {
@@ -32,39 +34,32 @@ public:
         return f;
     }
 
-    explicit TerrainGenerator(int seed) : m_seed(seed) {
-        // Base:
-        m_cont  = makeField(1480.5f, 4);
-        m_eros  = makeField(550.0f, 4);
-        m_weird = makeField(925.0f, 3);
-        m_canyon = makeField(155.0f, 2);
+    explicit TerrainGenerator(int seed, const TerrainConfig& cfg = TerrainConfig{}): m_seed(seed), m_cfg(cfg) {
+        m_cont = makeField(m_cfg.contScale, 4);
+        m_eros = makeField(m_cfg.erosScale, 4);
+        m_weird = makeField(m_cfg.weirdScale, 3);
+        m_detailLo = makeField(m_cfg.detailLoScale, 4);
+        m_detailHi = makeField(m_cfg.detailHiScale, 3);
 
-        // Details:
-        m_detailLo = makeField(310.0f, 4);
-        m_detailHi = makeField(96.0f, 3); 
-        // Constructor:
         {
             auto s = FastNoise::New<FastNoise::Simplex>();
-            s->SetScale(160.0f);
+            s->SetScale(m_cfg.ridgeScale);
             auto r = FastNoise::New<FastNoise::FractalRidged>();
             r->SetSource(s);
             r->SetOctaveCount(4);
             m_ridge = r;
 
             auto canyonWarp = FastNoise::New<FastNoise::DomainWarpGradient>();
-            canyonWarp->SetSource(makeField(500.0f, 2));
-            canyonWarp->SetWarpAmplitude(60.0f);
+            canyonWarp->SetSource(makeField(m_cfg.canyonWarpScale, 2));
+            canyonWarp->SetWarpAmplitude(m_cfg.canyonWarpAmp);
             canyonWarp->SetScale(150.0f);
             m_canyon = canyonWarp;
         }
-        m_shape = buildShape();
 
-        // This is basically our spline for surface height: So for an x value of -1.0 we're setting world height to 25, then -0.45 it's h=35 etc.
-        m_hSpline.pts  = { {-1.0f, 25}, {-0.45f, 35}, {-0.2f, 58}, {-0.1f, 66}, {0.3f, 80}, {0.6f, 105}, {1.0f, 130} };
-        // Erosion spline - high factor -> flatter terrain, smaller = peaks.
-        m_kSpline.pts = { {-1.0f, 0.010f}, {-0.3f, 0.018f}, {0.4f, 0.045f}, {1.0f, 0.090f} };
-        // Peaks and valleys for extra height and depth:
-        m_pvSpline.pts = { {-1.0f, -10}, {-0.3f, -3}, {0.2f, 5}, {0.7f, 35}, {1.0f, 65} };
+        m_shape = buildShape();
+        m_hSpline.pts  = m_cfg.hSpline;
+        m_kSpline.pts  = m_cfg.kSpline;
+        m_pvSpline.pts = m_cfg.pvSpline;
     }
     void fill(Chunk& chunk) const {
         constexpr int N = CHUNK_X * CHUNK_Z;
@@ -102,7 +97,7 @@ public:
                 if (y == 0) { chunk.set(x, y, z, BlockType::Mantle); continue; }
 
                 float noise = n[x + y * CHUNK_X + z * CHUNK_X * kGenHeight];
-                float density = (m.offset - static_cast<float>(y)) * m.k + noise * m.shapeStrength;
+                float density = (m.offset - static_cast<float>(y)) * m.k + noise * m.shapeStrength + m.pillarBoost;
 
                 if (density <= 0.0f || static_cast<float>(y) > m.carveFloor) {
                     if (density > 0.0f) carved = true;
@@ -116,6 +111,7 @@ public:
             }
         }
     }
+    
     // EXPERIMENTAL:
     void exportPatchFeaturesNpy(const std::string& path, int startChunkX, int startChunkZ, int numChunksX, int numChunksZ) const {
         constexpr int kChannels = 4;
@@ -151,7 +147,7 @@ public:
                         float topY = 0.0f;
                         for (int y = kGenHeight - 1; y >= 1; --y) {
                             float noise = n[x + y * CHUNK_X + z * CHUNK_X * kGenHeight];
-                            float density = (m.offset - static_cast<float>(y)) * m.k + noise * m.shapeStrength;
+                            float density = (m.offset - static_cast<float>(y)) * m.k + noise * m.shapeStrength + m.pillarBoost;
                             if (density > 0.0f && static_cast<float>(y) <= m.carveFloor) {
                                 topY = static_cast<float>(y);
                                 break;
@@ -198,7 +194,10 @@ private:
     Node m_detailLo, m_detailHi;
     Node m_ridge;
     Node m_canyon;
-
+    TerrainConfig m_cfg;
+    
+    int m_seed;
+    
     Spline m_hSpline, m_kSpline, m_pvSpline; // pv - peaks and valleys
     static constexpr int kGenHeight = CHUNK_Y;
     static_assert(kGenHeight <= CHUNK_Y, "kGenHeight must fit in the chunk height.");
@@ -288,27 +287,64 @@ private:
         shape -> SetRHS(axisScale);
         return shape;
     }
-    int m_seed;
 
     ColumnMetrics computeColumnMetrics(float c, float e, float w, float dl, float dh, float rg, float cn) const {
-        float pv = 1.0f - std::fabs(3.0f * std::fabs(w) - 2.0f);
+        float pv     = 1.0f - std::fabs(3.0f * std::fabs(w) - 2.0f);
         float inland = glm::clamp((c + 0.1f) / 0.4f, 0.0f, 1.0f);
-        float rugged = glm::clamp((1.0f - e) * 0.5f, 0.0f, 1.0f);
+        float rugged = glm::clamp(((1.0f - e) * 0.5f) * m_cfg.ruggedGain, 0.0f, 1.0f);
 
+        float ridge  = rg * 0.5f + 0.5f;
+        float amp    = m_cfg.detailAmpBase + m_cfg.detailAmpRugged * rugged;
         float offset = m_hSpline.eval(c) + m_pvSpline.eval(pv) * rugged * inland;
-        float ridge = rg * 0.5f + 0.5f;
-        float amp = 3.0f + 14.5f * rugged;
         offset += dl * amp + dh * amp * 0.25f;
-        offset += ridge * 29.25f * rugged * inland;
+        offset += ridge * m_cfg.ridgeHeightScale * rugged * inland;
+
+        // Erosion: talus rounding + gullies in rugged inland areas
+        float gullyMask = glm::smoothstep(0.35f, 0.85f, rugged) * inland;
+        float rill      = 1.0f - std::fabs(dh);
+        offset -= ridge * m_cfg.erosionTalusStrength * rugged * 0.5f;
+        offset -= rill * m_cfg.erosionGullyDepth * gullyMask * 0.35f;
+
+        // Plateaus / terraced mesas
+        if (m_cfg.mesaStrength > 0.0f) {
+            float step  = std::max(1.0f, m_cfg.mesaStepHeight);
+            float base  = std::floor(offset / step) * step;
+            float frac  = (offset - base) / step;
+            float edge  = glm::clamp(m_cfg.mesaBlendSharpness, 0.05f, 0.45f);
+            float flatH = base + step * glm::smoothstep(edge, 1.0f - edge, frac);
+            offset      = glm::mix(offset, flatH, glm::clamp(m_cfg.mesaStrength, 0.0f, 1.0f));
+        }
+
+        // Sinkholes: localized pits from weirdness + high-frequency detail
+        float pillarBoost = 0.0f;
+        float sinkholeDrop = 0.0f;
+        if (m_cfg.sinkholeStrength > 0.0f) {
+            float pitSignal = std::fabs(w + 0.3f * dh);
+            float radius = std::max(0.01f, m_cfg.sinkholeRadius);
+            float pitMask = (1.0f - glm::smoothstep(0.0f, radius, pitSignal)) * inland;
+            sinkholeDrop = pitMask * m_cfg.sinkholeStrength;
+            offset -= sinkholeDrop;
+        }
+
+        // Stone pillars: narrow high-ridge + high-detail spires
+        if (m_cfg.pillarStrength > 0.0f) {
+            float spireScore = ridge * 0.6f + glm::clamp(dh * 0.5f + 0.5f, 0.0f, 1.0f) * 0.4f;
+            float threshold  = glm::clamp(0.92f - m_cfg.pillarStrength * 0.35f, 0.50f, 0.92f);
+            float spireMask  = glm::smoothstep(threshold, 1.0f, spireScore) * glm::smoothstep(0.2f, 0.7f, rugged);
+            offset += spireMask * (10.0f * m_cfg.pillarStrength);
+            pillarBoost = spireMask * m_cfg.pillarDensityBoost;
+        }
 
         float k = m_kSpline.eval(e);
         float plains = glm::smoothstep(-0.05f, 0.25f, e) * (1.0f - glm::smoothstep(90.0f, 105.0f, offset));
         float cut = (1.0f - glm::smoothstep(0.02f, 0.08f, std::fabs(cn))) * plains * inland;
         float s = cut * 3.0f;
         float stepped = (std::floor(s) + glm::smoothstep(0.6f, 1.0f, glm::fract(s))) / 3.0f;
-        float carveFloor = cut > 0.0f ? offset + 8.0f - 25.0f * stepped : static_cast<float>(kGenHeight);
-
-        float shapeStrength = glm::clamp(0.6f - e, 0.2f, 0.7f);
-        return { offset, carveFloor, rugged, k, shapeStrength };
+        float carveFloor = cut > 0.0f ? offset + 8.0f - m_cfg.canyonCarveDepth * stepped : static_cast<float>(kGenHeight);
+        if (sinkholeDrop > 0.5f) {
+            carveFloor = std::min(carveFloor, offset + 6.0f);
+        }
+        float shapeStrength = glm::clamp(0.6f - e, m_cfg.shapeStrengthMin, m_cfg.shapeStrengthMax);
+        return { offset, carveFloor, rugged, k, shapeStrength, pillarBoost };
     }
 };
