@@ -8,6 +8,9 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <iomanip>
+#include <sstream>
+#include <filesystem>
 
 // graphics and math stuff here:
 #include <glm/gtc/matrix_transform.hpp>
@@ -32,6 +35,8 @@
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
+
+namespace fs = std::filesystem;
 
 Player player;
 World* g_world = nullptr;
@@ -99,6 +104,41 @@ static bool blockOverlapsPlayer(const glm::ivec3& pos) {
            (pMinZ < pos.z + 1.0f) && (pMaxZ > static_cast<float>(pos.z));
 }
 
+static std::vector<int> parseSeeds(const std::string& seeds) {
+    std::vector<int> result;
+    std::stringstream ss(seeds);
+    std::string token;
+
+    while (std::getline(ss, token, ',')) {
+        if (token.empty()) continue;
+
+        auto dashPos = token.find('-', 1);
+        if (dashPos != std::string::npos) {
+            int startVal = std::stoi(token.substr(0, dashPos));
+            int endVal = std::stoi(token.substr(dashPos + 1));
+            int step = (startVal <= endVal) ? 1 : -1;
+            for (int s = startVal; ; s += step) {
+                result.push_back(s);
+                if (s == endVal) break;
+            }
+        } else {
+            result.push_back(std::stoi(token));
+        }
+    }
+    return result;
+}
+
+static void printHelp() {
+    std::cout
+        << "Usage: TrakCraft [options]\n\n"
+        << "Options:\n"
+        << "  -h, --help          Show this help message and exit\n"
+        << "  --export            Run headless .npy patch export instead of starting the game\n"
+        << "  --dir <path>        Output directory for exported .npy files (default: exports)\n"
+        << "  --seeds <spec>      Comma-separated seeds and/or A-B ranges (e.g. 1,4,33-97)\n"
+        << "  --area <chunks>     Square patch size in chunks per side (default: 8)\n";
+}
+
 void stepPlayerFromInput(GLFWwindow* window, float dt) {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, true);
@@ -115,7 +155,65 @@ void stepPlayerFromInput(GLFWwindow* window, float dt) {
     player.update(dt, fwd, back, left, right, jump, run, sampleWorldBlock);
 }
 
-int main() {
+int main(int argc, char** argv) {
+    // Experimental: Chunk export:
+    bool exportMode = false;
+    std::string exportDir = "exports";
+
+    int defaultSeed = 1337; // default 1337 seed, kinda leet :)
+    bool ranged = false; // Do we want to export one seed for visualization or a range of those.
+    std::vector<int> seeds;
+
+    int startCx = 0;
+    int startCz = 0;
+    int chunksX = 8;
+    int chunksZ = 8; // Export size, how many chunks do we put for our preview map.
+
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        if (arg == "--help" || arg == "-h") {
+            printHelp();
+            return 0;
+        }
+        else if (arg == "--export") {
+            exportMode = true; // export mode, if none run the game.
+        } else if (arg == "--dir" && i + 1 < argc) {
+            exportDir = argv[++i]; // export directory
+        } else if (arg == "--seeds" && i + 1 < argc) {
+            seeds = parseSeeds(argv[++i]);
+            ranged = true;
+        } else if (arg == "--area" && i + 1 < argc) {
+            int areaChunks = std::stoi(argv[++i]);
+            chunksX = areaChunks;
+            chunksZ = areaChunks;
+        }
+    }
+    if (exportMode) {
+        if (chunksX <= 0 || chunksZ <= 0) {
+            std::cerr << "Error: --area must be a positive number of chunks\n";
+            return 1;
+        }
+
+        if (!ranged) {
+            seeds.push_back(defaultSeed);
+        }
+
+        fs::create_directories(exportDir);
+
+        for (int seed : seeds) {
+            std::ostringstream oss;
+            oss << "patch_" << std::setw(4) << std::setfill('0') << seed << ".npy";
+            const fs::path outPath = fs::path(exportDir) / oss.str();
+
+            World world(seed);
+            world.exportPatchFeaturesNpy(outPath.string(), startCx, startCz, chunksX, chunksZ);
+            std::cout << "Exported " << outPath.string() << " (" << chunksX << "x" << chunksZ << " chunks)\n";
+        }
+        return 0;
+    }
+    // End of our visualization, use Py script for preview in matplotlib.
+
+    // GLFW and Init:
     if (!glfwInit()) {
         std::cerr << "Unable to initialize GLFW." << std::endl;
         return -1;
@@ -154,9 +252,9 @@ int main() {
     {
         Shader shader("shaders/first.vert", "shaders/first.frag");
 
-        World world(2137);
+        World world(1337);
         g_world = &world;
-        constexpr int RENDER_CHUNKS = 12;
+        constexpr int RENDER_CHUNKS = 20;
 
         const float spawnX = 0.0f;
         const float spawnZ = 80.0f;

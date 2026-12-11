@@ -153,6 +153,9 @@ public:
             }
         }
     }
+    void exportPatchFeaturesNpy(const std::string& path, int startChunkX, int startChunkZ, int numChunksX, int numChunksZ) const {
+        m_gen.exportPatchFeaturesNpy(path, startChunkX, startChunkZ, numChunksX, numChunksZ);
+    }
 
 private:
     static int64_t key(int x, int z) {
