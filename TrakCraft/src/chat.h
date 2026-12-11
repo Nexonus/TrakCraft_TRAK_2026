@@ -10,6 +10,10 @@ struct ChatConsole {
     char inputBuf[256] = {0};
     std::vector<std::string> history;
 
+    float idleTimer = 0.0f;
+    float stayVisibleSeconds = 5.0f;
+    float fadeDurationSeconds = 2.0f;
+
     using CommandHandler = std::function<void(const std::string& rawLine, ChatConsole& console)>;
     CommandHandler onSubmit;
 

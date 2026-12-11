@@ -1,7 +1,8 @@
-// Build executable for Windows:
-cmake --preset windows-mingw-release
-cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64-x86_64.cmake -DCMAKE_BUILD_TYPE=Release
-cmake --build build-win -j
+// Build executable for Windows with MinGW: 
+
+// For cross-build linux-windows use:
+cmake -B build-win-cross -S . -G "Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64-x86_64.cmake
+cmake --build build-win-cross -j
 
 // Steer world generation noises: 
 // terrain.h:

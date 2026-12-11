@@ -435,10 +435,26 @@ int main(int argc, char** argv) {
             }
             tPrev = tDown;
 
-            if (g_chat.open || !g_chat.history.empty()) {
+            float chatAlpha = 1.0f;
+            if (g_chat.open) {
+                g_chat.idleTimer = 0.0f;
+                chatAlpha = 1.0f;
+            } else if (!g_chat.history.empty()) {
+                g_chat.idleTimer += static_cast<float>(frameDt);
+                if (g_chat.idleTimer <= g_chat.stayVisibleSeconds) {
+                    chatAlpha = 1.0f;
+                } else {
+                    float fadeProgress = (g_chat.idleTimer - g_chat.stayVisibleSeconds) / g_chat.fadeDurationSeconds;
+                    chatAlpha = std::clamp(1.0f - fadeProgress, 0.0f, 1.0f);
+                }
+            } else {
+                chatAlpha = 0.0f;
+            }
+
+            if (g_chat.open || (!g_chat.history.empty() && chatAlpha > 0.0f)) {
                 ImGui::SetNextWindowPos(ImVec2(12.0f, io.DisplaySize.y - 240.0f), ImGuiCond_Always);
                 ImGui::SetNextWindowSize(ImVec2(520.0f, 220.0f), ImGuiCond_Always);
-                ImGui::SetNextWindowBgAlpha(0.55f);
+                ImGui::SetNextWindowBgAlpha(0.55f * chatAlpha);
 
                 ImGuiWindowFlags chatFlags =
                     ImGuiWindowFlags_NoDecoration |
@@ -448,9 +464,10 @@ int main(int argc, char** argv) {
                     chatFlags |= ImGuiWindowFlags_NoInputs;
                 }
 
+                ImGui::PushStyleVar(ImGuiStyleVar_Alpha, chatAlpha);
                 ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
                 ImGui::Begin("##ChatWindow", nullptr, chatFlags);
-                ImGui::PopStyleVar();
+                ImGui::PopStyleVar(2);
 
                 ImGui::BeginChild("##ChatLog", ImVec2(0.0f, g_chat.open ? -32.0f : 0.0f), false);
                 for (const auto& msg : g_chat.history) {
