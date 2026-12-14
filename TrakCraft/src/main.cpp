@@ -320,6 +320,13 @@ int main(int argc, char** argv) {
         bool prevLeftDown = false;
         bool prevRightDown = false;
 
+        // Frustum culling: chunks outside the camera's view are not drawn.
+        // /frustum toggles it (to compare), /freeze stops updating the frustum so you can
+        // fly away and see from outside which chunks are being drawn.
+        Frustum frustum;
+        bool frustumCullingEnabled = true;
+        bool frustumFrozen = false;
+
         auto closeChatAndRelock = [&]() {
             g_chat.closeChat(window);
             g_resetMouseNextFrame = true;
@@ -348,8 +355,14 @@ int main(int argc, char** argv) {
                             player.onGround = false;
                         }
                         c.log(std::string("Noclip: ") + (player.noclip ? "ON" : "OFF"));
+                    } else if (cmd == "frustum") {
+                        frustumCullingEnabled = !frustumCullingEnabled;
+                        c.log(std::string("Frustum culling: ") + (frustumCullingEnabled ? "ON" : "OFF"));
+                    } else if (cmd == "freeze") {
+                        frustumFrozen = !frustumFrozen;
+                        c.log(std::string("Frustum frozen: ") + (frustumFrozen ? "ON" : "OFF"));
                     } else if (cmd == "help") {
-                        c.log("Commands: /fly, /noclip, /help");
+                        c.log("Commands: /fly, /noclip, /frustum, /freeze, /help");
                     } else {
                         c.log("Unknown command: /" + cmd);
                 }
@@ -405,16 +418,22 @@ int main(int argc, char** argv) {
             glClearColor(0.53f, 0.81f, 0.92f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+            const glm::mat4 view = player.camera.getViewMatrix();
+            // Rebuild the frustum planes from this frame's camera (unless /freeze is on).
+            if (!frustumFrozen) {
+                frustum.update(projection * view);
+            }
+
             shader.use();
             shader.setInt("atlas", 0);
-            shader.setMat4("view", player.camera.getViewMatrix());
+            shader.setMat4("view", view);
             shader.setMat4("projection", projection);
 
             glActiveTexture(GL_TEXTURE0);
             glBindTexture(GL_TEXTURE_2D, atlas);
 
             RenderMeshStats meshStats{};
-            world.draw(shader, meshStats);
+            world.draw(shader, meshStats, frustumCullingEnabled ? &frustum : nullptr);
 
             fpsCounter.tick(frameDt);
 
@@ -424,6 +443,10 @@ int main(int argc, char** argv) {
             debug.faces = meshStats.faces;
             debug.triangles = meshStats.triangles;
             debug.vertices = meshStats.vertices;
+            debug.drawnChunks = meshStats.drawnChunks;
+            debug.meshedChunks = meshStats.meshedChunks;
+            debug.frustumCulling = frustumCullingEnabled;
+            debug.frustumFrozen = frustumFrozen;
 
             ImGui_ImplOpenGL3_NewFrame();
             ImGui_ImplGlfw_NewFrame();

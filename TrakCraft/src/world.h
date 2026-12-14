@@ -7,19 +7,22 @@
 #include "chunk.h"
 #include "terrain.h"
 #include "shader.h"
+#include "frustum.h"
 
-// Renderer stats:
+// Renderer stats (only chunks that were actually drawn are counted):
 struct RenderMeshStats {
     uint64_t faces = 0;
     uint64_t triangles = 0;
     uint64_t vertices = 0;
+    uint64_t meshedChunks = 0; // chunks with a ready mesh
+    uint64_t drawnChunks = 0;  // meshed chunks that passed frustum culling
 };
 
 class World {
 public:
     const TerrainConfig& config() const { return m_gen.config(); } // Forward getter for debugging
     explicit World(int seed, const TerrainConfig& cfg = TerrainConfig{}) : m_gen(seed, cfg) {}
-    
+
     Chunk* at(int cx, int cz) {
         auto it = m_chunks.find(key(cx, cz));
         return it == m_chunks.end() ? nullptr : it->second.get();
@@ -49,7 +52,7 @@ public:
     }
 
     int maxGen = 8, maxMesh = 4;
-    
+
     for (auto& [k, cPtr] : m_chunks) {
         Chunk* dirtyChunk = cPtr.get();
         if (dirtyChunk && dirtyChunk->dirty && maxMesh > 0) {
@@ -104,7 +107,7 @@ public:
         if (chunk -> get(lx, wy, lz) == type) return false;
         chunk -> set (lx, wy, lz, type);
         markDirty(chunk);
-        
+
         // Check if we've modified a block...
         // On the left (-X)
         if (lx == 0 && chunk -> neighbor[1]) markDirty(chunk->neighbor[1]);
@@ -143,15 +146,26 @@ public:
         }
     }
 
-    void draw(const Shader& shader, RenderMeshStats& outStats) const {
+    // Draws meshed chunks. With a frustum, chunks entirely outside the camera's view are skipped
+    // (frustum culling); pass nullptr to draw all of them.
+    void draw(const Shader& shader, RenderMeshStats& outStats, const Frustum* frustum = nullptr) const {
         outStats = {};
         for (const auto& [k, c] : m_chunks) {
-            if (c->meshed) {
-                c->draw(shader);
-                outStats.vertices  += c->getVertexCount();
-                outStats.triangles += c->getTriangleCount();
-                outStats.faces     += c->getFaceCount();
+            if (!c->meshed) continue;
+            ++outStats.meshedChunks;
+
+            if (frustum) {
+                // The chunk's box in world space: the same offset as the model matrix in Chunk::draw().
+                const glm::vec3 boxMin(c->coord.x * CHUNK_X, 0.0f, c->coord.y * CHUNK_Z);
+                const glm::vec3 boxMax = boxMin + glm::vec3(CHUNK_X, CHUNK_Y, CHUNK_Z);
+                if (!frustum->isBoxVisible(boxMin, boxMax)) continue;
             }
+
+            c->draw(shader);
+            ++outStats.drawnChunks;
+            outStats.vertices  += c->getVertexCount();
+            outStats.triangles += c->getTriangleCount();
+            outStats.faces     += c->getFaceCount();
         }
     }
     void exportPatchFeaturesNpy(const std::string& path, int startChunkX, int startChunkZ, int numChunksX, int numChunksZ) const {
