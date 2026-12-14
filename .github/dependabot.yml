@@ -1,0 +1,16 @@
+# Keeps the hash-pinned actions in .github/workflows up to date.
+# When an action gets a new release, Dependabot opens one pull request that updates
+# both the commit hash and the "# vX.Y.Z" comment. Merging it starts a new build.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      # Propose a release only after it has been public for 7 days, so a tampered
+      # release has time to be noticed and pulled before it reaches this repo.
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
