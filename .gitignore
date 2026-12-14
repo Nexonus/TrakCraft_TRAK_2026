@@ -19,3 +19,12 @@ CMakeUserPresets.json
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #cmake-build-*
 *.zip
+
+# Build output folders (CMake presets, cross-builds, IDE out/ folders).
+# Ready-made binaries are published in GitHub Releases by .github/workflows/release.yml.
+build-*/
+out/
+
+# Files the game writes while running
+imgui.ini
+exports/
