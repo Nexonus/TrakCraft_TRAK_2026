@@ -1,3 +1,0 @@
-D:\Software\CMake\bin\cmake.exe -E rm -f CMakeFiles\TrakCraft.dir/objects.a
-D:\Software\msys64\ucrt64\bin\ar.exe qc CMakeFiles\TrakCraft.dir/objects.a @CMakeFiles\TrakCraft.dir\objects1.rsp
-D:\Software\msys64\ucrt64\bin\g++.exe -O3 -DNDEBUG -static-libgcc -static-libstdc++ -Wl,--whole-archive CMakeFiles\TrakCraft.dir/objects.a -Wl,--no-whole-archive -o TrakCraft.exe -Wl,--out-implib,libTrakCraft.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\TrakCraft.dir\linkLibs.rsp
