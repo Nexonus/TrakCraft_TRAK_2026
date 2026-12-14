@@ -139,9 +139,9 @@ Frustum (`src/frustum.h`) przechowuje 6 płaszczyzn bryły widzenia kamery - lew
 
 Przed narysowaniem chunka `World::draw()` sprawdza jego prostopadłościan:
 
-- x od `coord.x · 16` do +16
-- y od 0 do 256
-- z od `coord.y · 16` do +16
+- **x** od `coord.x * 16` do +16
+- **y** od 0 do 256
+- **z** od `coord.y * 16` do +16
 
 Jest to miejsce, w którym macierz modelu `Chunk::draw()` umieszcza siatkę.
 
@@ -156,6 +156,17 @@ Komenda `/frustum` wyłącza i włącza culling, żeby porównać oba warianty. 
 > Prezentacja statystyk: czas renderowania klatki, liczba widocznych fragmentów i liczba renderowanych trójkątów. Należy porównać wariant generujący wszystkie ściany bloków z wariantem pomijającym ściany zasłonięte dla tej samej sceny i kamery.
 
 W aktualnym stanie projektu zrealizowana została na razie nakładka pojawiająca się po wciśnięciu klawisza F3 (`src/debug.h`, Dear ImGui). Pokazuje ona FPS, TPS i pozycję gracza. Pokazuje też liczbę rysowanych chunków, czyli widocznych po frustum cullingu, na tle wszystkich chunków z siatką oraz liczbę renderowanych trójkątów, ścian i wierzchołków. 
+
+## Zrealizowane rozszerzenia
+
+### Voxelowe ambient occlusion
+
+`Chunk::buildMesh()` sprawdza dla każdego wierzchołka ściany trzy przylegające do niego bloki: dwa boczne i narożny. Wynikiem jest jeden z 4 poziomów zacienienia, przeliczany na jasność z tabeli `AO_BRIGHTNESS` {0.45; 0.65; 0.82; 1.0}.
+
+Gdy oba bloki boczne są pełne, wierzchołek dostaje najciemniejszy poziom niezależnie od narożnika.
+
+Czworokąt jest dzielony na trójkąty wzdłuż tej przekątnej, która lepiej pasuje do rozkładu zacienienia (porównanie sum AO w przeciwległych narożnikach). To usuwa typowe artefakty ambient occlusion.
+
 
 
 ## Potencjalne dalsze usprawnienia:
