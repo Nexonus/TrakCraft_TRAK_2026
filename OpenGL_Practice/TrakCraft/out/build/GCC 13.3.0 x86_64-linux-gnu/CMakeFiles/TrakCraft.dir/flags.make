@@ -3,15 +3,15 @@
 
 # compile C with /usr/bin/gcc
 # compile CXX with /usr/bin/g++
-C_DEFINES = 
+C_DEFINES = -DFASTNOISE2_VERSION=\"1.1.1\" -DFASTNOISE_STATIC_LIB -DFASTSIMD_IS_RELAXED=1 -DFASTSIMD_STATIC_LIB
 
-C_INCLUDES = -I/home/nexreon/Pulpit/C++/TrakCraft/include
+C_INCLUDES = -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include/imgui -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include/imgui/backends -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include/stb -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/src -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/fastsimd/FastSIMD_FastNoise/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/glm-src"
 
 C_FLAGS = -g
 
-CXX_DEFINES = 
+CXX_DEFINES = -DFASTNOISE2_VERSION=\"1.1.1\" -DFASTNOISE_STATIC_LIB -DFASTSIMD_IS_RELAXED=1 -DFASTSIMD_STATIC_LIB
 
-CXX_INCLUDES = -I/home/nexreon/Pulpit/C++/TrakCraft/include
+CXX_INCLUDES = -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include/imgui -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include/imgui/backends -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/include/stb -I/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/src -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-src/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastsimd-src/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/fastnoise2-build/src/fastsimd/FastSIMD_FastNoise/include" -I"/home/nexreon/Dokumenty/GitRepos/TrakCraft_TRAK_2026/OpenGL_Practice/TrakCraft/out/build/GCC 13.3.0 x86_64-linux-gnu/_deps/glm-src"
 
 CXX_FLAGS = -g -std=gnu++17
 

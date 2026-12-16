@@ -31,6 +31,13 @@ class Shader{
         void setFloat(const std::string& name, float v) const{
             glUniform1f(glGetUniformLocation(m_id, name.c_str()),v);
         }
+        void setVec3(const std::string& name, const glm::vec3& v) const {
+            glUniform3fv(glGetUniformLocation(m_id, name.c_str()), 1, glm::value_ptr(v));
+        }
+        void setMat4(const std::string& name, const glm::mat4& m) const {
+            glUniformMatrix4fv(glGetUniformLocation(m_id, name.c_str()), 1, GL_FALSE, glm::value_ptr(m));
+        }
+        
     private:
         GLuint m_id;
         static std::string readFile(const std::string& path){
