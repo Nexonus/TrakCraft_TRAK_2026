@@ -10,6 +10,7 @@
 #include "block.h"
 // This is the setup for the chunk - We define a finite Y-height and we [do not] split the world into Y-chunks.
 constexpr int CHUNK_X = 16, CHUNK_Y = 256, CHUNK_Z = 16;
+using ChunkBlocks = std::vector<BlockType>;
 
 class VertexPulling {
     public:
@@ -39,6 +40,7 @@ class Chunk{
 
         glm::ivec2 coord; 
         explicit Chunk(glm::ivec2 c, const VertexPulling* vertexPulling = nullptr);
+        Chunk(glm::ivec2 c, ChunkBlocks blocks, const VertexPulling* vertexPulling = nullptr);
         ~Chunk();
         Chunk(const Chunk&) = delete;
         Chunk& operator=(const Chunk&) = delete;
@@ -65,7 +67,7 @@ class Chunk{
         void uploadFaces(const std::vector<PackedFace>& faces);
         void trimFaceBuffers(std::size_t count);
 
-        std::vector<BlockType>m_blocks;
+        ChunkBlocks m_blocks;
         const VertexPulling* m_vertexPulling;
         std::vector<FaceBuffer> m_faceBuffers;
         GLuint m_vao = 0, m_vbo = 0, m_ebo = 0;

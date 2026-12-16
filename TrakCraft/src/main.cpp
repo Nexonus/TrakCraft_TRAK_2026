@@ -86,20 +86,14 @@ BlockType sampleWorldBlock(int wx, int wy, int wz) {
     if (!g_world || wy < 0 || wy >= CHUNK_Y) {
         return BlockType::Air;
     }
+    return g_world->getBlock(wx, wy, wz);
+}
 
-    int cx = static_cast<int>(std::floor(static_cast<float>(wx) / CHUNK_X));
-    int cz = static_cast<int>(std::floor(static_cast<float>(wz) / CHUNK_Z));
-
-    int lx = wx - cx * CHUNK_X;
-    int lz = wz - cz * CHUNK_Z;
-    if (lx < 0) lx += CHUNK_X;
-    if (lz < 0) lz += CHUNK_Z;
-
-    const Chunk* chunk = g_world->at(cx, cz);
-    if (!chunk) {
+static BlockType sampleWorldCollision(int wx, int wy, int wz) {
+    if (!g_world || wy < 0 || wy >= CHUNK_Y) {
         return BlockType::Air;
     }
-    return chunk->get(lx, wy, lz);
+    return g_world->getBlock(wx, wy, wz, BlockType::Stone);
 }
 
 // Check if the candidate block doesn't overlap player's bounding box - if so, don't place the block.
@@ -173,7 +167,7 @@ void stepPlayerFromInput(GLFWwindow* window, float dt) {
     bool run     = (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) ||
                    (glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS);
 
-    player.update(dt, fwd, back, left, right, jump, descend, run, sampleWorldBlock);
+    player.update(dt, fwd, back, left, right, jump, descend, run, sampleWorldCollision);
 }
 
 int main(int argc, char** argv) {
@@ -235,8 +229,8 @@ int main(int argc, char** argv) {
             oss << "patch_" << std::setw(4) << std::setfill('0') << seed << ".npy";
             const fs::path outPath = fs::path(exportDir) / oss.str();
 
-            World world(seed, cfg);
-            world.exportPatchFeaturesNpy(outPath.string(), startCx, startCz, chunksX, chunksZ);
+            TerrainGenerator terrain(seed, cfg);
+            terrain.exportPatchFeaturesNpy(outPath.string(), startCx, startCz, chunksX, chunksZ);
             std::cout << "Exported " << outPath.string() << " (" << chunksX << "x" << chunksZ << " chunks)\n";
         }
         return 0;
@@ -296,8 +290,7 @@ int main(int argc, char** argv) {
         int bz = static_cast<int>(std::floor(spawnZ));
         float spawnY = static_cast<float>(CHUNK_Y - 2);
 
-        // Load initial chunks around spawn so terrain height can be sampled
-        world.update(glm::vec3(spawnX, spawnY, spawnZ), RENDER_CHUNKS);
+        world.prepareSpawnArea(glm::vec3(spawnX, spawnY, spawnZ));
         for (int y = CHUNK_Y - 1; y >= 1; --y) {
             if (sampleWorldBlock(bx, y, bz) != BlockType::Air) {
                 spawnY = static_cast<float>(y + 1) + 0.1f;

@@ -198,11 +198,28 @@ Czworokąt jest dzielony na trójkąty wzdłuż tej przekątnej, która lepiej p
 
 ### Doczytywanie chunków podczas ruchu
 
-`World::update()` w każdej klatce przechodzi pierścieniami od chunka, w którym stoi gracz, aż do odległości wynoszącej zasięg + 1. Tworzy brakujące chunki (najwyżej 8 na klatkę) i buduje siatki w zasięgu (najwyżej 4 na klatkę, razem z przebudową zmienionych).
+`World::update()` zleca generowanie brakujących chunków na dwóch wątkach roboczych. Kolejka przyznaje pierwszeństwo chunkom najbliżej gracza i zmienia priorytety po jego przejściu do innego chunka. Gotowe dane spoza aktualnego obszaru ładowania są odrzucane.
+
+Wątek renderujący przyjmuje do czterech wygenerowanych chunków na klatkę i sprawdza budżet 1 ms przed przyjęciem każdego z nich. Budowa siatek i przesyłanie ich do OpenGL odbywają się na tym samym wątku, z limitem czterech siatek na klatkę, łącznie z przebudowami. Przy starcie gra czeka na dane dziewięciu chunków wokół miejsca pojawienia się gracza, zanim uruchomi fizykę.
 
 Chunki dalsze niż zasięg + 2 są usuwane z pamięci, a ich sąsiedzi tracą do nich wskaźniki.
 
 Zasięg ustawia stała `RENDER_CHUNKS` w `main.cpp`.
+
+#### Benchmark lotu
+
+Porównano wersję `82ebe91` z wersją generującą teren w dwóch wątkach. Kamera w obu wersjach miała identyczną pozycję w każdej klatce na trasie około 600 bloków. Oba przejazdy zaczynały się z załadowanym terenem wokół kamery. Użyto klasycznego renderera, presetu `default`, seeda `1337` i zasięgu 20 chunków.
+
+Pomiar wykonano w 1920 × 1080 na NVIDIA GeForce RTX 5080 Laptop GPU przez WSLg (Mesa/D3D12, OpenGL 3.3). Scenę renderowano poza ekranem z wyłączonym VSync i synchronizacją GPU po każdej klatce. Wyniki obejmują dwie pełne pary po 720 klatek na wersję w każdej parze. Trzeci przebieg w WSLg przekroczył limit czasu.
+
+| Pomiar | Przed zmianą | Generowanie w tle |
+| --- | ---: | ---: |
+| Średni FPS renderera | 38,5 | 102,7 |
+| p95 czasu klatki | 52,86 ms | 13,33 ms |
+| p99 czasu klatki | 62,03 ms | 17,11 ms |
+| Średni czas `World::update()` | 15,60 ms | 2,46 ms |
+
+Po zmianie średni czas aktualizacji świata spadł o 84%, a liczba rysowanych ścian wzrosła średnio o 0,32%.
 
 ## Potencjalne dalsze usprawnienia:
 
@@ -211,4 +228,4 @@ Zasięg ustawia stała `RENDER_CHUNKS` w `main.cpp`.
 * Implementacja wyboru stawianego bloku oraz wykorzystanie pozostałych typów bloków
 * Zapisywanie oraz wczytywanie zmian w świecie
 * Mgła na granicy zasięgu renderowania i mipmapy tekstur
-* Okrągły zasięg renderowania oraz uruchamianie generowania chunków i budowania ich siatek w osobnym wątku
+* Okrągły zasięg renderowania oraz budowanie siatek chunków w osobnym wątku

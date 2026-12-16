@@ -61,14 +61,15 @@ public:
         m_kSpline.pts  = m_cfg.kSpline;
         m_pvSpline.pts = m_cfg.pvSpline;
     }
-    void fill(Chunk& chunk) const {
+    ChunkBlocks generate(glm::ivec2 coord) const {
         constexpr int N = CHUNK_X * CHUNK_Z;
+        ChunkBlocks blocks(CHUNK_X * CHUNK_Y * CHUNK_Z, BlockType::Air);
         static thread_local std::vector<float> n(CHUNK_X * kGenHeight * CHUNK_Z);
 
         float C[N], E[N], W[N], DL[N], DH[N], RG[N], CN[N];
 
-        float wx = static_cast<float>(chunk.coord.x * CHUNK_X);
-        float wz = static_cast<float>(chunk.coord.y * CHUNK_Z);
+        float wx = static_cast<float>(coord.x * CHUNK_X);
+        float wz = static_cast<float>(coord.y * CHUNK_Z);
 
         // Base for world:
         m_cont->GenUniformGrid2D(C, wx, wz, CHUNK_X, CHUNK_Z, 1.0f, 1.0f, m_seed + 1);
@@ -94,22 +95,22 @@ public:
             int depth = 0;
             bool carved = false;
             for (int y = kGenHeight - 1; y >= 0; --y) {
-                if (y == 0) { chunk.set(x, y, z, BlockType::Mantle); continue; }
+                if (y == 0) { blocks[Chunk::index(x, y, z)] = BlockType::Mantle; continue; }
 
                 float noise = n[x + y * CHUNK_X + z * CHUNK_X * kGenHeight];
                 float density = (m.offset - static_cast<float>(y)) * m.k + noise * m.shapeStrength + m.pillarBoost;
 
                 if (density <= 0.0f || static_cast<float>(y) > m.carveFloor) {
                     if (density > 0.0f) carved = true;
-                    chunk.set(x, y, z, BlockType::Air);
                     depth = 0;
                     continue;
                 }
                 BlockType b = blockFor(depth++);
                 if (carved && canyon < 0.95f) b = BlockType::Dirt;
-                chunk.set(x, y, z, b);
+                blocks[Chunk::index(x, y, z)] = b;
             }
         }
+        return blocks;
     }
     
     // EXPERIMENTAL:

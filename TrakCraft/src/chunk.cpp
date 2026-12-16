@@ -3,6 +3,7 @@
 #include "block_faces.h"
 #include <algorithm>
 #include <stdexcept>
+#include <utility>
 #include <glm/gtc/matrix_transform.hpp>
 
 namespace{
@@ -60,8 +61,10 @@ VertexPulling::~VertexPulling() {
 }
 
 Chunk::Chunk(glm::ivec2 c, const VertexPulling* vertexPulling)
-    : coord(c), m_blocks(CHUNK_X * CHUNK_Y * CHUNK_Z, BlockType::Air),
-      m_vertexPulling(vertexPulling) {
+    : Chunk(c, ChunkBlocks(CHUNK_X * CHUNK_Y * CHUNK_Z, BlockType::Air), vertexPulling) {}
+
+Chunk::Chunk(glm::ivec2 c, ChunkBlocks blocks, const VertexPulling* vertexPulling)
+    : coord(c), m_blocks(std::move(blocks)), m_vertexPulling(vertexPulling) {
     if (!m_vertexPulling) {
         glGenVertexArrays(1, &m_vao);
         glGenBuffers(1, &m_vbo);

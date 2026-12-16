@@ -65,10 +65,14 @@ add_executable(TrakCraft
     src/main.cpp
     src/glad.c
     src/chunk.cpp
+    src/chunk_generation.cpp
     src/block.cpp
     src/write_npy.cpp
     ${IMGUI_SOURCES}
 )
+
+find_package(Threads REQUIRED)
+target_link_libraries(TrakCraft PRIVATE Threads::Threads)
 
 target_include_directories(TrakCraft PRIVATE
     ${CMAKE_SOURCE_DIR}/include
