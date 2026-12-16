@@ -21,7 +21,9 @@ struct RenderMeshStats {
 class World {
 public:
     const TerrainConfig& config() const { return m_gen.config(); } // Forward getter for debugging
-    explicit World(int seed, const TerrainConfig& cfg = TerrainConfig{}) : m_gen(seed, cfg) {}
+    explicit World(int seed, const TerrainConfig& cfg = TerrainConfig{},
+                   const VertexPulling* vertexPulling = nullptr)
+        : m_gen(seed, cfg), m_vertexPulling(vertexPulling) {}
 
     Chunk* at(int cx, int cz) {
         auto it = m_chunks.find(key(cx, cz));
@@ -178,7 +180,7 @@ private:
     }
 
     Chunk* create(int cx, int cz) {
-        auto chunk = std::make_unique<Chunk>(glm::ivec2{cx, cz});
+        auto chunk = std::make_unique<Chunk>(glm::ivec2{cx, cz}, m_vertexPulling);
         m_gen.fill(*chunk);
         Chunk* c = chunk.get();
         m_chunks[key(cx, cz)] = std::move(chunk);
@@ -194,5 +196,6 @@ private:
     }
 
     TerrainGenerator m_gen;
+    const VertexPulling* m_vertexPulling;
     std::unordered_map<int64_t, std::unique_ptr<Chunk>> m_chunks;
 };

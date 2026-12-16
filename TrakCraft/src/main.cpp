@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <filesystem>
+#include <optional>
 
 // graphics and math stuff here:
 #include <glm/gtc/matrix_transform.hpp>
@@ -148,7 +149,8 @@ static void printHelp() {
         << "  --dir <path>        Output directory for exported .npy files (default: exports)\n"
         << "  --seeds <spec>      Comma-separated seeds and/or A-B ranges (e.g. 1,4,33-97)\n"
         << "  --area <chunks>     Square patch size in chunks per side (default: 8)\n"
-        << "  --preset <name>     (mountains, plains, lakes, seaside, badlands, or default)\n";
+        << "  --preset <name>     (mountains, plains, lakes, seaside, badlands, or default)\n"
+        << "  --vertex-pulling    Render chunk faces from packed records in the vertex shader\n";
 }
 
 void stepPlayerFromInput(GLFWwindow* window, float dt) {
@@ -177,6 +179,7 @@ void stepPlayerFromInput(GLFWwindow* window, float dt) {
 int main(int argc, char** argv) {
     // Experimental: Chunk export:
     bool exportMode = false;
+    bool useVertexPulling = false;
     std::string exportDir = "exports";
 
     int defaultSeed = 1337;
@@ -196,6 +199,8 @@ int main(int argc, char** argv) {
             return 0;
         } else if (arg == "--export") {
             exportMode = true;
+        } else if (arg == "--vertex-pulling") {
+            useVertexPulling = true;
         } else if (arg == "--dir" && i + 1 < argc) {
             exportDir = argv[++i];
         } else if (arg == "--seeds" && i + 1 < argc) {
@@ -274,9 +279,14 @@ int main(int argc, char** argv) {
     }
 
     {
-        Shader shader("shaders/first.vert", "shaders/first.frag");
+        Shader shader(useVertexPulling ? "shaders/vertex_pulling.vert" : "shaders/first.vert",
+                      "shaders/first.frag");
+        std::optional<VertexPulling> vertexPulling;
+        if (useVertexPulling) {
+            vertexPulling.emplace(shader);
+        }
 
-        World world(gameSeed, cfg);
+        World world(gameSeed, cfg, vertexPulling ? &*vertexPulling : nullptr);
         g_world = &world;
         constexpr int RENDER_CHUNKS = 20;
 

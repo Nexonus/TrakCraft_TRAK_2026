@@ -1,4 +1,6 @@
 #pragma once
+#include <array>
+#include <cstddef>
 #include <vector>
 #include <cstdint>
 #include <glad/glad.h>
@@ -8,6 +10,20 @@
 #include "block.h"
 // This is the setup for the chunk - We define a finite Y-height and we [do not] split the world into Y-chunks.
 constexpr int CHUNK_X = 16, CHUNK_Y = 256, CHUNK_Z = 16;
+
+class VertexPulling {
+    public:
+        explicit VertexPulling(const Shader& shader);
+        ~VertexPulling();
+        VertexPulling(const VertexPulling&) = delete;
+        VertexPulling& operator=(const VertexPulling&) = delete;
+
+    private:
+        friend class Chunk;
+        GLuint m_vao = 0, m_ebo = 0;
+        std::size_t m_maxFaces = 0;
+};
+
 class Chunk{
     public:
         Chunk* neighbor[4] = {};
@@ -16,13 +32,13 @@ class Chunk{
         
         BlockType sample(int x, int y, int z) const;
 
-        uint64_t getVertexCount() const { return m_vertexCount; }
-        uint64_t getIndexCount() const { return static_cast<uint64_t>(m_indexCount); }
-        uint64_t getTriangleCount() const { return static_cast<uint64_t>(m_indexCount / 3); }
-        uint64_t getFaceCount() const { return static_cast<uint64_t>(m_indexCount / 6); }
+        uint64_t getVertexCount() const { return m_faceCount * 4; }
+        uint64_t getIndexCount() const { return m_faceCount * 6; }
+        uint64_t getTriangleCount() const { return m_faceCount * 2; }
+        uint64_t getFaceCount() const { return m_faceCount; }
 
         glm::ivec2 coord; 
-        explicit Chunk(glm::ivec2 c);
+        explicit Chunk(glm::ivec2 c, const VertexPulling* vertexPulling = nullptr);
         ~Chunk();
         Chunk(const Chunk&) = delete;
         Chunk& operator=(const Chunk&) = delete;
@@ -40,8 +56,18 @@ class Chunk{
         void buildMesh();
         void draw(const Shader& shader) const;
     private:
-        uint64_t m_vertexCount = 0;
+        using PackedFace = std::array<uint32_t, 2>;
+        struct FaceBuffer {
+            GLuint buffer = 0, texture = 0;
+            GLsizei faceCount = 0;
+        };
+
+        void uploadFaces(const std::vector<PackedFace>& faces);
+        void trimFaceBuffers(std::size_t count);
+
         std::vector<BlockType>m_blocks;
+        const VertexPulling* m_vertexPulling;
+        std::vector<FaceBuffer> m_faceBuffers;
         GLuint m_vao = 0, m_vbo = 0, m_ebo = 0;
-        GLsizei m_indexCount = 0;
+        uint64_t m_faceCount = 0;
 };

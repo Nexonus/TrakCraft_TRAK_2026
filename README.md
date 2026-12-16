@@ -37,6 +37,33 @@ Voxelowa gra typu sandbox inspirowana Minecraftem, realizowana w ramach projektu
 | `--export` | Eksportuje dane terenu zamiast uruchamiać grę |
 | `--dir <ścieżka>` | Folder docelowy eksportu (domyślnie `exports`) |
 | `--area <n>` | Długość boku eksportowanego kwadratu w chunkach (domyślnie 8) |
+| `--vertex-pulling` | Rysuje ściany chunków z rekordów odczytywanych przez shader wierzchołków |
+
+### Porównanie trybów renderowania
+
+Tryb klasyczny jest domyślny. Uruchom poniższe polecenia w PowerShellu z katalogu zawierającego program. Oba używają tego samego presetu i seeda.
+
+```powershell
+.\TrakCraft.exe --preset default --seeds 1337
+.\TrakCraft.exe --preset default --seeds 1337 --vertex-pulling
+```
+
+W obu uruchomieniach poczekaj na załadowanie chunków. Przy tej samej pozycji i orientacji kamery oraz tym samym ustawieniu `/frustum` porównaj obraz i liczniki ścian, trójkątów oraz chunków pod `F3`. Sprawdź również stawianie i niszczenie bloków na granicy chunków.
+
+Tryb vertex pullingu przechowuje 8 bajtów na odsłoniętą ścianę w buforze teksturowym OpenGL 3.3. Domyślna siatka przechowuje 120 bajtów na ścianę w buforach wierzchołków i indeksów. Oba tryby rysują po dwa trójkąty na ścianę.
+
+#### Wyniki benchmarku
+
+Pomiar wykonano w 1920 × 1080 na NVIDIA GeForce RTX 5080 Laptop GPU przez WSLg (Mesa/D3D12, OpenGL 3.3), z presetem `default`, seedem `1337` i zasięgiem 20 chunków. Kamera była nieruchoma, a scena renderowała się poza ekranem z wyłączonym VSync. Oba tryby rysowały 348 259 ścian. Tabela obejmuje dwie kompletne pary pomiarów.
+
+| Pomiar | Tryb klasyczny | Vertex pulling |
+| --- | ---: | ---: |
+| Średni czas klatki renderera | 4,54 ms | 5,27 ms |
+| FPS renderera obliczony ze średniego czasu klatki | 220 | 190 |
+| Średni czas renderowania GPU | 2,73 ms | 4,25 ms |
+| Średni czas przebudowy dwóch chunków po edycji bloku na ich granicy | 0,99 ms | 0,71 ms |
+
+Przebudowę siatki mierzono osobno po edycji bloku na granicy chunków. Vertex pulling skrócił ją średnio o 28%. Czas klatki różnił się między próbami. W jednej parze vertex pulling skrócił go o 24%, a w drugiej wydłużył o 62%.
 
 ## Stan projektu (grudzień 2026)
 
@@ -179,7 +206,7 @@ Zasięg ustawia stała `RENDER_CHUNKS` w `main.cpp`.
 
 ## Potencjalne dalsze usprawnienia:
 
-* Implementacja vertex pulling oraz przezroczystej wody
+* Implementacja przezroczystej wody
 * Dokończenie implementacji jaskiń
 * Implementacja wyboru stawianego bloku oraz wykorzystanie pozostałych typów bloków
 * Zapisywanie oraz wczytywanie zmian w świecie
