@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <filesystem>
+#include <optional>
 
 // graphics and math stuff here:
 #include <glm/gtc/matrix_transform.hpp>
@@ -85,20 +86,14 @@ BlockType sampleWorldBlock(int wx, int wy, int wz) {
     if (!g_world || wy < 0 || wy >= CHUNK_Y) {
         return BlockType::Air;
     }
+    return g_world->getBlock(wx, wy, wz);
+}
 
-    int cx = static_cast<int>(std::floor(static_cast<float>(wx) / CHUNK_X));
-    int cz = static_cast<int>(std::floor(static_cast<float>(wz) / CHUNK_Z));
-
-    int lx = wx - cx * CHUNK_X;
-    int lz = wz - cz * CHUNK_Z;
-    if (lx < 0) lx += CHUNK_X;
-    if (lz < 0) lz += CHUNK_Z;
-
-    const Chunk* chunk = g_world->at(cx, cz);
-    if (!chunk) {
+static BlockType sampleWorldCollision(int wx, int wy, int wz) {
+    if (!g_world || wy < 0 || wy >= CHUNK_Y) {
         return BlockType::Air;
     }
-    return chunk->get(lx, wy, lz);
+    return g_world->getBlock(wx, wy, wz, BlockType::Stone);
 }
 
 // Check if the candidate block doesn't overlap player's bounding box - if so, don't place the block.
@@ -148,7 +143,8 @@ static void printHelp() {
         << "  --dir <path>        Output directory for exported .npy files (default: exports)\n"
         << "  --seeds <spec>      Comma-separated seeds and/or A-B ranges (e.g. 1,4,33-97)\n"
         << "  --area <chunks>     Square patch size in chunks per side (default: 8)\n"
-        << "  --preset <name>     (mountains, plains, lakes, seaside, badlands, or default)\n";
+        << "  --preset <name>     (mountains, plains, lakes, seaside, badlands, or default)\n"
+        << "  --vertex-pulling    Render chunk faces from packed records in the vertex shader\n";
 }
 
 void stepPlayerFromInput(GLFWwindow* window, float dt) {
@@ -171,12 +167,13 @@ void stepPlayerFromInput(GLFWwindow* window, float dt) {
     bool run     = (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) ||
                    (glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS);
 
-    player.update(dt, fwd, back, left, right, jump, descend, run, sampleWorldBlock);
+    player.update(dt, fwd, back, left, right, jump, descend, run, sampleWorldCollision);
 }
 
 int main(int argc, char** argv) {
     // Experimental: Chunk export:
     bool exportMode = false;
+    bool useVertexPulling = false;
     std::string exportDir = "exports";
 
     int defaultSeed = 1337;
@@ -196,6 +193,8 @@ int main(int argc, char** argv) {
             return 0;
         } else if (arg == "--export") {
             exportMode = true;
+        } else if (arg == "--vertex-pulling") {
+            useVertexPulling = true;
         } else if (arg == "--dir" && i + 1 < argc) {
             exportDir = argv[++i];
         } else if (arg == "--seeds" && i + 1 < argc) {
@@ -230,8 +229,8 @@ int main(int argc, char** argv) {
             oss << "patch_" << std::setw(4) << std::setfill('0') << seed << ".npy";
             const fs::path outPath = fs::path(exportDir) / oss.str();
 
-            World world(seed, cfg);
-            world.exportPatchFeaturesNpy(outPath.string(), startCx, startCz, chunksX, chunksZ);
+            TerrainGenerator terrain(seed, cfg);
+            terrain.exportPatchFeaturesNpy(outPath.string(), startCx, startCz, chunksX, chunksZ);
             std::cout << "Exported " << outPath.string() << " (" << chunksX << "x" << chunksZ << " chunks)\n";
         }
         return 0;
@@ -274,9 +273,14 @@ int main(int argc, char** argv) {
     }
 
     {
-        Shader shader("shaders/first.vert", "shaders/first.frag");
+        Shader shader(useVertexPulling ? "shaders/vertex_pulling.vert" : "shaders/first.vert",
+                      "shaders/first.frag");
+        std::optional<VertexPulling> vertexPulling;
+        if (useVertexPulling) {
+            vertexPulling.emplace(shader);
+        }
 
-        World world(gameSeed, cfg);
+        World world(gameSeed, cfg, vertexPulling ? &*vertexPulling : nullptr);
         g_world = &world;
         constexpr int RENDER_CHUNKS = 20;
 
@@ -286,8 +290,7 @@ int main(int argc, char** argv) {
         int bz = static_cast<int>(std::floor(spawnZ));
         float spawnY = static_cast<float>(CHUNK_Y - 2);
 
-        // Load initial chunks around spawn so terrain height can be sampled
-        world.update(glm::vec3(spawnX, spawnY, spawnZ), RENDER_CHUNKS);
+        world.prepareSpawnArea(glm::vec3(spawnX, spawnY, spawnZ));
         for (int y = CHUNK_Y - 1; y >= 1; --y) {
             if (sampleWorldBlock(bx, y, bz) != BlockType::Air) {
                 spawnY = static_cast<float>(y + 1) + 0.1f;

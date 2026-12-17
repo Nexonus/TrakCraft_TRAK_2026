@@ -4,8 +4,12 @@
 #include <cstdint>
 #include <cmath>
 #include <algorithm>
+#include <array>
+#include <chrono>
+#include <utility>
+#include <vector>
 #include "chunk.h"
-#include "terrain.h"
+#include "chunk_generation.h"
 #include "shader.h"
 #include "frustum.h"
 
@@ -20,8 +24,12 @@ struct RenderMeshStats {
 
 class World {
 public:
-    const TerrainConfig& config() const { return m_gen.config(); } // Forward getter for debugging
-    explicit World(int seed, const TerrainConfig& cfg = TerrainConfig{}) : m_gen(seed, cfg) {}
+    const TerrainConfig& config() const { return m_config; }
+    explicit World(int seed, const TerrainConfig& cfg = TerrainConfig{},
+                   const VertexPulling* vertexPulling = nullptr)
+        : m_config(cfg), m_vertexPulling(vertexPulling), m_generation(seed, cfg) {
+        m_candidates.reserve(ChunkGeneration::MaxPending);
+    }
 
     Chunk* at(int cx, int cz) {
         auto it = m_chunks.find(key(cx, cz));
@@ -33,59 +41,83 @@ public:
         return it == m_chunks.end() ? nullptr : it->second.get();
     }
 
+    void prepareSpawnArea(const glm::vec3& position) {
+        const glm::ivec2 center = chunkPosition(position);
+        m_generation.setWindow(center, 1);
+        m_candidates.clear();
+        for (int dz = -1; dz <= 1; ++dz) {
+            for (int dx = -1; dx <= 1; ++dx) {
+                const glm::ivec2 coord = center + glm::ivec2(dx, dz);
+                if (!at(coord.x, coord.y)) m_candidates.push_back(coord);
+            }
+        }
+        m_generation.request(m_candidates);
+        // The player can overlap several chunks at spawn. Wait for the local blocks before physics starts.
+        for (std::size_t i = 0; i < m_candidates.size(); ++i) {
+            create(m_generation.takeReady(true).value());
+        }
+    }
+
     void update(const glm::vec3& cam, int R) {
-    int ccx = static_cast<int>(std::floor(cam.x / CHUNK_X));
-    int ccz = static_cast<int>(std::floor(cam.z / CHUNK_Z));
+        const glm::ivec2 center = chunkPosition(cam);
+        m_generation.setWindow(center, R + 1);
 
-    for (auto it = m_chunks.begin(); it != m_chunks.end();) {
-        Chunk& c = *it->second;
-        if (std::max(std::abs(c.coord.x - ccx), std::abs(c.coord.y - ccz)) > R + 2) {
-            for (int i = 0; i < 4; ++i) {
-                if (c.neighbor[i]) {
-                    c.neighbor[i]->neighbor[i ^ 1] = nullptr;
+        for (auto it = m_chunks.begin(); it != m_chunks.end();) {
+            Chunk& c = *it->second;
+            if (std::max(std::abs(c.coord.x - center.x), std::abs(c.coord.y - center.y)) > R + 2) {
+                for (int i = 0; i < 4; ++i) {
+                    if (c.neighbor[i]) {
+                        c.neighbor[i]->neighbor[i ^ 1] = nullptr;
+                    }
                 }
-            }
-            it = m_chunks.erase(it);
-        } else {
-            ++it;
-        }
-    }
-
-    int maxGen = 8, maxMesh = 4;
-
-    for (auto& [k, cPtr] : m_chunks) {
-        Chunk* dirtyChunk = cPtr.get();
-        if (dirtyChunk && dirtyChunk->dirty && maxMesh > 0) {
-            dirtyChunk->buildMesh();
-            dirtyChunk->meshed = true;
-            dirtyChunk->dirty = false;
-            --maxMesh;
-        }
-    }
-
-    for (int d = 0; d <= R + 1; ++d) {
-        for (int dz = -d; dz <= d; ++dz) {
-            for (int dx = -d; dx <= d; ++dx) {
-                if (std::max(std::abs(dx), std::abs(dz)) != d) continue;
-                int cx = ccx + dx, cz = ccz + dz;
-                Chunk* c = at(cx, cz);
-                if (!c) {
-                    if (maxGen <= 0) continue;
-                    c = create(cx, cz);
-                    --maxGen;
-                }
-                if (d <= R && !c->meshed && maxMesh > 0 &&
-                    c->neighbor[0] && c->neighbor[1] &&
-                    c->neighbor[2] && c->neighbor[3]) {
-                    c->buildMesh();
-                    c->meshed = true;
-                    c->dirty = false;
-                    --maxMesh;
-                }
+                it = m_chunks.erase(it);
+            } else {
+                ++it;
             }
         }
+
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(1);
+        for (int i = 0; i < 4 && std::chrono::steady_clock::now() < deadline; ++i) {
+            auto ready = m_generation.takeReady();
+            if (!ready) break;
+            if (!at(ready->coord.x, ready->coord.y)) create(std::move(*ready));
+        }
+
+        std::array<Chunk*, 4> meshJobs{};
+        std::size_t meshCount = 0;
+        for (auto& [k, chunk] : m_chunks) {
+            if (meshCount == meshJobs.size()) break;
+            if (chunk->dirty) {
+                meshJobs[meshCount++] = chunk.get();
+            }
+        }
+
+        m_candidates.clear();
+        for (int d = 0; d <= R + 1; ++d) {
+            if (meshCount == meshJobs.size() && m_candidates.size() == ChunkGeneration::MaxPending) break;
+            for (int dz = -d; dz <= d; ++dz) {
+                for (int dx = -d; dx <= d; ++dx) {
+                    if (std::max(std::abs(dx), std::abs(dz)) != d) continue;
+                    const glm::ivec2 coord = center + glm::ivec2(dx, dz);
+                    Chunk* c = at(coord.x, coord.y);
+                    if (!c) {
+                        if (m_candidates.size() < ChunkGeneration::MaxPending) {
+                            m_candidates.push_back(coord);
+                        }
+                    } else if (d <= R && !c->meshed && !c->dirty && meshCount < meshJobs.size() &&
+                               c->neighbor[0] && c->neighbor[1] && c->neighbor[2] && c->neighbor[3]) {
+                        meshJobs[meshCount++] = c;
+                    }
+                }
+            }
+        }
+        m_generation.request(m_candidates);
+
+        for (std::size_t i = 0; i < meshCount; ++i) {
+            meshJobs[i]->buildMesh();
+            meshJobs[i]->meshed = true;
+        }
     }
-}
 
     void markDirty(Chunk* c){
         if(c) c-> dirty = true;
@@ -121,14 +153,14 @@ public:
         return true;
     }
 
-    BlockType getBlock(int wx, int wy, int wz) const{
+    BlockType getBlock(int wx, int wy, int wz, BlockType unloaded = BlockType::Air) const{
         if (wy < 0) return BlockType::Stone;
         if (wy >= CHUNK_Y) return BlockType::Air;
         int cx = static_cast<int>(std::floor(static_cast<float>(wx)/CHUNK_X));
         int cz = static_cast<int>(std::floor(static_cast<float>(wz)/CHUNK_Z));
 
         const Chunk* chunk = at(cx, cz);
-        if (!chunk) return BlockType::Air;
+        if (!chunk) return unloaded;
 
         int lx = wx - cx * CHUNK_X;
         int lz = wz - cz * CHUNK_Z;
@@ -168,18 +200,20 @@ public:
             outStats.faces     += c->getFaceCount();
         }
     }
-    void exportPatchFeaturesNpy(const std::string& path, int startChunkX, int startChunkZ, int numChunksX, int numChunksZ) const {
-        m_gen.exportPatchFeaturesNpy(path, startChunkX, startChunkZ, numChunksX, numChunksZ);
-    }
-
 private:
-    static int64_t key(int x, int z) {
-        return (static_cast<int64_t>(x) << 32) ^ static_cast<uint32_t>(z);
+    static glm::ivec2 chunkPosition(const glm::vec3& position) {
+        return {static_cast<int>(std::floor(position.x / CHUNK_X)),
+                static_cast<int>(std::floor(position.z / CHUNK_Z))};
     }
 
-    Chunk* create(int cx, int cz) {
-        auto chunk = std::make_unique<Chunk>(glm::ivec2{cx, cz});
-        m_gen.fill(*chunk);
+    static std::uint64_t key(int x, int z) {
+        return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(x)) << 32) |
+            static_cast<std::uint32_t>(z);
+    }
+
+    void create(GeneratedChunk data) {
+        const int cx = data.coord.x, cz = data.coord.y;
+        auto chunk = std::make_unique<Chunk>(data.coord, std::move(data.blocks), m_vertexPulling);
         Chunk* c = chunk.get();
         m_chunks[key(cx, cz)] = std::move(chunk);
 
@@ -188,11 +222,14 @@ private:
             if (Chunk* n = at(cx + dx[i], cz + dz[i])) {
                 c->neighbor[i] = n;
                 n->neighbor[i ^ 1] = c;
+                if (n->meshed) markDirty(n);
             }
         }
-        return c;
     }
 
-    TerrainGenerator m_gen;
-    std::unordered_map<int64_t, std::unique_ptr<Chunk>> m_chunks;
+    TerrainConfig m_config;
+    const VertexPulling* m_vertexPulling;
+    std::unordered_map<std::uint64_t, std::unique_ptr<Chunk>> m_chunks;
+    std::vector<glm::ivec2> m_candidates;
+    ChunkGeneration m_generation;
 };

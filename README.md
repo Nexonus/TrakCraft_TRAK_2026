@@ -37,6 +37,33 @@ Voxelowa gra typu sandbox inspirowana Minecraftem, realizowana w ramach projektu
 | `--export` | Eksportuje dane terenu zamiast uruchamiać grę |
 | `--dir <ścieżka>` | Folder docelowy eksportu (domyślnie `exports`) |
 | `--area <n>` | Długość boku eksportowanego kwadratu w chunkach (domyślnie 8) |
+| `--vertex-pulling` | Rysuje ściany chunków z rekordów odczytywanych przez shader wierzchołków |
+
+### Porównanie trybów renderowania
+
+Tryb klasyczny jest domyślny. Uruchom poniższe polecenia w PowerShellu z katalogu zawierającego program. Oba używają tego samego presetu i seeda.
+
+```powershell
+.\TrakCraft.exe --preset default --seeds 1337
+.\TrakCraft.exe --preset default --seeds 1337 --vertex-pulling
+```
+
+W obu uruchomieniach poczekaj na załadowanie chunków. Przy tej samej pozycji i orientacji kamery oraz tym samym ustawieniu `/frustum` porównaj obraz i liczniki ścian, trójkątów oraz chunków pod `F3`. Sprawdź również stawianie i niszczenie bloków na granicy chunków.
+
+Tryb vertex pullingu przechowuje 8 bajtów na odsłoniętą ścianę w buforze teksturowym OpenGL 3.3. Domyślna siatka przechowuje 120 bajtów na ścianę w buforach wierzchołków i indeksów. Oba tryby rysują po dwa trójkąty na ścianę.
+
+#### Wyniki benchmarku
+
+Pomiar wykonano w 1920 × 1080 na NVIDIA GeForce RTX 5080 Laptop GPU przez WSLg (Mesa/D3D12, OpenGL 3.3), z presetem `default`, seedem `1337` i zasięgiem 20 chunków. Kamera była nieruchoma, a scena renderowała się poza ekranem z wyłączonym VSync. Oba tryby rysowały 348 259 ścian. Tabela obejmuje dwie kompletne pary pomiarów.
+
+| Pomiar | Tryb klasyczny | Vertex pulling |
+| --- | ---: | ---: |
+| Średni czas klatki renderera | 4,54 ms | 5,27 ms |
+| FPS renderera obliczony ze średniego czasu klatki | 220 | 190 |
+| Średni czas renderowania GPU | 2,73 ms | 4,25 ms |
+| Średni czas przebudowy dwóch chunków po edycji bloku na ich granicy | 0,99 ms | 0,71 ms |
+
+Przebudowę siatki mierzono osobno po edycji bloku na granicy chunków. Vertex pulling skrócił ją średnio o 28%. Czas klatki różnił się między próbami. W jednej parze vertex pulling skrócił go o 24%, a w drugiej wydłużył o 62%.
 
 ## Stan projektu (grudzień 2026)
 
@@ -171,17 +198,34 @@ Czworokąt jest dzielony na trójkąty wzdłuż tej przekątnej, która lepiej p
 
 ### Doczytywanie chunków podczas ruchu
 
-`World::update()` w każdej klatce przechodzi pierścieniami od chunka, w którym stoi gracz, aż do odległości wynoszącej zasięg + 1. Tworzy brakujące chunki (najwyżej 8 na klatkę) i buduje siatki w zasięgu (najwyżej 4 na klatkę, razem z przebudową zmienionych).
+`World::update()` zleca generowanie brakujących chunków na dwóch wątkach roboczych. Kolejka przyznaje pierwszeństwo chunkom najbliżej gracza i zmienia priorytety po jego przejściu do innego chunka. Gotowe dane spoza aktualnego obszaru ładowania są odrzucane.
+
+Wątek renderujący przyjmuje do czterech wygenerowanych chunków na klatkę i sprawdza budżet 1 ms przed przyjęciem każdego z nich. Budowa siatek i przesyłanie ich do OpenGL odbywają się na tym samym wątku, z limitem czterech siatek na klatkę, łącznie z przebudowami. Przy starcie gra czeka na dane dziewięciu chunków wokół miejsca pojawienia się gracza, zanim uruchomi fizykę.
 
 Chunki dalsze niż zasięg + 2 są usuwane z pamięci, a ich sąsiedzi tracą do nich wskaźniki.
 
 Zasięg ustawia stała `RENDER_CHUNKS` w `main.cpp`.
 
+#### Benchmark lotu
+
+Porównano wersję `82ebe91` z wersją generującą teren w dwóch wątkach. Kamera w obu wersjach miała identyczną pozycję w każdej klatce na trasie około 600 bloków. Oba przejazdy zaczynały się z załadowanym terenem wokół kamery. Użyto klasycznego renderera, presetu `default`, seeda `1337` i zasięgu 20 chunków.
+
+Pomiar wykonano w 1920 × 1080 na NVIDIA GeForce RTX 5080 Laptop GPU przez WSLg (Mesa/D3D12, OpenGL 3.3). Scenę renderowano poza ekranem z wyłączonym VSync i synchronizacją GPU po każdej klatce. Wyniki obejmują dwie pełne pary po 720 klatek na wersję w każdej parze. Trzeci przebieg w WSLg przekroczył limit czasu.
+
+| Pomiar | Przed zmianą | Generowanie w tle |
+| --- | ---: | ---: |
+| Średni FPS renderera | 38,5 | 102,7 |
+| p95 czasu klatki | 52,86 ms | 13,33 ms |
+| p99 czasu klatki | 62,03 ms | 17,11 ms |
+| Średni czas `World::update()` | 15,60 ms | 2,46 ms |
+
+Po zmianie średni czas aktualizacji świata spadł o 84%, a liczba rysowanych ścian wzrosła średnio o 0,32%.
+
 ## Potencjalne dalsze usprawnienia:
 
-* Implementacja vertex pulling oraz przezroczystej wody
+* Implementacja przezroczystej wody
 * Dokończenie implementacji jaskiń
 * Implementacja wyboru stawianego bloku oraz wykorzystanie pozostałych typów bloków
 * Zapisywanie oraz wczytywanie zmian w świecie
 * Mgła na granicy zasięgu renderowania i mipmapy tekstur
-* Okrągły zasięg renderowania oraz uruchamianie generowania chunków i budowania ich siatek w osobnym wątku
+* Okrągły zasięg renderowania oraz budowanie siatek chunków w osobnym wątku
