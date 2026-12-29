@@ -7,14 +7,12 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 namespace{
-    constexpr int ATLAS_TILES = 16;
-    constexpr float ATLAS_INSET = 0.0005f;
     constexpr GLfloat AO_BRIGHTNESS[4] = {0.45f, 0.65f, 0.82f, 1.0f};
     constexpr GLint FACE_TEXTURE_UNIT = 1;
     constexpr GLubyte QUAD_INDICES[] = {0, 1, 2, 2, 3, 0};
     constexpr GLsizei QUAD_INDEX_COUNT = sizeof(QUAD_INDICES);
     static_assert(CHUNK_X <= 16 && CHUNK_Y <= 256 && CHUNK_Z <= 16);
-    static_assert(ATLAS_TILES * ATLAS_TILES <= 256);
+    static_assert(BLOCK_ATLAS_TILES * BLOCK_ATLAS_TILES <= 256);
 }
 
 VertexPulling::VertexPulling(const Shader& shader) {
@@ -47,8 +45,8 @@ VertexPulling::VertexPulling(const Shader& shader) {
     }
     shader.use();
     shader.setInt("faces", FACE_TEXTURE_UNIT);
-    shader.setInt("atlasTiles", ATLAS_TILES);
-    shader.setFloat("atlasInset", ATLAS_INSET);
+    shader.setInt("atlasTiles", BLOCK_ATLAS_TILES);
+    shader.setFloat("atlasInset", BLOCK_ATLAS_INSET);
     glUniform3fv(glGetUniformLocation(shader.id(), "faceCorners[0]"), 24, corners);
     glUniform1fv(glGetUniformLocation(shader.id(), "faceShade[0]"), 6, shade);
     glUniform1fv(glGetUniformLocation(shader.id(), "aoBrightness[0]"), 4, AO_BRIGHTNESS);
@@ -152,10 +150,10 @@ void Chunk::buildMesh(){
                 continue;
             }
 
-            const float scale = 1.0f / ATLAS_TILES;
-            const float u0 = (tile % ATLAS_TILES) * scale + ATLAS_INSET;
-            const float v0 = (tile / ATLAS_TILES) * scale + ATLAS_INSET;
-            const float size = scale - 2 * ATLAS_INSET;
+            const float scale = 1.0f / BLOCK_ATLAS_TILES;
+            const float u0 = (tile % BLOCK_ATLAS_TILES) * scale + BLOCK_ATLAS_INSET;
+            const float v0 = (tile / BLOCK_ATLAS_TILES) * scale + BLOCK_ATLAS_INSET;
+            const float size = scale - 2 * BLOCK_ATLAS_INSET;
             const auto first = static_cast<GLuint>(verts.size() / 6);
             for (int k = 0; k < 4; ++k) {
                 float light = f.shade * AO_BRIGHTNESS[ao[k]];

@@ -16,6 +16,8 @@ enum Dir : int { East = 0, West, Top, Bottom, South, North };
 
 // Apply texture of id 0 to missing / null tex tiles here
 constexpr int no_tex = 0;
+constexpr int BLOCK_ATLAS_TILES = 16;
+constexpr float BLOCK_ATLAS_INSET = 0.0005f;
 
 struct BlockInfo{
     int tiles[6] = {no_tex,no_tex,no_tex,no_tex,no_tex,no_tex};

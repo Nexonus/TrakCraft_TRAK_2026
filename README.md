@@ -12,10 +12,13 @@ Voxelowa gra typu sandbox inspirowana Minecraftem, realizowana w ramach projektu
 | Ctrl | Sprint |
 | Mysz | Rozglądanie się |
 | Lewy przycisk myszy | Zniszczenie bloku |
-| Prawy przycisk myszy | Postawienie kamienia |
+| Prawy przycisk myszy | Postawienie bloku wybranego na pasku |
+| 1–9 / kółko myszy | Wybór slotu na pasku bloków |
 | T | Otwarcie czatu |
 | F3 | Nakładka debugowa |
 | Esc | Zamknięcie czatu / wyjście z gry |
+
+Pasek na dole ekranu pokazuje wybrany blok i jego teksturę. Sloty 1–5 zawierają kamień, ziemię, trawę, muł (Silt) i blok warstwy spodniej (Mantle). Sloty 6–9 są puste.
 
 ## Komendy czatu
  
@@ -225,7 +228,6 @@ Po zmianie średni czas aktualizacji świata spadł o 84%, a liczba rysowanych �
 
 * Implementacja przezroczystej wody
 * Dokończenie implementacji jaskiń
-* Implementacja wyboru stawianego bloku oraz wykorzystanie pozostałych typów bloków
 * Zapisywanie oraz wczytywanie zmian w świecie
 * Mgła na granicy zasięgu renderowania i mipmapy tekstur
 * Okrągły zasięg renderowania oraz budowanie siatek chunków w osobnym wątku
