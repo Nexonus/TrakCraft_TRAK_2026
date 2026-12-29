@@ -33,6 +33,7 @@
 #include "debug.h"
 #include "raycast.h"
 #include "chat.h"
+#include "hotbar.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -322,6 +323,7 @@ int main(int argc, char** argv) {
 
         bool prevLeftDown = false;
         bool prevRightDown = false;
+        Hotbar hotbar;
 
         // Frustum culling: chunks outside the camera's view are not drawn.
         // /frustum toggles it (to compare), /freeze stops updating the frustum so you can
@@ -379,6 +381,17 @@ int main(int argc, char** argv) {
             double frameDt = std::min(now - lastTime, 0.05);
             lastTime = now;
 
+            ImGui_ImplOpenGL3_NewFrame();
+            ImGui_ImplGlfw_NewFrame();
+            ImGui::NewFrame();
+
+            bool tDown = glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS;
+            if (tDown && !tPrev && !g_chat.open && !io.WantTextInput) {
+                g_chat.openChat(window);
+            }
+            tPrev = tDown;
+            hotbar.updateSelection(g_chat.open);
+
             bool f3Down = glfwGetKey(window, GLFW_KEY_F3) == GLFW_PRESS;
             if (f3Down && !f3Prev) {
                 debug.toggle();
@@ -407,10 +420,11 @@ int main(int argc, char** argv) {
                     if (leftDown && !prevLeftDown) {
                         world.setBlock(hit.blockPos.x, hit.blockPos.y, hit.blockPos.z, BlockType::Air);
                     }
-                    if (rightDown && !prevRightDown) {
+                    const BlockType placement = hotbar.selectedBlock();
+                    if (rightDown && !prevRightDown && placement != BlockType::Air) {
                         glm::ivec3 placePos = hit.blockPos + hit.normal;
                         if (!blockOverlapsPlayer(placePos)) {
-                            world.setBlock(placePos.x, placePos.y, placePos.z, BlockType::Stone);
+                            world.setBlock(placePos.x, placePos.y, placePos.z, placement);
                         }
                     }
                 }
@@ -451,15 +465,7 @@ int main(int argc, char** argv) {
             debug.frustumCulling = frustumCullingEnabled;
             debug.frustumFrozen = frustumFrozen;
 
-            ImGui_ImplOpenGL3_NewFrame();
-            ImGui_ImplGlfw_NewFrame();
-            ImGui::NewFrame();
-
-            bool tDown = glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS;
-            if (tDown && !tPrev && !g_chat.open && !io.WantTextInput) {
-                g_chat.openChat(window);
-            }
-            tPrev = tDown;
+            const float hotbarHeight = hotbar.draw(atlas);
 
             float chatAlpha = 1.0f;
             if (g_chat.open) {
@@ -478,7 +484,8 @@ int main(int argc, char** argv) {
             }
 
             if (g_chat.open || (!g_chat.history.empty() && chatAlpha > 0.0f)) {
-                ImGui::SetNextWindowPos(ImVec2(12.0f, io.DisplaySize.y - 240.0f), ImGuiCond_Always);
+                ImGui::SetNextWindowPos(ImVec2(12.0f, std::max(12.0f, io.DisplaySize.y - 240.0f - hotbarHeight)),
+                                        ImGuiCond_Always);
                 ImGui::SetNextWindowSize(ImVec2(520.0f, 220.0f), ImGuiCond_Always);
                 ImGui::SetNextWindowBgAlpha(0.55f * chatAlpha);
 
